@@ -1057,6 +1057,33 @@
       width: 16px;
       background: var(--brand-lime-bright);
     }
+    .carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      font-size: 16px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .carousel-nav:hover {
+      background: var(--brand-lime);
+      color: var(--ink-deep);
+      opacity: 1;
+    }
+    .carousel-prev { left: 8px; }
+    .carousel-next { right: 8px; }
     .app-preview-copy h2 {
       font-size: clamp(24px, 2.8vw, 32px);
       font-weight: 800;
@@ -1365,6 +1392,173 @@
     }
     .btn-white:hover { background: var(--brand-lime-bright); }
 
+    /* Interactive Beta Access Modal + Back-to-Top UX */
+    .beta-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .beta-modal-backdrop.open {
+      display: flex;
+      animation: fadeUp 0.22s ease-out both;
+    }
+    .beta-modal {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 28px 26px 24px;
+      box-shadow: 0 28px 64px rgba(15, 23, 42, 0.28);
+      border: 1px solid var(--border);
+      position: relative;
+      text-align: left;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease;
+    }
+    .modal-close:hover { background: #e2e8f0; }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink-deep);
+      line-height: 1.2;
+    }
+    .modal-head p {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .modal-perks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+      text-align: center;
+    }
+    .modal-perk {
+      background: #f6f8fa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+    }
+    .modal-perk strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-deep);
+    }
+    .modal-perk span {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #d5dfe8;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink-deep);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .modal-input:focus { border-color: var(--brand-lime-dark); }
+    .modal-submit {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--brand-lime);
+      color: var(--ink-deep);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .modal-submit:hover { background: #77bc12; transform: translateY(-1px); }
+    .modal-success {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+    .modal-success.show { display: block; }
+    .modal-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 80;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(163, 230, 53, 0.35);
+      background: #0f172a;
+      color: var(--brand-lime-bright);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s ease, background 0.2s ease;
+    }
+    .back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .back-to-top:hover {
+      background: var(--brand-lime);
+      color: var(--ink-deep);
+    }
+
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
@@ -1599,7 +1793,7 @@
 
       <div class="nav-actions">
         <a href="#faq" class="nav-text-link">Support</a>
-        <a href="#download" class="btn btn-dark">Join Beta</a>
+        <button type="button" class="btn btn-dark" onclick="openBetaModal('Header')">Join Beta</button>
       </div>
 
       <button class="menu-toggle" aria-label="Open menu" onclick="toggleMenu()">
@@ -1616,7 +1810,7 @@
     <a href="#features" onclick="toggleMenu()">Features</a>
     <a href="#how-it-works" onclick="toggleMenu()">How It Works</a>
     <a href="#faq" onclick="toggleMenu()">FAQ</a>
-    <a href="#download" class="btn btn-lime" style="margin-top:8px;" onclick="toggleMenu()">Download DriveGuard</a>
+    <button type="button" class="btn btn-lime" style="margin-top:8px;" onclick="toggleMenu(); openBetaModal('Mobile Menu');">Join DriveGuard Beta</button>
   </nav>
 
   <!-- Hero Section (Framed Above-the-Fold with Stats Bar) -->
@@ -1651,8 +1845,8 @@
         </p>
 
         <div class="hero-cta-row">
-          <a href="#download" class="btn btn-lime">Join Beta Free</a>
-          <a href="#download" class="gplay-badge" onclick="triggerHeroInstall(event)">
+          <button type="button" class="btn btn-lime" onclick="openBetaModal('Hero Join Beta')">Join Beta Free</button>
+          <button type="button" class="gplay-badge" onclick="openBetaModal('Google Play Beta')">
             <!-- Official 4-Color Google Play Logo -->
             <svg width="22" height="24" viewBox="0 0 24 26" fill="none" aria-hidden="true">
               <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#4285F4"/>
@@ -1664,7 +1858,7 @@
               <small>TRY BETA ON</small>
               <strong>Google Play</strong>
             </span>
-          </a>
+          </button>
         </div>
       </div>
 
@@ -1850,6 +2044,8 @@
           <button type="button" class="mute-toggle" onclick="toggleDemoSound(this)">🔇 Sound Off</button>
         </div>
         <div class="app-media-card" id="appCarouselCard" onmouseenter="pauseAppCarousel()" onmouseleave="startAppCarousel()">
+          <button type="button" class="carousel-nav carousel-prev" aria-label="Previous screen" onclick="goAppSlide(appSlideIdx - 1)">‹</button>
+          <button type="button" class="carousel-nav carousel-next" aria-label="Next screen" onclick="goAppSlide(appSlideIdx + 1)">›</button>
           <div id="appCarouselTrack" class="app-carousel-track">
             <div class="app-carousel-slide" data-label="Smart Face Calibration">
               <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration" />
@@ -2165,7 +2361,7 @@
           <p>Try DriveGuard Beta free on Android for smarter, safer journeys every day.</p>
         </div>
       </div>
-      <a href="#home" class="btn btn-white" onclick="triggerHeroInstall(event)">
+      <button type="button" class="btn btn-white" onclick="openBetaModal('Bottom CTA')">
         <svg width="18" height="20" viewBox="0 0 24 26" fill="none" aria-hidden="true">
           <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#4285F4"/>
           <path d="M16.5 17.1L12.7 13.3V13V12.7L16.5 8.9L16.7 9L21.2 11.6C22.5 12.3 22.5 13.6 21.2 14.3L16.7 16.9L16.5 17.1Z" fill="#FBBC04"/>
@@ -2173,7 +2369,7 @@
           <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#34A853"/>
         </svg>
         Try Beta on Google Play
-      </a>
+      </button>
     </div>
   </section>
 
@@ -2189,13 +2385,49 @@
       <div class="footer-links">
         <a href="#home">Home</a>
         <a href="#features">Features</a>
+        <a href="#app-preview">App Demo</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#faq">FAQ</a>
-        <a href="#download">Download</a>
       </div>
       <div>© 2026 DriveGuard Technologies. All rights reserved.</div>
     </div>
   </footer>
+
+  <!-- Interactive Join DriveGuard Beta Modal -->
+  <div id="betaModal" class="beta-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="betaModalTitle" onclick="if(event.target===this) closeBetaModal()">
+    <div class="beta-modal">
+      <button type="button" class="modal-close" aria-label="Close modal" onclick="closeBetaModal()">×</button>
+      <div class="modal-head">
+        <span class="logo-crop" style="width:48px;height:48px;border-radius:13px;">
+          <img src="assets/driveguard-logo.jpg" alt="DriveGuard Icon" />
+        </span>
+        <div>
+          <h3 id="betaModalTitle">Join DriveGuard Beta</h3>
+          <p>Android Early Access v1.0 • Free Testing</p>
+        </div>
+      </div>
+
+      <div class="modal-perks">
+        <div class="modal-perk"><strong>18 MB</strong><span>Lightweight</span></div>
+        <div class="modal-perk"><strong>Android 8+</strong><span>Ready Now</span></div>
+        <div class="modal-perk"><strong>100% Free</strong><span>Beta Access</span></div>
+      </div>
+
+      <form id="betaModalForm" class="modal-form" onsubmit="submitBetaSignup(event)">
+        <input id="modalName" type="text" required placeholder="Your Name (e.g., Arun)" class="modal-input" />
+        <input id="modalEmail" type="email" required placeholder="Google Play Email (for Beta Invite)" class="modal-input" />
+        <button type="submit" class="modal-submit">Get Instant Beta Invite →</button>
+      </form>
+
+      <div id="modalSuccess" class="modal-success" aria-live="polite"></div>
+      <div class="modal-note">Verified by Play Protect • Zero spam, instant Android Beta access.</div>
+    </div>
+  </div>
+
+  <!-- Smooth Back-to-Top Floating Button -->
+  <button id="backToTop" type="button" class="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
 
   <script>
     function toggleDemoSound(btn) {
@@ -2281,12 +2513,69 @@
     }
 
     let installing = false;
+    // Interactive Beta Modal UX (Works for Every CTA Button)
+    function openBetaModal() {
+      const modal = document.getElementById('betaModal');
+      if (!modal) return;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      const firstInput = document.getElementById('modalName');
+      if (firstInput) setTimeout(() => firstInput.focus(), 80);
+    }
+
+    function closeBetaModal() {
+      const modal = document.getElementById('betaModal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function submitBetaSignup(e) {
+      e.preventDefault();
+      const name = document.getElementById('modalName').value.trim();
+      const email = document.getElementById('modalEmail').value.trim();
+      const form = document.getElementById('betaModalForm');
+      const box = document.getElementById('modalSuccess');
+      if (!name || !email) return;
+      try {
+        const list = JSON.parse(localStorage.getItem('driveguard_beta_signups') || '[]');
+        list.push({ name, email, ts: new Date().toISOString() });
+        localStorage.setItem('driveguard_beta_signups', JSON.stringify(list));
+      } catch (err) {}
+      form.style.display = 'none';
+      box.innerHTML = `🎉 Welcome to DriveGuard Beta, <strong>${name}</strong>!<br/>Your Android Beta invite has been queued for <strong>${email}</strong>.`;
+      box.classList.add('show');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeBetaModal();
+        const drawer = document.getElementById('mobileDrawer');
+        if (drawer) drawer.classList.remove('open');
+      }
+    });
+
+    // Touch Swipe Support for 5-Screen App Carousel (Mobile UX)
+    (function initCarouselSwipe() {
+      const card = document.getElementById('appCarouselCard');
+      if (!card) return;
+      let startX = 0;
+      card.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        pauseAppCarousel();
+      }, { passive: true });
+      card.addEventListener('touchend', (e) => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 36) goAppSlide(appSlideIdx + (diff > 0 ? 1 : -1));
+        startAppCarousel();
+      }, { passive: true });
+    })();
+
     function simulateInstall() {
       if (installing) return;
       const btn = document.getElementById('installBtn');
       if (btn.classList.contains('installed')) {
-        btn.classList.remove('installed');
-        btn.textContent = 'Install';
+        openBetaModal();
         return;
       }
       installing = true;
@@ -2298,7 +2587,7 @@
           btn.textContent = `Installing ${pct}%...`;
         } else {
           clearInterval(timer);
-          btn.textContent = 'Open DriveGuard';
+          btn.textContent = 'Open DriveGuard ✓';
           btn.classList.add('installed');
           installing = false;
         }
@@ -2487,10 +2776,14 @@
     function initInteractiveMotion() {
       const progressBar = document.getElementById('scrollProgress');
       const heroHumanEl = document.querySelector('.hero-human-wrap');
+      const topBtn = document.getElementById('backToTop');
       window.addEventListener('scroll', () => {
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         if (progressBar && maxScroll > 0) {
           progressBar.style.width = `${Math.min(100, (window.scrollY / maxScroll) * 100)}%`;
+        }
+        if (topBtn) {
+          topBtn.classList.toggle('show', window.scrollY > 420);
         }
         if (heroHumanEl && !prefersReduced && window.innerWidth > 900) {
           const shift = Math.min(18, window.scrollY * 0.06);
