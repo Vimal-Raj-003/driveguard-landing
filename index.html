@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveGuard. — Smart Driving & Road Safety App</title>
+  <link rel="icon" type="image/jpeg" href="assets/driveguard-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-hero: #f4f6f9;
+      --bg-soft: #f6f8fa;
+      --bg-page: #ffffff;
+      --ink: #1e293b;
+      --ink-deep: #0f172a;
+      --ink-muted: #5b6778;
+      --brand-dark: #1e293b;
+      --brand-slate: #0f172a;
+      --brand-lime: #84cc16;
+      --brand-lime-bright: #a3e635;
+      --brand-lime-dark: #65a30d;
+      --logo-teal: #0092a3;
+      --play-green: #01875f;
+      --border: #e2e8f0;
+      --radius-lg: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: var(--bg-page);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Clean Logo Cropper — completely removes JPG black outer corners */
+    .logo-crop {
+      overflow: hidden;
+      background: #ffffff;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(6, 78, 89, 0.12);
+    }
+    .logo-crop img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.18);
+      display: block;
+    }
+
+    /* 68px Single-Row Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 68px;
+      background: rgba(244, 246, 249, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+    }
+    .nav-inner {
+      max-width: 1160px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .brand-icon-wrap {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(6, 78, 89, 0.12);
+    }
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .brand-name span { color: var(--logo-teal); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--ink-deep); }
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 22px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--brand-lime);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .nav-text-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+    .nav-text-link:hover { background: rgba(6, 78, 89, 0.06); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 10px 22px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-dark {
+      background: var(--brand-slate);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+    }
+    .btn-dark:hover {
+      background: #1e293b;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+    }
+    .btn-lime {
+      background: var(--brand-lime);
+      color: var(--ink-deep);
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(132, 204, 22, 0.32);
+    }
+    .btn-lime:hover {
+      background: #77bc12;
+      box-shadow: 0 10px 26px rgba(132, 204, 22, 0.42);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Mobile Slide Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 68px 0 0 0;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(14px);
+      padding: 24px;
+      z-index: 45;
+      flex-direction: column;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Hero + Stats Bar Framed Cleanly Above the Fold */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, #f4f6f9 0%, #edf1f5 100%);
+      overflow: hidden;
+      padding: 34px 24px 0;
+    }
+    .hero-bg-ring {
+      position: absolute;
+      right: 7%;
+      top: 18px;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(30, 41, 59, 0.06);
+      pointer-events: none;
+    }
+    .hero-bg-ring::after {
+      content: '';
+      position: absolute;
+      inset: 48px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(132, 204, 22, 0.22);
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    /* Left Copy */
+    .hero-copy {
+      padding-bottom: 42px;
+      animation: fadeUp 0.5s ease-out both;
+    }
+    .hero-title {
+      font-size: clamp(34px, 4.3vw, 52px);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      max-width: 520px;
+    }
+    .splash-anchor {
+      position: relative;
+      display: inline-block;
+    }
+    .doodle-splash {
+      position: absolute;
+      top: -18px;
+      right: -28px;
+      width: 34px;
+      height: 24px;
+      pointer-events: none;
+    }
+    .doodle-splash path {
+      stroke: var(--brand-lime);
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+      animation: drawStroke 0.65s ease-out 0.3s forwards;
+    }
+    .underline-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .doodle-underline {
+      position: absolute;
+      left: -2px;
+      bottom: -8px;
+      width: 102%;
+      height: 12px;
+      pointer-events: none;
+    }
+    .doodle-underline path {
+      stroke: var(--brand-lime);
+      stroke-width: 4.2;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      animation: drawStroke 0.8s ease-out 0.4s forwards;
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 445px;
+      line-height: 1.65;
+    }
+
+    .hero-cta-row {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-cta-row .btn-lime {
+      padding: 13px 32px;
+      font-size: 15px;
+    }
+
+    /* Official-style Google Play Badge Button (Crisp White Card Matching Slate & Lime Theme) */
+    .gplay-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px 8px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1.5px solid #dce3ec;
+      color: var(--ink-deep);
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .gplay-badge:hover {
+      transform: translateY(-1px);
+      border-color: var(--brand-lime);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+    }
+    .gplay-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+      text-align: left;
+    }
+    .gplay-text small {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .gplay-text strong {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink-deep);
+      letter-spacing: -0.01em;
+    }
+
+    /* Right Visual — Realistic Android Flagship Smartphone with Authentic Play Store UI */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      animation: fadeUp 0.6s ease-out 0.1s both;
+    }
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(6, 78, 89, 0.04);
+      pointer-events: none;
+    }
+    .cloud-1 { width: 82px; height: 24px; top: 26px; left: 20px; }
+    .cloud-2 { width: 68px; height: 22px; top: 96px; right: 12px; }
+
+    /* Realistic Titanium Metallic Smartphone Chassis */
+    .phone-frame {
+      position: relative;
+      width: 312px;
+      background: linear-gradient(145deg, #525c6b 0%, #242a34 18%, #101318 52%, #2c3440 88%, #475261 100%);
+      border-radius: 36px 36px 0 0;
+      padding: 4px 4px 0 4px;
+      box-shadow:
+        0 30px 64px rgba(6, 42, 52, 0.24),
+        0 10px 22px rgba(0, 0, 0, 0.14),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      z-index: 2;
+    }
+    /* Physical Side Hardware Buttons (Volume + Power) */
+    .phone-frame::before {
+      content: '';
+      position: absolute;
+      right: -3.5px;
+      top: 86px;
+      width: 3.5px;
+      height: 54px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, #647080, #2a313c, #525c6b);
+      box-shadow: 1px 1px 2px rgba(0,0,0,0.25);
+    }
+    .phone-frame::after {
+      content: '';
+      position: absolute;
+      right: -3.5px;
+      top: 154px;
+      width: 3.5px;
+      height: 34px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, #647080, #2a313c, #525c6b);
+      box-shadow: 1px 1px 2px rgba(0,0,0,0.25);
+    }
+    .phone-bezel {
+      position: relative;
+      background: #0b0d11;
+      border-radius: 32px 32px 0 0;
+      padding: 7px 7px 0 7px;
+      overflow: hidden;
+    }
+    /* Subtle top speaker earpiece slit */
+    .phone-earpiece {
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: #232832;
+      z-index: 6;
+    }
+    .phone-screen {
+      position: relative;
+      background: #ffffff;
+      border-radius: 26px 26px 0 0;
+      overflow: hidden;
+      padding-bottom: 10px;
+      font-family: 'Roboto', 'Plus Jakarta Sans', -apple-system, sans-serif;
+    }
+    /* Subtle realistic glass sheen on screen edge */
+    .phone-screen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 24%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Authentic Android Status Bar with Punch-Hole Camera */
+    .ps-statusbar {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 16px 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1f1f1f;
+    }
+    .punch-hole {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 38%, #2a3b55 0%, #090b0f 65%);
+      box-shadow: inset 0 0 1px rgba(255,255,255,0.25);
+    }
+    .ps-status-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+
+    /* Real Google Play Store Top Bar */
+    .ps-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 5px 14px 7px;
+      color: #444746;
+    }
+    .ps-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Real Google Play App Header */
+    .ps-app-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 2px 14px 10px;
+    }
+    .ps-app-icon-wrap {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .ps-app-meta h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1f1f1f;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .ps-dev {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--play-green);
+      margin-top: 2px;
+    }
+    .ps-sub {
+      font-size: 9.5px;
+      color: #5f6368;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Real 4-Column Play Store Metrics Strip */
+    .ps-metrics {
+      display: grid;
+      grid-template-columns: 1.1fr 0.85fr 0.9fr 1fr;
+      padding: 4px 10px 10px;
+      text-align: center;
+      align-items: center;
+    }
+    .ps-metric {
+      position: relative;
+      padding: 0 3px;
+    }
+    .ps-metric:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: #e3e5e8;
+    }
+    .ps-metric-val {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1f1f1f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .ps-age-box {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      border: 1.3px solid #1f1f1f;
+      padding: 0 3px;
+      line-height: 1.3;
+      border-radius: 2px;
+    }
+    .ps-metric-lbl {
+      font-size: 8.8px;
+      color: #5f6368;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    /* Real Material-3 Play Store Install Button */
+    .ps-install-wrap {
+      padding: 0 14px 11px;
+    }
+    .ps-install-btn {
+      width: 100%;
+      background: var(--play-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8.5px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .ps-install-btn:hover { background: #016f4e; }
+    .ps-install-btn.installed { background: #064e59; }
+
+    /* Real Play Store App Screenshots Inside Phone */
+    .ps-shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 0 14px 10px;
+    }
+    .ps-shot-img-card {
+      width: 100%;
+      aspect-ratio: 3 / 3.2;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      background: #0f172a;
+    }
+    .ps-shot-img-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* Real Play Store About & Category Chips */
+    .ps-about-block {
+      padding: 6px 14px 2px;
+      border-top: 1px solid #f1f3f4;
+    }
+    .ps-about {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1f1f1f;
+    }
+    .ps-chips {
+      display: flex;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .ps-chip {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: #444746;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      padding: 2px 7px;
+      background: #ffffff;
+    }
+
+    /* Full-Width Signature Matte Slate + Electric Lime Stats Bar */
+    .stats-bar {
+      background: linear-gradient(90deg, #172030 0%, #1e293b 55%, #172030 100%);
+      color: #ffffff;
+      padding: 26px 24px;
+    }
+    .stats-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .stat-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 16%;
+      height: 68%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+    .stat-num {
+      font-size: clamp(26px, 2.8vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: var(--brand-lime-bright);
+    }
+    .stat-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(241, 245, 249, 0.85);
+      line-height: 1.3;
+      max-width: 100px;
+    }
+
+    /* Sections — Tight, Balanced Spacing (No Wasted Whitespace) */
+    .section {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 46px 24px;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand-lime-dark);
+      margin-bottom: 8px;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .section-head p {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 22px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(132, 204, 22, 0.55);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+    }
+    .feature-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #f1f8fa;
+      margin-bottom: 16px;
+      border: 1px solid rgba(6, 78, 89, 0.06);
+    }
+    .feature-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .feature-card:hover .feature-thumb img {
+      transform: scale(1.04);
+    }
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      padding: 0 4px;
+    }
+    .feature-card p {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.58;
+      padding: 0 4px;
+    }
+
+    /* How It Works */
+    .soft-band {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      position: relative;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand-slate);
+      color: var(--brand-lime-bright);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .step-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step-card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Driver Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .review-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .stars {
+      display: inline-flex;
+      gap: 3px;
+      color: #f59e0b;
+    }
+    .review-text {
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .reviewer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f7;
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #eef6e0;
+      color: #3f6212;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reviewer strong { display: block; font-size: 13.5px; }
+    .reviewer span { font-size: 12px; color: var(--ink-muted); }
+
+    .review-card.extra-review {
+      display: none;
+    }
+    .reviews-grid.expanded .review-card.extra-review {
+      display: flex;
+      animation: fadeUp 0.35s ease-out both;
+    }
+    .reviews-more-wrap {
+      margin-top: 20px;
+      text-align: left;
+    }
+    .see-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 0;
+      background: transparent;
+      border: none;
+      color: var(--brand-dark);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.18s ease, opacity 0.18s ease;
+    }
+    .see-more-btn:hover {
+      color: var(--brand-lime-dark);
+    }
+    .see-more-btn svg {
+      transition: transform 0.25s ease;
+      color: var(--brand-lime-dark);
+    }
+    .see-more-btn.expanded svg {
+      transform: rotate(180deg);
+    }
+
+    /* Clean FAQ Accordion */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 18px 22px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+    .faq-q svg {
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+      color: var(--brand-lime-dark);
+    }
+    .faq-item.open .faq-q svg { transform: rotate(180deg); }
+    .faq-a {
+      display: none;
+      padding: 0 22px 18px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Bottom Download CTA Banner — Matte Slate + Electric Lime CTA */
+    .cta-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 26px;
+      padding: 40px 38px;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      border: 1px solid rgba(163, 230, 53, 0.16);
+    }
+    .cta-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      max-width: 580px;
+    }
+    .cta-logo-wrap {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+    .cta-left h2 {
+      font-size: clamp(22px, 2.5vw, 28px);
+      font-weight: 800;
+      line-height: 1.22;
+    }
+    .cta-left p {
+      margin-top: 6px;
+      font-size: 14.5px;
+      color: rgba(226, 232, 240, 0.85);
+    }
+    .btn-white {
+      background: var(--brand-lime);
+      color: var(--ink-deep);
+      padding: 13px 26px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(132, 204, 22, 0.28);
+    }
+    .btn-white:hover { background: var(--brand-lime-bright); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 34px 24px;
+      background: #ffffff;
+    }
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+    .footer-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-links a:hover { color: var(--brand-dark); }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes drawStroke {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero { padding-top: 36px; }
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 32px; }
+      .hero-copy { padding-bottom: 4px; }
+      .hero-title, .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-cta-row { justify-content: center; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .stat-item:nth-child(2)::after { display: none; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid, .reviews-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .nav-links, .nav-actions { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .features-grid { grid-template-columns: 1fr; }
+      .stat-item::after { display: none; }
+      .cta-banner { padding: 30px 22px; justify-content: center; text-align: center; }
+      .cta-left { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 68px Clean Header -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <span class="logo-crop brand-icon-wrap">
+          <img src="assets/driveguard-logo.jpg" alt="DriveGuard Logo" />
+        </span>
+        <span class="brand-name">Drive<span>Guard.</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#download" class="nav-text-link">Support</a>
+        <a href="#download" class="btn btn-dark">Download App</a>
+      </div>
+
+      <button class="menu-toggle" aria-label="Open menu" onclick="toggleMenu()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <nav id="mobileDrawer" class="mobile-drawer">
+    <a href="#home" onclick="toggleMenu()">Home</a>
+    <a href="#features" onclick="toggleMenu()">Features</a>
+    <a href="#how-it-works" onclick="toggleMenu()">How It Works</a>
+    <a href="#faq" onclick="toggleMenu()">FAQ</a>
+    <a href="#download" class="btn btn-dark" style="margin-top:8px;" onclick="toggleMenu()">Download DriveGuard</a>
+  </nav>
+
+  <!-- Hero Section (Framed Above-the-Fold with Stats Bar) -->
+  <section id="home" class="hero">
+    <div class="hero-bg-ring"></div>
+    <div class="hero-inner">
+      <!-- Left Copy -->
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          Every
+          <span class="splash-anchor">
+            Drive
+            <svg class="doodle-splash" viewBox="0 0 38 26" aria-hidden="true">
+              <path d="M8 20 L14 4 M20 18 L29 8 M24 23 L35 19" />
+            </svg>
+          </span><br />
+          Protected In A<br />
+          <span class="underline-wrap">
+            Smart Way!
+            <svg class="doodle-underline" viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M3 10 Q 130 2 257 9" />
+            </svg>
+          </span>
+        </h1>
+
+        <p class="hero-sub">
+          Enjoy every journey anywhere and anytime — real-time road protection, smart safety alerts, and peace of mind with DriveGuard.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#download" class="btn btn-lime" onclick="triggerHeroInstall(event)">Get Started</a>
+          <a href="#download" class="gplay-badge" onclick="triggerHeroInstall(event)">
+            <!-- Official 4-Color Google Play Logo -->
+            <svg width="22" height="24" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+              <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#4285F4"/>
+              <path d="M16.5 17.1L12.7 13.3V13V12.7L16.5 8.9L16.7 9L21.2 11.6C22.5 12.3 22.5 13.6 21.2 14.3L16.7 16.9L16.5 17.1Z" fill="#FBBC04"/>
+              <path d="M16.7 16.9L12.7 13L1.1 24.6C1.5 25 2.2 25.1 3 24.6L16.7 16.9Z" fill="#EA4335"/>
+              <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#34A853"/>
+            </svg>
+            <span class="gplay-text">
+              <small>GET IT ON</small>
+              <strong>Google Play</strong>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Visual: Realistic Android Flagship Showing Authentic Google Play Store App Page -->
+      <div class="hero-visual">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+
+        <div class="phone-frame">
+          <div class="phone-bezel">
+            <div class="phone-earpiece"></div>
+            <div class="phone-screen">
+              <!-- Android Status Bar with Punch-Hole Camera -->
+              <div class="ps-statusbar">
+                <span>9:41</span>
+                <span class="punch-hole" aria-hidden="true"></span>
+                <span class="ps-status-icons">
+                  <span>5G</span>
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.5 16.4 10.7 16 12 16s2.5.4 3.5 1.1l1.4-1.4C15.5 14.6 13.8 14 12 14s-3.5.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.5 12.9 9.6 12 12 12s4.5.9 6.3 2.3l1.4-1.4C17.6 11.1 14.9 10 12 10s-5.6 1.1-7.7 2.9z"/></svg>
+                  <svg width="15" height="11" viewBox="0 0 24 14" fill="none"><rect x="1" y="2" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="4.5" width="13" height="5" rx="1" fill="currentColor"/><rect x="20.5" y="5" width="2" height="4" rx="1" fill="currentColor"/></svg>
+                </span>
+              </div>
+
+              <!-- Real Google Play Store Top Bar -->
+              <div class="ps-topbar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <div class="ps-topbar-right">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>
+                </div>
+              </div>
+
+              <!-- Real Play Store App Header -->
+              <div class="ps-app-header">
+                <span class="logo-crop ps-app-icon-wrap">
+                  <img src="assets/driveguard-logo.jpg" alt="DriveGuard Play Store Icon" />
+                </span>
+                <div class="ps-app-meta">
+                  <h2>DriveGuard</h2>
+                  <div class="ps-dev">DriveGuard Technologies</div>
+                  <div class="ps-sub">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    Verified by Play Protect
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real 4-Column Play Store Stats Strip -->
+              <div class="ps-metrics">
+                <div class="ps-metric">
+                  <div class="ps-metric-val">
+                    4.9
+                    <svg width="9" height="9" viewBox="0 0 24 24" fill="#1f1f1f"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                  </div>
+                  <div class="ps-metric-lbl">12K reviews</div>
+                </div>
+                <div class="ps-metric">
+                  <div class="ps-metric-val">18 MB</div>
+                  <div class="ps-metric-lbl">Size</div>
+                </div>
+                <div class="ps-metric">
+                  <div class="ps-metric-val"><span class="ps-age-box">3+</span></div>
+                  <div class="ps-metric-lbl">Rated 3+</div>
+                </div>
+                <div class="ps-metric">
+                  <div class="ps-metric-val">100K+</div>
+                  <div class="ps-metric-lbl">Downloads</div>
+                </div>
+              </div>
+
+              <!-- Real Material-3 Play Store Install Button -->
+              <div class="ps-install-wrap">
+                <button id="installBtn" class="ps-install-btn" onclick="simulateInstall()">Install</button>
+              </div>
+
+              <!-- Real Google Play Store App Preview Screenshots -->
+              <div class="ps-shots">
+                <div class="ps-shot-img-card">
+                  <img src="assets/playstore-shot-1.jpg" alt="DriveGuard Live Road Alerts App Screenshot" />
+                </div>
+                <div class="ps-shot-img-card">
+                  <img src="assets/playstore-shot-2.jpg" alt="DriveGuard Family Trip Share App Screenshot" />
+                </div>
+              </div>
+
+              <!-- Real Play Store About + Category Chips -->
+              <div class="ps-about-block">
+                <div class="ps-about">
+                  <span>About this app</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </div>
+                <div class="ps-chips">
+                  <span class="ps-chip">Auto &amp; Vehicles</span>
+                  <span class="ps-chip">Maps &amp; Navigation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Full-Width Brand Stats Bar -->
+  <section class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Smart Safety Features</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100K+</span>
+        <span class="stat-label">Active App Drivers</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">500K+</span>
+        <span class="stat-label">Protected Trips</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">4.9</span>
+        <span class="stat-label">Play Store Rating</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Features -->
+  <section id="features" class="section">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why DriveGuard</span>
+      <h2>Simple, Smart Protection on Every Road</h2>
+      <p>Everything you need for a safer, calmer driving experience — built into one lightweight app.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-thumb">
+          <img src="assets/feature-alerts.jpg" alt="Smart Guard Alerts 3D Radar" loading="lazy" />
+        </div>
+        <h3>Smart Guard Alerts</h3>
+        <p>Instant voice and visual cues keep you sharp on highways, night drives, and daily city commutes.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-thumb">
+          <img src="assets/feature-tracking.jpg" alt="Live Trip Sharing 3D Map" loading="lazy" />
+        </div>
+        <h3>Live Trip Sharing</h3>
+        <p>Share your real-time route and ETA with family in one tap so loved ones stay completely worry-free.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-thumb">
+          <img src="assets/feature-sos.jpg" alt="1-Tap Emergency SOS 3D Shield" loading="lazy" />
+        </div>
+        <h3>1-Tap Emergency SOS</h3>
+        <p>Quick-reach SOS trigger instantly sends your exact live GPS coordinates to your trusted contacts.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-thumb">
+          <img src="assets/feature-score.jpg" alt="Drive Score Insights 3D Gauge" loading="lazy" />
+        </div>
+        <h3>Drive Score Insights</h3>
+        <p>Clean post-trip summaries help you monitor smooth braking, safe speeds, and daily driving habits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <div id="how-it-works" class="soft-band">
+    <section class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">How It Works</span>
+        <h2>Ready to Drive in 3 Easy Steps</h2>
+        <p>No complicated hardware or setup. Install once and stay protected on every trip.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-num">1</div>
+          <h3>Install from Play Store</h3>
+          <p>Download the lightweight 18 MB DriveGuard app on your Android phone in seconds.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">2</div>
+          <h3>Tap Start Guard Mode</h3>
+          <p>Place your phone on the dashboard mount and enable real-time road protection with one tap.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-num">3</div>
+          <h3>Drive with Confidence</h3>
+          <p>Enjoy calm, protected journeys with smart alerts, live family share, and automatic trip logs.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Trusted Driver Reviews -->
+  <section class="section">
+    <div class="section-head reveal">
+      <span class="eyebrow">Driver Stories</span>
+      <h2>Loved by Everyday Drivers</h2>
+      <p>Real feedback from commuters and highway travelers using DriveGuard daily.</p>
+    </div>
+
+    <div id="reviewsGrid" class="reviews-grid">
+      <div class="review-card reveal">
+        <div>
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text" style="margin-top:12px;">“Super clean and lightweight. I use it on every Chennai–Coimbatore highway drive — the smart alerts genuinely keep me focused.”</p>
+        </div>
+        <div class="reviewer">
+          <span class="avatar">AK</span>
+          <div><strong>Arun Kumar</strong><span>Daily Highway Commuter</span></div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <div>
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text" style="margin-top:12px;">“My family loves the 1-tap live trip share. Whenever I drive late from office, they can see my ETA without calling repeatedly.”</p>
+        </div>
+        <div class="reviewer">
+          <span class="avatar">PR</span>
+          <div><strong>Priya Ramesh</strong><span>City Car Owner</span></div>
+        </div>
+      </div>
+
+      <div class="review-card reveal">
+        <div>
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text" style="margin-top:12px;">“Zero clutter, zero battery drain, and works smoothly even on budget Android phones. Best driving companion app right now.”</p>
+        </div>
+        <div class="reviewer">
+          <span class="avatar">VS</span>
+          <div><strong>Vignesh S.</strong><span>Fleet Driver</span></div>
+        </div>
+      </div>
+
+      <!-- Extra Reviews (Shown on See More Click) -->
+      <div class="review-card extra-review">
+        <div>
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text" style="margin-top:12px;">“I drive night shifts regularly and the smart fatigue voice alerts are a lifesaver. Instant response without any annoying popups.”</p>
+        </div>
+        <div class="reviewer">
+          <span class="avatar">KM</span>
+          <div><strong>Karthik M.</strong><span>Night Shift IT Commuter</span></div>
+        </div>
+      </div>
+
+      <div class="review-card extra-review">
+        <div>
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text" style="margin-top:12px;">“Solo weekend drives feel much safer now. Knowing 1-tap SOS sends my live GPS immediately gives me real peace of mind.”</p>
+        </div>
+        <div class="reviewer">
+          <span class="avatar">DS</span>
+          <div><strong>Divya Sundar</strong><span>Weekend Road Tripper</span></div>
+        </div>
+      </div>
+
+      <div class="review-card extra-review">
+        <div>
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text" style="margin-top:12px;">“The Drive Score summary after each outstation trip actually improved my braking smoothness and fuel mileage.”</p>
+        </div>
+        <div class="reviewer">
+          <span class="avatar">SN</span>
+          <div><strong>Senthil Nathan</strong><span>Outstation Cab Partner</span></div>
+        </div>
+      </div>
+
+      <div class="review-card extra-review">
+        <div>
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text" style="margin-top:12px;">“My parents can track our airport pickups live right from a simple link — they don't even need to install another app.”</p>
+        </div>
+        <div class="reviewer">
+          <span class="avatar">MR</span>
+          <div><strong>Meenakshi R.</strong><span>Family SUV Owner</span></div>
+        </div>
+      </div>
+
+      <div class="review-card extra-review">
+        <div>
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text" style="margin-top:12px;">“I'm on the road 6 hours a day for field visits. DriveGuard runs quietly all day without heating up my phone.”</p>
+        </div>
+        <div class="reviewer">
+          <span class="avatar">DR</span>
+          <div><strong>Deepak Raj</strong><span>Sales Field Executive</span></div>
+        </div>
+      </div>
+
+      <div class="review-card extra-review">
+        <div>
+          <div class="stars" aria-label="5 out of 5 stars">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="review-text" style="margin-top:12px;">“As a new driver, the gentle speed and road alerts gave me so much confidence in city traffic without feeling overwhelming.”</p>
+        </div>
+        <div class="reviewer">
+          <span class="avatar">HV</span>
+          <div><strong>Harini Vel</strong><span>New Car Driver</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-more-wrap">
+      <button id="seeMoreReviewsBtn" class="see-more-btn" aria-expanded="false" onclick="toggleMoreReviews()">
+        <span id="seeMoreReviewsText">Show more</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <div id="faq" class="soft-band">
+    <section class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">Common Questions</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers before you hit the road with DriveGuard.</p>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true" onclick="toggleFaq(this)">
+            Is DriveGuard free to download on Google Play?
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">Yes! Core road safety alerts, live trip sharing, and 1-tap SOS are completely free to download and use on Android.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+            Does DriveGuard drain phone battery during long trips?
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">No. DriveGuard is engineered to be ultra-lightweight (just 18 MB) with battery-optimized background GPS tracking.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+            Do I need any extra car hardware or OBD device?
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">Not at all. DriveGuard runs directly on your smartphone using built-in sensors — just mount your phone and tap Start.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+            Is my location data private and secure?
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a">100%. Your trip location is only shared with contacts you explicitly choose, and stops automatically the moment your trip ends.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Download CTA -->
+  <section id="download" class="section">
+    <div class="cta-banner reveal">
+      <div class="cta-left">
+        <span class="logo-crop cta-logo-wrap">
+          <img src="assets/driveguard-logo.jpg" alt="DriveGuard Icon" />
+        </span>
+        <div>
+          <h2>Get DriveGuard on Your Phone Today</h2>
+          <p>Join 100K+ drivers who rely on DriveGuard for smarter, safer journeys every day.</p>
+        </div>
+      </div>
+      <a href="#home" class="btn btn-white" onclick="triggerHeroInstall(event)">
+        <svg width="18" height="20" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+          <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#4285F4"/>
+          <path d="M16.5 17.1L12.7 13.3V13V12.7L16.5 8.9L16.7 9L21.2 11.6C22.5 12.3 22.5 13.6 21.2 14.3L16.7 16.9L16.5 17.1Z" fill="#FBBC04"/>
+          <path d="M16.7 16.9L12.7 13L1.1 24.6C1.5 25 2.2 25.1 3 24.6L16.7 16.9Z" fill="#EA4335"/>
+          <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#34A853"/>
+        </svg>
+        Download on Google Play
+      </a>
+    </div>
+  </section>
+
+  <!-- Clean Footer -->
+  <footer>
+    <div class="footer-inner">
+      <a href="#home" class="brand">
+        <span class="logo-crop" style="width:30px;height:30px;border-radius:8px;">
+          <img src="assets/driveguard-logo.jpg" alt="DriveGuard" />
+        </span>
+        <span class="brand-name" style="font-size:16px;">Drive<span>Guard.</span></span>
+      </a>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#download">Download</a>
+      </div>
+      <div>© 2026 DriveGuard Technologies. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileDrawer').classList.toggle('open');
+    }
+
+    function toggleMoreReviews() {
+      const grid = document.getElementById('reviewsGrid');
+      const btn = document.getElementById('seeMoreReviewsBtn');
+      const text = document.getElementById('seeMoreReviewsText');
+      const expanded = grid.classList.toggle('expanded');
+      btn.classList.toggle('expanded', expanded);
+      btn.setAttribute('aria-expanded', String(expanded));
+      text.textContent = expanded ? 'Show less' : 'Show more';
+    }
+
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(el => {
+        el.classList.remove('open');
+        const b = el.querySelector('.faq-q');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    let installing = false;
+    function simulateInstall() {
+      if (installing) return;
+      const btn = document.getElementById('installBtn');
+      if (btn.classList.contains('installed')) {
+        btn.classList.remove('installed');
+        btn.textContent = 'Install';
+        return;
+      }
+      installing = true;
+      let pct = 0;
+      btn.textContent = 'Installing 0%...';
+      const timer = setInterval(() => {
+        pct += 25;
+        if (pct < 100) {
+          btn.textContent = `Installing ${pct}%...`;
+        } else {
+          clearInterval(timer);
+          btn.textContent = 'Open DriveGuard';
+          btn.classList.add('installed');
+          installing = false;
+        }
+      }, 240);
+    }
+
+    function triggerHeroInstall(e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => {
+        const btn = document.getElementById('installBtn');
+        if (!btn.classList.contains('installed')) simulateInstall();
+      }, 450);
+    }
+
+    // Subtle Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Active Nav Highlight on Scroll
+    const sections = ['home', 'features', 'how-it-works', 'faq'];
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 120;
+      let current = 'home';
+      sections.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= y) current = id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
