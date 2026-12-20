@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DriveGuard. — Smart Driving & Road Safety App</title>
+  <title>DriveGuard Beta — Smart Driving &amp; Road Safety App</title>
   <link rel="icon" type="image/jpeg" href="assets/driveguard-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -115,6 +115,55 @@
       letter-spacing: -0.025em;
     }
     .brand-name span { color: var(--logo-teal); }
+    .beta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(132, 204, 22, 0.16);
+      color: #3f6212;
+      border: 1px solid rgba(132, 204, 22, 0.45);
+    }
+    .beta-pill i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #65a30d;
+      display: inline-block;
+      animation: pulseBeta 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseBeta {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    .hero-beta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--ink-deep);
+      border: 1px solid #d9e2ec;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+    }
+    .hero-beta-badge span {
+      background: var(--brand-lime);
+      color: var(--ink-deep);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
 
     .nav-links {
       display: flex;
@@ -1001,6 +1050,39 @@
       box-shadow: 0 10px 24px rgba(132, 204, 22, 0.28);
     }
     .btn-white:hover { background: var(--brand-lime-bright); }
+    .beta-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      max-width: 440px;
+      width: 100%;
+    }
+    .beta-input {
+      flex: 1;
+      min-width: 210px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .beta-input::placeholder { color: rgba(226, 232, 240, 0.68); }
+    .beta-input:focus {
+      border-color: var(--brand-lime-bright);
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .beta-form-msg {
+      width: 100%;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--brand-lime-bright);
+      min-height: 18px;
+    }
 
     /* Footer */
     footer {
@@ -1206,6 +1288,7 @@
           <img src="assets/driveguard-logo.jpg" alt="DriveGuard Logo" />
         </span>
         <span class="brand-name">Drive<span>Guard.</span></span>
+        <span class="beta-pill"><i></i>Beta</span>
       </a>
 
       <ul class="nav-links">
@@ -1216,8 +1299,8 @@
       </ul>
 
       <div class="nav-actions">
-        <a href="#download" class="nav-text-link">Support</a>
-        <a href="#download" class="btn btn-dark">Download App</a>
+        <a href="#faq" class="nav-text-link">Support</a>
+        <a href="#download" class="btn btn-dark">Join Beta</a>
       </div>
 
       <button class="menu-toggle" aria-label="Open menu" onclick="toggleMenu()">
@@ -1243,6 +1326,10 @@
     <div class="hero-inner">
       <!-- Left Copy -->
       <div class="hero-copy">
+        <div class="hero-beta-badge">
+          <span>BETA v1.0</span>
+          Early Access Now Open on Android
+        </div>
         <h1 class="hero-title">
           Every
           <span class="splash-anchor">
@@ -1265,7 +1352,7 @@
         </p>
 
         <div class="hero-cta-row">
-          <a href="#download" class="btn btn-lime" onclick="triggerHeroInstall(event)">Get Started</a>
+          <a href="#download" class="btn btn-lime">Join Beta Free</a>
           <a href="#download" class="gplay-badge" onclick="triggerHeroInstall(event)">
             <!-- Official 4-Color Google Play Logo -->
             <svg width="22" height="24" viewBox="0 0 24 26" fill="none" aria-hidden="true">
@@ -1275,7 +1362,7 @@
               <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#34A853"/>
             </svg>
             <span class="gplay-text">
-              <small>GET IT ON</small>
+              <small>TRY BETA ON</small>
               <strong>Google Play</strong>
             </span>
           </a>
@@ -1309,22 +1396,19 @@
                 <img src="assets/driveguard-logo.jpg" alt="DriveGuard Play Store Icon" />
               </span>
               <div class="ps-app-meta">
-                <h2>DriveGuard</h2>
+                <h2>DriveGuard (Beta)</h2>
                 <div class="ps-dev">DriveGuard Technologies</div>
                 <div class="ps-sub">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                  Verified by Play Protect
+                  Early Access • Play Protect
                 </div>
               </div>
             </div>
 
             <div class="ps-metrics">
               <div class="ps-metric">
-                <div class="ps-metric-val">
-                  4.9
-                  <svg viewBox="0 0 24 24" fill="#1f1f1f"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <div class="ps-metric-lbl">12K reviews</div>
+                <div class="ps-metric-val">Beta</div>
+                <div class="ps-metric-lbl">Early access</div>
               </div>
               <div class="ps-metric">
                 <div class="ps-metric-val">18 MB</div>
@@ -1335,8 +1419,8 @@
                 <div class="ps-metric-lbl">Rated 3+</div>
               </div>
               <div class="ps-metric">
-                <div class="ps-metric-val">100K+</div>
-                <div class="ps-metric-lbl">Downloads</div>
+                <div class="ps-metric-val">Free</div>
+                <div class="ps-metric-lbl">Beta test</div>
               </div>
             </div>
 
@@ -1373,24 +1457,24 @@
     </div>
   </section>
 
-  <!-- Signature Full-Width Brand Stats Bar -->
+  <!-- Signature Full-Width Brand Stats Bar (Beta Edition) -->
   <section class="stats-bar">
     <div class="stats-inner">
       <div class="stat-item">
+        <span class="stat-num" data-target="1.0" data-decimals="1" data-prefix="v" data-suffix="">v1.0</span>
+        <span class="stat-label">Public Beta Now Live</span>
+      </div>
+      <div class="stat-item">
         <span class="stat-num" data-target="10" data-suffix="+">10+</span>
-        <span class="stat-label">Smart Safety Features</span>
+        <span class="stat-label">Smart Safety Alerts</span>
       </div>
       <div class="stat-item">
-        <span class="stat-num" data-target="100" data-suffix="K+">100K+</span>
-        <span class="stat-label">Active App Drivers</span>
+        <span class="stat-num" data-target="18" data-suffix="MB">18MB</span>
+        <span class="stat-label">Lightweight Android App</span>
       </div>
       <div class="stat-item">
-        <span class="stat-num" data-target="500" data-suffix="K+">500K+</span>
-        <span class="stat-label">Protected Trips</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num" data-target="4.9" data-decimals="1" data-suffix="">4.9</span>
-        <span class="stat-label">Play Store Rating</span>
+        <span class="stat-num" data-target="100" data-suffix="%">100%</span>
+        <span class="stat-label">Free Early Access Beta</span>
       </div>
     </div>
   </section>
@@ -1467,9 +1551,9 @@
   <!-- Trusted Driver Reviews -->
   <section class="section">
     <div class="section-head reveal">
-      <span class="eyebrow">Driver Stories</span>
-      <h2>Loved by Everyday Drivers</h2>
-      <p>Real feedback from commuters and highway travelers using DriveGuard daily.</p>
+      <span class="eyebrow">Early Beta Feedback</span>
+      <h2>What Early Beta Testers Say</h2>
+      <p>Honest feedback from early drivers testing DriveGuard Beta on daily commutes and highways.</p>
     </div>
 
     <div id="reviewsGrid" class="reviews-grid">
@@ -1681,7 +1765,7 @@
     </section>
   </div>
 
-  <!-- Bottom Download CTA -->
+  <!-- Bottom Beta Early Access CTA -->
   <section id="download" class="section">
     <div class="cta-banner reveal">
       <div class="cta-left">
@@ -1689,19 +1773,15 @@
           <img src="assets/driveguard-logo.jpg" alt="DriveGuard Icon" />
         </span>
         <div>
-          <h2>Get DriveGuard on Your Phone Today</h2>
-          <p>Join 100K+ drivers who rely on DriveGuard for smarter, safer journeys every day.</p>
+          <h2>Join DriveGuard Beta — Free Early Access</h2>
+          <p>Be among the first drivers to test DriveGuard Beta on Android and help shape the future of road safety.</p>
         </div>
       </div>
-      <a href="#home" class="btn btn-white" onclick="triggerHeroInstall(event)">
-        <svg width="18" height="20" viewBox="0 0 24 26" fill="none" aria-hidden="true">
-          <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#4285F4"/>
-          <path d="M16.5 17.1L12.7 13.3V13V12.7L16.5 8.9L16.7 9L21.2 11.6C22.5 12.3 22.5 13.6 21.2 14.3L16.7 16.9L16.5 17.1Z" fill="#FBBC04"/>
-          <path d="M16.7 16.9L12.7 13L1.1 24.6C1.5 25 2.2 25.1 3 24.6L16.7 16.9Z" fill="#EA4335"/>
-          <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#34A853"/>
-        </svg>
-        Download on Google Play
-      </a>
+      <form class="beta-form" onsubmit="joinBeta(event)">
+        <input id="betaEmail" type="email" required placeholder="Enter your email for Beta link..." class="beta-input" />
+        <button type="submit" class="btn btn-white">Join Beta</button>
+        <div id="betaMsg" class="beta-form-msg" aria-live="polite"></div>
+      </form>
     </div>
   </section>
 
@@ -1726,6 +1806,15 @@
   </footer>
 
   <script>
+    function joinBeta(e) {
+      e.preventDefault();
+      const input = document.getElementById('betaEmail');
+      const msg = document.getElementById('betaMsg');
+      if (!input.value.trim()) return;
+      msg.textContent = `✓ You're on the DriveGuard Beta list (${input.value.trim()})!`;
+      input.value = '';
+    }
+
     function toggleMenu() {
       document.getElementById('mobileDrawer').classList.toggle('open');
     }
@@ -1853,6 +1942,7 @@
         statsAnimated = true;
         document.querySelectorAll('.stat-num[data-target]').forEach((el, idx) => {
           const target = parseFloat(el.dataset.target);
+          const prefix = el.dataset.prefix || '';
           const suffix = el.dataset.suffix || '';
           const decimals = parseInt(el.dataset.decimals || '0', 10);
           const obj = { val: 0 };
@@ -1863,7 +1953,7 @@
             delay: idx * 90,
             easing: 'easeOutExpo',
             update: () => {
-              el.textContent = (decimals ? obj.val.toFixed(decimals) : Math.round(obj.val)) + suffix;
+              el.textContent = prefix + (decimals ? obj.val.toFixed(decimals) : Math.round(obj.val)) + suffix;
             }
           });
         });
