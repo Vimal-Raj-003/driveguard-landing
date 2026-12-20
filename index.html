@@ -240,11 +240,25 @@
       background: var(--brand-lime);
       color: var(--ink-deep);
       font-weight: 700;
+      position: relative;
+      overflow: hidden;
       box-shadow: 0 8px 22px rgba(132, 204, 22, 0.32);
+    }
+    .btn-lime::after,
+    .btn-white::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -85%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      animation: btnShimmer 3.8s ease-in-out infinite;
+      pointer-events: none;
     }
     .btn-lime:hover {
       background: #77bc12;
-      box-shadow: 0 10px 26px rgba(132, 204, 22, 0.42);
+      box-shadow: 0 12px 28px rgba(132, 204, 22, 0.48);
     }
 
     .menu-toggle {
@@ -690,6 +704,80 @@
       animation: spinSlow 46s linear infinite;
     }
 
+    /* Floating Glass Status Chips Around Hero Hand (Desktop) */
+    .hero-float-chip {
+      position: absolute;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-deep);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .hero-float-chip i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-lime);
+      box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.25);
+      display: inline-block;
+    }
+    .float-chip-1 { top: 18%; left: -12px; animation: floatBob 4.2s ease-in-out infinite; }
+    .float-chip-2 { bottom: 26%; right: -10px; animation: floatBob 4.8s ease-in-out 0.9s infinite; }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Live Continuous Feature Marquee Ribbon */
+    .marquee-bar {
+      background: #0f172a;
+      border-top: 1px solid rgba(163, 230, 53, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      padding: 11px 0;
+      user-select: none;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 36px;
+      animation: marqueeScroll 26s linear infinite;
+    }
+    .marquee-bar:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-lime-bright);
+      flex-shrink: 0;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     /* Full-Width Signature Matte Slate + Electric Lime Stats Bar */
     .stats-bar {
       background: linear-gradient(90deg, #172030 0%, #1e293b 55%, #172030 100%);
@@ -1023,12 +1111,36 @@
       gap: 24px;
       position: relative;
     }
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 44px;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, rgba(132, 204, 22, 0.7) 0 8px, transparent 8px 16px);
+      background-size: 32px 2px;
+      animation: dashFlow 1.6s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes dashFlow {
+      from { background-position: 0 0; }
+      to { background-position: 32px 0; }
+    }
     .step-card {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 28px 24px;
       position: relative;
+      z-index: 1;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(132, 204, 22, 0.55);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
     }
     .step-num {
       width: 34px;
@@ -1192,13 +1304,20 @@
     }
     .faq-item.open .faq-q svg { transform: rotate(180deg); }
     .faq-a {
-      display: none;
-      padding: 0 22px 18px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      padding: 0 22px;
       font-size: 14px;
       color: var(--ink-muted);
       line-height: 1.65;
+      transition: max-height 0.32s ease, opacity 0.28s ease, padding 0.28s ease;
     }
-    .faq-item.open .faq-a { display: block; }
+    .faq-item.open .faq-a {
+      max-height: 220px;
+      opacity: 1;
+      padding: 0 22px 18px;
+    }
 
     /* Bottom Download CTA Banner — Matte Slate + Electric Lime CTA */
     .cta-banner {
@@ -1240,6 +1359,8 @@
       color: var(--ink-deep);
       padding: 13px 26px;
       font-weight: 800;
+      position: relative;
+      overflow: hidden;
       box-shadow: 0 10px 24px rgba(132, 204, 22, 0.28);
     }
     .btn-white:hover { background: var(--brand-lime-bright); }
@@ -1339,6 +1460,8 @@
         grid-template-columns: 1fr;
         gap: 16px;
       }
+      .steps-grid::before { display: none; }
+      .hero-float-chip { display: none; }
       .app-preview-grid {
         grid-template-columns: 1fr;
         padding: 24px 18px;
@@ -1628,6 +1751,10 @@
 
           <!-- 100% Transparent PNG Overlay of Real Natural Human Hand + Matte Black Phone Bezel -->
           <img src="assets/hero-hand-phone.png" alt="Real human hand holding DriveGuard smartphone" class="hand-overlay-img" />
+
+          <!-- Subtle Floating Status Pills (Desktop Only) -->
+          <div class="hero-float-chip float-chip-1"><i></i>AI Eye-Alert Active</div>
+          <div class="hero-float-chip float-chip-2"><i></i>24/7 Auto SOS Ready</div>
         </div>
       </div>
     </div>
@@ -1654,6 +1781,24 @@
       </div>
     </div>
   </section>
+
+  <!-- Continuous Live Feature Marquee Ribbon -->
+  <div class="marquee-bar" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot"></span>AI Eye-Tracking &amp; Fatigue Alert</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Smart Face Calibration</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Auto SOS Emergency Call</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>1-Tap Live Family Trip Share</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>18 MB Lightweight Android Beta</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Zero Hardware Needed</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>AI Eye-Tracking &amp; Fatigue Alert</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Smart Face Calibration</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Auto SOS Emergency Call</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>1-Tap Live Family Trip Share</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>18 MB Lightweight Android Beta</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Zero Hardware Needed</span>
+    </div>
+  </div>
 
   <!-- Key Features -->
   <section id="features" class="section">
