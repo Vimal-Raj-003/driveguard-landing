@@ -818,40 +818,93 @@
       padding: 0 4px;
     }
 
-    /* Real App Preview Showcase Section */
+    /* Real App Preview Showcase Section (Image + Video Together) */
     .app-preview-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
+      grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
-      gap: 44px;
+      gap: 40px;
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 26px;
-      padding: 36px 40px;
+      padding: 36px 38px;
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.05);
     }
     .app-preview-media {
-      display: flex;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
     }
-    .app-shot-frame {
-      width: 100%;
-      max-width: 280px;
-      border-radius: 24px;
+    .app-media-card {
+      position: relative;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.18);
-      border: 4px solid #ffffff;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+      border: 3px solid #ffffff;
       background: #0f172a;
+      aspect-ratio: 9 / 16;
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
     }
-    .app-shot-frame:hover {
-      transform: translateY(-6px) scale(1.02);
-      box-shadow: 0 28px 56px rgba(15, 23, 42, 0.24);
+    .app-media-card:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 24px 52px rgba(15, 23, 42, 0.22);
     }
-    .app-shot-frame img {
+    .app-media-card img,
+    .app-media-card video {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
+    }
+    .media-chip {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .media-chip i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-lime-bright);
+      display: inline-block;
+    }
+    .mute-toggle {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 3;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .mute-toggle:hover {
+      background: var(--brand-lime);
+      color: var(--ink-deep);
+      transform: scale(1.04);
     }
     .app-preview-copy h2 {
       font-size: clamp(24px, 2.8vw, 32px);
@@ -1225,9 +1278,14 @@
       }
       .app-preview-grid {
         grid-template-columns: 1fr;
-        padding: 28px 22px;
-        gap: 28px;
+        padding: 24px 18px;
+        gap: 24px;
         text-align: center;
+      }
+      .app-preview-media {
+        max-width: 520px;
+        margin: 0 auto;
+        width: 100%;
       }
       .app-check-list li {
         justify-content: center;
@@ -1323,6 +1381,7 @@
       .review-card { padding: 18px; border-radius: 16px; }
       .faq-q { padding: 15px 16px; font-size: 14px; }
       .faq-a { padding: 0 16px 15px; font-size: 13.5px; }
+      .app-preview-media { grid-template-columns: 1fr; max-width: 290px; }
 
       .cta-banner .btn-white {
         width: 100%;
@@ -1573,18 +1632,24 @@
     </div>
   </section>
 
-  <!-- Inside DriveGuard Beta — Real App Preview -->
+  <!-- Inside DriveGuard Beta — Real App Video & Screen Preview -->
   <section id="app-preview" class="section" style="padding-top: 10px;">
     <div class="app-preview-grid reveal">
       <div class="app-preview-media">
-        <div class="app-shot-frame">
+        <div class="app-media-card">
+          <span class="media-chip"><i></i>Live App Demo</span>
+          <video id="driveguardVideo" src="assets/driveguard-demo.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          <button type="button" class="mute-toggle" onclick="toggleDemoSound(this)">🔇 Sound Off</button>
+        </div>
+        <div class="app-media-card">
+          <span class="media-chip"><i></i>Face Calibration</span>
           <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration App Screen" loading="lazy" />
         </div>
       </div>
       <div class="app-preview-copy">
         <span class="eyebrow">Inside DriveGuard Beta</span>
-        <h2>Smart Face Calibration &amp; Eye-Tracking Setup</h2>
-        <p>Before every journey, DriveGuard calibrates your natural eye and head-pose baseline in seconds — delivering accurate drowsiness and road-focus alerts tailored to you.</p>
+        <h2>See DriveGuard in Action — Live Demo &amp; Smart Calibration</h2>
+        <p>Watch how DriveGuard protects your drive in real time, starting with quick AI eye &amp; head-pose baseline calibration tailored to every driver.</p>
         <ul class="app-check-list">
           <li>
             <span class="app-check-icon">
@@ -1900,6 +1965,14 @@
   </footer>
 
   <script>
+    function toggleDemoSound(btn) {
+      const vid = document.getElementById('driveguardVideo');
+      if (!vid) return;
+      vid.muted = !vid.muted;
+      if (!vid.muted) vid.play().catch(() => {});
+      btn.textContent = vid.muted ? '🔇 Sound Off' : '🔊 Sound On';
+    }
+
     function toggleMenu() {
       document.getElementById('mobileDrawer').classList.toggle('open');
     }
