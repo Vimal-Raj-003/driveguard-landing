@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
   <style>
     :root {
       --bg-hero: #f4f6f9;
@@ -1391,19 +1392,19 @@
   <section class="stats-bar">
     <div class="stats-inner">
       <div class="stat-item">
-        <span class="stat-num">10+</span>
+        <span class="stat-num" data-target="10" data-suffix="+">10+</span>
         <span class="stat-label">Smart Safety Features</span>
       </div>
       <div class="stat-item">
-        <span class="stat-num">100K+</span>
+        <span class="stat-num" data-target="100" data-suffix="K+">100K+</span>
         <span class="stat-label">Active App Drivers</span>
       </div>
       <div class="stat-item">
-        <span class="stat-num">500K+</span>
+        <span class="stat-num" data-target="500" data-suffix="K+">500K+</span>
         <span class="stat-label">Protected Trips</span>
       </div>
       <div class="stat-item">
-        <span class="stat-num">4.9</span>
+        <span class="stat-num" data-target="4.9" data-decimals="1" data-suffix="">4.9</span>
         <span class="stat-label">Play Store Rating</span>
       </div>
     </div>
@@ -1752,6 +1753,16 @@
       btn.classList.toggle('expanded', expanded);
       btn.setAttribute('aria-expanded', String(expanded));
       text.textContent = expanded ? 'Show less' : 'Show more';
+      if (expanded && window.anime) {
+        anime({
+          targets: '#reviewsGrid .extra-review',
+          opacity: [0, 1],
+          translateY: [18, 0],
+          delay: anime.stagger(65),
+          duration: 480,
+          easing: 'easeOutCubic'
+        });
+      }
     }
 
     function toggleFaq(btn) {
@@ -1802,16 +1813,154 @@
       }, 450);
     }
 
-    // Subtle Scroll Reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
+    // Subtle Scroll Reveal + Anime.js & Motion Animations (Zero Layout/Color Changes)
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function initDriveGuardMotion() {
+      if (prefersReduced || !window.anime) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+        return;
+      }
+
+      // 1. Silky Staggered Hero Entrance (Pinterest-style)
+      const heroTl = anime.timeline({ easing: 'easeOutExpo' });
+      heroTl
+        .add({
+          targets: '.hero-title',
+          opacity: [0, 1],
+          translateY: [22, 0],
+          duration: 620
+        })
+        .add({
+          targets: '.hero-sub',
+          opacity: [0, 1],
+          translateY: [16, 0],
+          duration: 520
+        }, '-=420')
+        .add({
+          targets: '.hero-cta-row > *',
+          opacity: [0, 1],
+          translateY: [14, 0],
+          scale: [0.96, 1],
+          delay: anime.stagger(80),
+          duration: 500
+        }, '-=360')
+        .add({
+          targets: '.phone-frame',
+          opacity: [0, 1],
+          translateY: [34, 0],
+          duration: 720,
+          easing: 'spring(1, 80, 14, 0)'
+        }, '-=520')
+        .add({
+          targets: '.doodle-splash path, .doodle-underline path',
+          strokeDashoffset: [anime.setDashoffset, 0],
+          duration: 760,
+          delay: anime.stagger(110),
+          easing: 'easeInOutSine'
+        }, '-=580');
+
+      // 2. Smooth Animated Stats Count-Up (0 -> Target)
+      let statsAnimated = false;
+      const statsEl = document.querySelector('.stats-bar');
+      const runStatsCounter = () => {
+        if (statsAnimated) return;
+        statsAnimated = true;
+        document.querySelectorAll('.stat-num[data-target]').forEach((el, idx) => {
+          const target = parseFloat(el.dataset.target);
+          const suffix = el.dataset.suffix || '';
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const obj = { val: 0 };
+          anime({
+            targets: obj,
+            val: target,
+            duration: 1200,
+            delay: idx * 90,
+            easing: 'easeOutExpo',
+            update: () => {
+              el.textContent = (decimals ? obj.val.toFixed(decimals) : Math.round(obj.val)) + suffix;
+            }
+          });
+        });
+      };
+
+      if (statsEl) {
+        const statsObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              runStatsCounter();
+              statsObs.disconnect();
+            }
+          });
+        }, { threshold: 0.25 });
+        statsObs.observe(statsEl);
+      }
+
+      // 3. Staggered Scroll Reveals for Sections & Cards
+      const revealGroups = document.querySelectorAll('.features-grid, .steps-grid, .reviews-grid');
+      const groupObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const cards = entry.target.querySelectorAll('.reveal');
+            cards.forEach(c => c.classList.add('visible'));
+            anime({
+              targets: cards,
+              opacity: [0, 1],
+              translateY: [20, 0],
+              delay: anime.stagger(75),
+              duration: 560,
+              easing: 'easeOutCubic'
+            });
+            groupObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      revealGroups.forEach(g => groupObs.observe(g));
+
+      // Single reveal items (section heads, FAQ list, CTA banner)
+      const singleObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            anime({
+              targets: entry.target,
+              opacity: [0, 1],
+              translateY: [16, 0],
+              duration: 520,
+              easing: 'easeOutCubic'
+            });
+            singleObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll('.reveal').forEach(el => {
+        if (!el.closest('.features-grid, .steps-grid, .reviews-grid')) {
+          singleObs.observe(el);
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    // 4. Motion (motiondivision/motion) subtle spring tap feedback via ESM
+    window.addEventListener('DOMContentLoaded', () => {
+      initDriveGuardMotion();
+      import('https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm')
+        .then(({ animate }) => {
+          if (prefersReduced) return;
+          document.querySelectorAll('.btn, .gplay-badge, .ps-install-btn').forEach(btn => {
+            btn.addEventListener('pointerdown', () => {
+              animate(btn, { scale: 0.96 }, { type: 'spring', stiffness: 500, damping: 28 });
+            });
+            btn.addEventListener('pointerup', () => {
+              animate(btn, { scale: 1 }, { type: 'spring', stiffness: 420, damping: 22 });
+            });
+            btn.addEventListener('pointerleave', () => {
+              animate(btn, { scale: 1 }, { duration: 0.15 });
+            });
+          });
+        })
+        .catch(() => {});
+    });
 
     // Active Nav Highlight on Scroll
     const sections = ['home', 'features', 'how-it-works', 'faq'];
