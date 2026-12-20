@@ -916,21 +916,24 @@
       border-top: 1px solid #f1f5f7;
     }
     .toy-avatar {
-      width: 46px;
-      height: 46px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12), inset 0 2px 3px rgba(255, 255, 255, 0.7);
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
       border: 2px solid #ffffff;
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       overflow: hidden;
+      background: #f1f5f9;
     }
-    .toy-avatar svg {
+    .toy-avatar img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
+      object-position: top center;
       display: block;
     }
     .reviewer strong { display: block; font-size: 13.5px; }
@@ -1555,7 +1558,7 @@
           <p class="review-text" style="margin-top:12px;">“Super clean and lightweight. I use it on every Chennai–Coimbatore highway drive — the smart alerts genuinely keep me focused.”</p>
         </div>
         <div class="reviewer">
-          <span class="toy-avatar" data-toy="arun" aria-hidden="true"></span>
+          <span class="toy-avatar"><img src="assets/avatar-1.jpg" alt="Arun Kumar" loading="lazy" /></span>
           <div><strong>Arun Kumar</strong><span>Daily Highway Commuter</span></div>
         </div>
       </div>
@@ -1572,7 +1575,7 @@
           <p class="review-text" style="margin-top:12px;">“My family loves the 1-tap live trip share. Whenever I drive late from office, they can see my ETA without calling repeatedly.”</p>
         </div>
         <div class="reviewer">
-          <span class="toy-avatar" data-toy="priya" aria-hidden="true"></span>
+          <span class="toy-avatar"><img src="assets/avatar-2.jpg" alt="Priya Ramesh" loading="lazy" /></span>
           <div><strong>Priya Ramesh</strong><span>City Car Owner</span></div>
         </div>
       </div>
@@ -1589,7 +1592,7 @@
           <p class="review-text" style="margin-top:12px;">“Zero clutter, zero battery drain, and works smoothly even on budget Android phones. Best driving companion app right now.”</p>
         </div>
         <div class="reviewer">
-          <span class="toy-avatar" data-toy="vignesh" aria-hidden="true"></span>
+          <span class="toy-avatar"><img src="assets/avatar-3.jpg" alt="Vignesh S." loading="lazy" /></span>
           <div><strong>Vignesh S.</strong><span>Fleet Driver</span></div>
         </div>
       </div>
@@ -1607,7 +1610,7 @@
           <p class="review-text" style="margin-top:12px;">“I drive night shifts regularly and the smart fatigue voice alerts are a lifesaver. Instant response without any annoying popups.”</p>
         </div>
         <div class="reviewer">
-          <span class="toy-avatar" data-toy="karthik" aria-hidden="true"></span>
+          <span class="toy-avatar"><img src="assets/avatar-5.jpg" alt="Karthik M." loading="lazy" /></span>
           <div><strong>Karthik M.</strong><span>Night Shift IT Commuter</span></div>
         </div>
       </div>
@@ -1624,7 +1627,7 @@
           <p class="review-text" style="margin-top:12px;">“Solo weekend drives feel much safer now. Knowing 1-tap SOS sends my live GPS immediately gives me real peace of mind.”</p>
         </div>
         <div class="reviewer">
-          <span class="toy-avatar" data-toy="divya" aria-hidden="true"></span>
+          <span class="toy-avatar"><img src="assets/avatar-4.jpg" alt="Divya Sundar" loading="lazy" /></span>
           <div><strong>Divya Sundar</strong><span>Weekend Road Tripper</span></div>
         </div>
       </div>
@@ -1641,7 +1644,7 @@
           <p class="review-text" style="margin-top:12px;">“The Drive Score summary after each outstation trip actually improved my braking smoothness and fuel mileage.”</p>
         </div>
         <div class="reviewer">
-          <span class="toy-avatar" data-toy="senthil" aria-hidden="true"></span>
+          <span class="toy-avatar"><img src="assets/avatar-9.jpg" alt="Senthil Nathan" loading="lazy" /></span>
           <div><strong>Senthil Nathan</strong><span>Outstation Cab Partner</span></div>
         </div>
       </div>
@@ -1658,7 +1661,7 @@
           <p class="review-text" style="margin-top:12px;">“My parents can track our airport pickups live right from a simple link — they don't even need to install another app.”</p>
         </div>
         <div class="reviewer">
-          <span class="toy-avatar" data-toy="meenakshi" aria-hidden="true"></span>
+          <span class="toy-avatar"><img src="assets/avatar-6.jpg" alt="Meenakshi R." loading="lazy" /></span>
           <div><strong>Meenakshi R.</strong><span>Family SUV Owner</span></div>
         </div>
       </div>
@@ -1675,7 +1678,7 @@
           <p class="review-text" style="margin-top:12px;">“I'm on the road 6 hours a day for field visits. DriveGuard runs quietly all day without heating up my phone.”</p>
         </div>
         <div class="reviewer">
-          <span class="toy-avatar" data-toy="deepak" aria-hidden="true"></span>
+          <span class="toy-avatar"><img src="assets/avatar-7.jpg" alt="Deepak Raj" loading="lazy" /></span>
           <div><strong>Deepak Raj</strong><span>Sales Field Executive</span></div>
         </div>
       </div>
@@ -1692,7 +1695,7 @@
           <p class="review-text" style="margin-top:12px;">“As a new driver, the gentle speed and road alerts gave me so much confidence in city traffic without feeling overwhelming.”</p>
         </div>
         <div class="reviewer">
-          <span class="toy-avatar" data-toy="harini" aria-hidden="true"></span>
+          <span class="toy-avatar"><img src="assets/avatar-8.jpg" alt="Harini Vel" loading="lazy" /></span>
           <div><strong>Harini Vel</strong><span>New Car Driver</span></div>
         </div>
       </div>
@@ -2036,76 +2039,8 @@
       }
     }
 
-    // Cute 3D-Shaded Vinyl Toy Character Avatars (Pinterest-style)
-    const TOY_PRESETS = {
-      arun:      { bg: '#e9f6d5', shirt: '#0f172a', skin: '#f3b78b', hair: '#1e293b', accessory: 'glasses' },
-      priya:     { bg: '#e0f4f7', shirt: '#84cc16', skin: '#eeb084', hair: '#271a14', accessory: 'bun' },
-      vignesh:   { bg: '#fef3c7', shirt: '#008292', skin: '#e3a274', hair: '#1e293b', accessory: 'cap' },
-      karthik:   { bg: '#e8edf5', shirt: '#334155', skin: '#f1b88e', hair: '#18181b', accessory: 'headphones' },
-      divya:     { bg: '#fce7f3', shirt: '#0f766e', skin: '#f4be96', hair: '#2c1b18', accessory: 'bun' },
-      senthil:   { bg: '#ecfccb', shirt: '#1e293b', skin: '#dfa073', hair: '#111827', accessory: 'glasses' },
-      meenakshi: { bg: '#e0f2fe', shirt: '#65a30d', skin: '#f2b78d', hair: '#241814', accessory: 'bun' },
-      deepak:    { bg: '#fef9c3', shirt: '#064e59', skin: '#e8a87c', hair: '#1c1917', accessory: 'cap' },
-      harini:    { bg: '#ede9fe', shirt: '#84cc16', skin: '#f5c09a', hair: '#2a1b16', accessory: 'headphones' }
-    };
-
-    function buildToySvg(key) {
-      const p = TOY_PRESETS[key] || TOY_PRESETS.arun;
-      const id = `g_${key}`;
-      const capSvg = p.accessory === 'cap'
-        ? `<path d="M16 25 C17 12, 47 12, 48 25 Z" fill="#1e293b"/><rect x="14" y="22" width="38" height="4.5" rx="2.2" fill="#84cc16"/>`
-        : '';
-      const bunSvg = p.accessory === 'bun'
-        ? `<circle cx="32" cy="11" r="7" fill="${p.hair}"/><path d="M15 29 C15 14, 49 14, 49 29 C46 21, 18 21, 15 29 Z" fill="${p.hair}"/>`
-        : (p.accessory !== 'cap' ? `<path d="M16 27 C17 13, 47 13, 48 27 C43 20, 21 20, 16 27 Z" fill="${p.hair}"/>` : '');
-      const glassesSvg = p.accessory === 'glasses'
-        ? `<circle cx="25.5" cy="31" r="4.3" fill="rgba(255,255,255,0.28)" stroke="#0f172a" stroke-width="1.7"/><circle cx="38.5" cy="31" r="4.3" fill="rgba(255,255,255,0.28)" stroke="#0f172a" stroke-width="1.7"/><line x1="29.8" y1="31" x2="34.2" y2="31" stroke="#0f172a" stroke-width="1.7"/>`
-        : '';
-      const headphonesSvg = p.accessory === 'headphones'
-        ? `<path d="M15 30 C15 15, 49 15, 49 30" fill="none" stroke="#1e293b" stroke-width="3"/><rect x="11.5" y="26" width="5" height="10" rx="2.5" fill="#84cc16"/><rect x="47.5" y="26" width="5" height="10" rx="2.5" fill="#84cc16"/>`
-        : '';
-      return `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <radialGradient id="${id}_skin" cx="38%" cy="32%" r="65%">
-            <stop offset="0%" stop-color="#ffe1c6"/>
-            <stop offset="55%" stop-color="${p.skin}"/>
-            <stop offset="100%" stop-color="#c9845a"/>
-          </radialGradient>
-          <radialGradient id="${id}_shirt" cx="35%" cy="25%" r="75%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#000000" stop-opacity="0.18"/>
-          </radialGradient>
-        </defs>
-        <rect width="64" height="64" fill="${p.bg}"/>
-        <!-- 3D Toy Body -->
-        <path d="M12 64 C13 48, 22 44, 32 44 C42 44, 51 48, 52 64 Z" fill="${p.shirt}"/>
-        <path d="M12 64 C13 48, 22 44, 32 44 C42 44, 51 48, 52 64 Z" fill="url(#${id}_shirt)"/>
-        <!-- Ears -->
-        <circle cx="16.5" cy="32" r="4" fill="${p.skin}"/>
-        <circle cx="47.5" cy="32" r="4" fill="${p.skin}"/>
-        <!-- 3D Toy Head -->
-        <circle cx="32" cy="30" r="15.5" fill="url(#${id}_skin)"/>
-        <!-- Glossy Toy Forehead Highlight -->
-        <ellipse cx="26" cy="23" rx="4.5" ry="2.2" fill="#ffffff" opacity="0.32" transform="rotate(-18 26 23)"/>
-        ${bunSvg}${capSvg}${headphonesSvg}
-        <!-- Cute Eyes & Shine -->
-        <circle cx="25.5" cy="31" r="2.1" fill="#0f172a"/><circle cx="26.2" cy="30.3" r="0.7" fill="#ffffff"/>
-        <circle cx="38.5" cy="31" r="2.1" fill="#0f172a"/><circle cx="39.2" cy="30.3" r="0.7" fill="#ffffff"/>
-        <!-- Rosy Cheeks -->
-        <ellipse cx="21.5" cy="35" rx="2.6" ry="1.5" fill="#fb7185" opacity="0.45"/>
-        <ellipse cx="42.5" cy="35" rx="2.6" ry="1.5" fill="#fb7185" opacity="0.45"/>
-        <!-- Happy Smile -->
-        <path d="M27.5 36.8 Q32 40.8 36.5 36.8" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
-        ${glassesSvg}
-      </svg>`;
-    }
-
     // 3D Interactive Card Tilt + Scroll Progress + Subtle Phone Parallax
     function initInteractiveMotion() {
-      document.querySelectorAll('.toy-avatar[data-toy]').forEach(el => {
-        el.innerHTML = buildToySvg(el.dataset.toy);
-      });
-
       const progressBar = document.getElementById('scrollProgress');
       const phoneEl = document.querySelector('.phone-frame');
       window.addEventListener('scroll', () => {
