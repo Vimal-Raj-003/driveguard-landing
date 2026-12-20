@@ -906,6 +906,69 @@
       color: var(--ink-deep);
       transform: scale(1.04);
     }
+
+    /* Auto-Sliding 5-Screen App Carousel */
+    .app-carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .app-carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .app-carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .carousel-bar {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+    }
+    .carousel-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .carousel-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.38);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .carousel-dot.active {
+      width: 16px;
+      background: var(--brand-lime-bright);
+    }
     .app-preview-copy h2 {
       font-size: clamp(24px, 2.8vw, 32px);
       font-weight: 800;
@@ -1641,9 +1704,34 @@
           <video id="driveguardVideo" src="assets/driveguard-demo.mp4" autoplay muted loop playsinline preload="metadata"></video>
           <button type="button" class="mute-toggle" onclick="toggleDemoSound(this)">🔇 Sound Off</button>
         </div>
-        <div class="app-media-card">
-          <span class="media-chip"><i></i>Face Calibration</span>
-          <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration App Screen" loading="lazy" />
+        <div class="app-media-card" id="appCarouselCard" onmouseenter="pauseAppCarousel()" onmouseleave="startAppCarousel()">
+          <div id="appCarouselTrack" class="app-carousel-track">
+            <div class="app-carousel-slide" data-label="Smart Face Calibration">
+              <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration" />
+            </div>
+            <div class="app-carousel-slide" data-label="Home Dashboard">
+              <img src="assets/app-screen-1.png" alt="DriveGuard Home Dashboard" loading="lazy" />
+            </div>
+            <div class="app-carousel-slide" data-label="Live Map &amp; Eye Alert">
+              <img src="assets/app-screen-2.png" alt="DriveGuard Live Map &amp; Eye Alert" loading="lazy" />
+            </div>
+            <div class="app-carousel-slide" data-label="Auto SOS Call">
+              <img src="assets/app-screen-3.png" alt="DriveGuard Auto SOS Call" loading="lazy" />
+            </div>
+            <div class="app-carousel-slide" data-label="Emergency Shield">
+              <img src="assets/app-screen-4.png" alt="DriveGuard Emergency Profile Shield" loading="lazy" />
+            </div>
+          </div>
+          <div class="carousel-bar">
+            <span id="carouselLabel" class="carousel-label">Smart Face Calibration</span>
+            <div class="carousel-dots" id="carouselDots">
+              <button type="button" class="carousel-dot active" aria-label="Slide 1" onclick="goAppSlide(0)"></button>
+              <button type="button" class="carousel-dot" aria-label="Slide 2" onclick="goAppSlide(1)"></button>
+              <button type="button" class="carousel-dot" aria-label="Slide 3" onclick="goAppSlide(2)"></button>
+              <button type="button" class="carousel-dot" aria-label="Slide 4" onclick="goAppSlide(3)"></button>
+              <button type="button" class="carousel-dot" aria-label="Slide 5" onclick="goAppSlide(4)"></button>
+            </div>
+          </div>
         </div>
       </div>
       <div class="app-preview-copy">
@@ -1972,6 +2060,42 @@
       if (!vid.muted) vid.play().catch(() => {});
       btn.textContent = vid.muted ? '🔇 Sound Off' : '🔊 Sound On';
     }
+
+    // Auto-Sliding 5-Screen DriveGuard App Carousel
+    let appSlideIdx = 0;
+    let appSlideTimer = null;
+    const appSlideLabels = [
+      'Smart Face Calibration',
+      'Home Dashboard',
+      'Live Map & Eye Alert',
+      'Auto SOS Call',
+      'Emergency Shield'
+    ];
+
+    function goAppSlide(idx) {
+      const track = document.getElementById('appCarouselTrack');
+      const label = document.getElementById('carouselLabel');
+      const dots = document.querySelectorAll('#carouselDots .carousel-dot');
+      if (!track) return;
+      appSlideIdx = (idx + appSlideLabels.length) % appSlideLabels.length;
+      track.style.transform = `translateX(-${appSlideIdx * 100}%)`;
+      if (label) label.textContent = appSlideLabels[appSlideIdx];
+      dots.forEach((d, i) => d.classList.toggle('active', i === appSlideIdx));
+    }
+
+    function startAppCarousel() {
+      pauseAppCarousel();
+      appSlideTimer = setInterval(() => goAppSlide(appSlideIdx + 1), 2800);
+    }
+
+    function pauseAppCarousel() {
+      if (appSlideTimer) {
+        clearInterval(appSlideTimer);
+        appSlideTimer = null;
+      }
+    }
+
+    startAppCarousel();
 
     function toggleMenu() {
       document.getElementById('mobileDrawer').classList.toggle('open');
