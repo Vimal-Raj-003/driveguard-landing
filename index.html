@@ -818,6 +818,83 @@
       padding: 0 4px;
     }
 
+    /* Real App Preview Showcase Section */
+    .app-preview-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: 44px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 40px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.05);
+    }
+    .app-preview-media {
+      display: flex;
+      justify-content: center;
+    }
+    .app-shot-frame {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.18);
+      border: 4px solid #ffffff;
+      background: #0f172a;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+    }
+    .app-shot-frame:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 28px 56px rgba(15, 23, 42, 0.24);
+    }
+    .app-shot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .app-preview-copy h2 {
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-top: 6px;
+    }
+    .app-preview-copy > p {
+      margin-top: 12px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .app-check-list {
+      list-style: none;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .app-check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .app-check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(132, 204, 22, 0.2);
+      color: #3f6212;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
     /* How It Works */
     .soft-band {
       background: var(--bg-soft);
@@ -1146,6 +1223,16 @@
         grid-template-columns: 1fr;
         gap: 16px;
       }
+      .app-preview-grid {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+        gap: 28px;
+        text-align: center;
+      }
+      .app-check-list li {
+        justify-content: center;
+        text-align: left;
+      }
     }
 
     @media (max-width: 720px) {
@@ -1397,7 +1484,7 @@
 
             <div class="ps-shots">
               <div class="ps-shot-img-card">
-                <img src="assets/playstore-shot-1.jpg" alt="DriveGuard Live Road Alerts" />
+                <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration" />
               </div>
               <div class="ps-shot-img-card">
                 <img src="assets/playstore-shot-2.jpg" alt="DriveGuard Family Trip Share" />
@@ -1482,6 +1569,42 @@
         </div>
         <h3>Drive Score Insights</h3>
         <p>Clean post-trip summaries help you monitor smooth braking, safe speeds, and daily driving habits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inside DriveGuard Beta — Real App Preview -->
+  <section id="app-preview" class="section" style="padding-top: 10px;">
+    <div class="app-preview-grid reveal">
+      <div class="app-preview-media">
+        <div class="app-shot-frame">
+          <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration App Screen" loading="lazy" />
+        </div>
+      </div>
+      <div class="app-preview-copy">
+        <span class="eyebrow">Inside DriveGuard Beta</span>
+        <h2>Smart Face Calibration &amp; Eye-Tracking Setup</h2>
+        <p>Before every journey, DriveGuard calibrates your natural eye and head-pose baseline in seconds — delivering accurate drowsiness and road-focus alerts tailored to you.</p>
+        <ul class="app-check-list">
+          <li>
+            <span class="app-check-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Instant AI Eye &amp; Head-Pose Baseline Calibration
+          </li>
+          <li>
+            <span class="app-check-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Real-Time “Eyes Open” Status &amp; Fatigue Detection
+          </li>
+          <li>
+            <span class="app-check-icon">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Quick 1-Tap Driver &amp; Vehicle Profile Setup
+          </li>
+        </ul>
       </div>
     </div>
   </section>
