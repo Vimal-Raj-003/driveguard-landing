@@ -2248,33 +2248,72 @@
       btn.textContent = vid.muted ? '🔇 Sound Off' : '🔊 Sound On';
     }
 
-    // Guarantee Reliable Auto-Play on Load & Scroll (Desktop + Mobile)
+    // Bulletproof Infinite Video Loop (Zero Stall on Range Requests + Seamless Restart)
     function ensureVideoAutoplay() {
       const vid = document.getElementById('driveguardVideo');
       if (!vid) return;
       vid.muted = true;
       vid.defaultMuted = true;
       vid.loop = true;
+
       const tryPlay = () => {
         const p = vid.play();
         if (p && typeof p.catch === 'function') p.catch(() => {});
       };
-      tryPlay();
-      vid.addEventListener('loadeddata', tryPlay);
-      vid.addEventListener('canplay', tryPlay);
+
+      // Pre-restart 0.25s before end so browser never stalls on last frame
+      vid.addEventListener('timeupdate', () => {
+        if (vid.duration && isFinite(vid.duration) && vid.currentTime >= vid.duration - 0.25) {
+          vid.currentTime = 0.01;
+          tryPlay();
+        }
+      });
+
       vid.addEventListener('ended', () => {
-        vid.currentTime = 0;
+        vid.currentTime = 0.01;
         tryPlay();
       });
+
+      vid.addEventListener('loadeddata', tryPlay);
+      vid.addEventListener('canplay', tryPlay);
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) tryPlay();
       });
+
+      // Watchdog: if video ever stalls near the end, immediately restart
+      setInterval(() => {
+        if (vid.ended || (vid.duration && vid.paused && vid.currentTime >= vid.duration - 0.5)) {
+          vid.currentTime = 0.01;
+          tryPlay();
+        }
+      }, 900);
+
+      // Load video into local Blob memory once so every loop is 100% instant with zero server range stalls
+      fetch(vid.getAttribute('src'))
+        .then(r => r.ok ? r.blob() : null)
+        .then(blob => {
+          if (!blob) return;
+          const wasMuted = vid.muted;
+          const curTime = vid.currentTime || 0;
+          const blobUrl = URL.createObjectURL(blob);
+          vid.src = blobUrl;
+          vid.muted = wasMuted;
+          vid.addEventListener('loadedmetadata', () => {
+            if (curTime > 0 && curTime < (vid.duration || 999) - 0.5) {
+              vid.currentTime = curTime;
+            }
+            tryPlay();
+          }, { once: true });
+        })
+        .catch(() => {});
+
       const vidObs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) tryPlay();
         });
       }, { threshold: 0.05 });
       vidObs.observe(vid);
+      tryPlay();
     }
 
     // Interactive Play Store Install Button Inside Real Hand-Held Phone
