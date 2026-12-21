@@ -1129,60 +1129,43 @@
       display: flex;
       width: 100%;
       height: 100%;
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .slider-slide {
       min-width: 100%;
       height: 100%;
       position: relative;
     }
-    /* Animated Snappy Tap-Ripple Indicator Showing Exact Click Spot on Each Step */
-    .tap-hotspot {
+    /* Subtle Real Play Store Download Progress Overlay on Step 3 Install Button */
+    .install-progress-bar {
       position: absolute;
-      z-index: 6;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .tap-ring {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(132, 204, 22, 0.34);
-      border: 2.5px solid #84cc16;
-      box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.75);
+      left: 7%;
+      top: 38.8%;
+      width: 86%;
+      height: 6.8%;
+      border-radius: 999px;
+      background: #016f4e;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: tapPop 1.1s ease-out infinite;
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
     }
-    .tap-ring::after {
-      content: '';
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #84cc16;
-      box-shadow: 0 0 10px #a3e635;
+    .install-progress-bar.active { opacity: 1; }
+    .install-progress-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: #01875f;
+      transition: width 1.1s ease-out;
     }
-    .tap-tag {
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      color: #a3e635;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.35);
-    }
-    @keyframes tapPop {
-      0% { transform: scale(0.82); box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.8); }
-      55% { transform: scale(1.08); box-shadow: 0 0 0 16px rgba(132, 204, 22, 0); }
-      100% { transform: scale(0.88); box-shadow: 0 0 0 0 rgba(132, 204, 22, 0); }
-    }
+    .install-progress-bar.active .install-progress-fill { width: 100%; }
+    .install-progress-text { position: relative; z-index: 2; }
     .dl-live-step {
       display: inline-flex;
       align-items: center;
@@ -1948,14 +1931,14 @@
           </div>
         </div>
 
-        <!-- Row 2: Clean 2-Column Auto-Sliding Download Phone -->
-        <div class="dl-slider-card reveal" onmouseenter="pauseDownloadSlider()" onmouseleave="startDownloadSlider()">
+        <!-- Row 2: Clean Continuous Auto-Playing 4-Step Download Phone (No Hover Freeze, No Green Dots) -->
+        <div class="dl-slider-card reveal">
           <div class="dl-slider-copy">
             <span class="bento-badge">4-Step Install</span>
             <h3>Download in 30 Seconds</h3>
             <p>Open Play Store, search DriveGuard, tap Install (18 MB), and start driving protected.</p>
             <div>
-              <span id="dlLiveStep" class="dl-live-step"><i></i>Step 1/4 — Tap Search on Play Store</span>
+              <span id="dlLiveStep" class="dl-live-step"><i></i>Step 1/4 — Open Google Play Store</span>
             </div>
             <div style="margin-top:18px;">
               <button type="button" class="btn btn-cyan" onclick="openBetaModal()">Download Beta Free</button>
@@ -1969,31 +1952,19 @@
                   <div id="downloadTrack" class="slider-track">
                     <div class="slider-slide">
                       <img src="assets/dl-step-1.jpg" alt="Step 1: Open Play Store" loading="lazy" />
-                      <div class="tap-hotspot" style="top:13.5%;left:48%;">
-                        <span class="tap-ring"></span>
-                        <span class="tap-tag">1. Tap Search</span>
-                      </div>
                     </div>
                     <div class="slider-slide">
                       <img src="assets/dl-step-2.jpg" alt="Step 2: Search DriveGuard" loading="lazy" />
-                      <div class="tap-hotspot" style="top:37%;left:52%;">
-                        <span class="tap-ring"></span>
-                        <span class="tap-tag">2. Tap DriveGuard</span>
-                      </div>
                     </div>
                     <div class="slider-slide">
-                      <img src="assets/dl-step-3.jpg" alt="Step 3: Tap Install" loading="lazy" />
-                      <div class="tap-hotspot" style="top:42%;left:50%;">
-                        <span class="tap-ring"></span>
-                        <span class="tap-tag">3. Tap Install</span>
+                      <img src="assets/dl-step-3.jpg" alt="Step 3: Installing DriveGuard" loading="lazy" />
+                      <div id="installProgBar" class="install-progress-bar">
+                        <div class="install-progress-fill"></div>
+                        <span class="install-progress-text">Installing DriveGuard...</span>
                       </div>
                     </div>
                     <div class="slider-slide">
                       <img src="assets/dl-step-4.jpg" alt="Step 4: Open DriveGuard" loading="lazy" />
-                      <div class="tap-hotspot" style="top:84%;left:50%;">
-                        <span class="tap-ring"></span>
-                        <span class="tap-tag">4. Start Driving ✓</span>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -2332,26 +2303,36 @@
       }, 240);
     }
 
-    // Snappy Fast Auto-Sliding 4-Step Google Play Store Download Walkthrough (1.65s per step)
+    // Continuous Fast Auto-Playing 4-Step Play Store Install Flow (Never Freezes on Hover!)
     let dlIdx = 0, dlTimer = null;
     const dlStepTexts = [
-      'Step 1/4 — Tap Search on Play Store',
-      'Step 2/4 — Search & Tap DriveGuard',
-      'Step 3/4 — Tap Green Install Button',
+      'Step 1/4 — Open Google Play Store',
+      'Step 2/4 — Search “DriveGuard”',
+      'Step 3/4 — Installing DriveGuard Beta',
       'Step 4/4 — Open & Start Driving Safe'
     ];
     function goDownloadSlide(idx) {
       const track = document.getElementById('downloadTrack');
       const dots = document.querySelectorAll('#downloadDots .slider-dot');
       const liveStep = document.getElementById('dlLiveStep');
+      const progBar = document.getElementById('installProgBar');
       if (!track) return;
       dlIdx = (idx + 4) % 4;
       track.style.transform = `translateX(-${dlIdx * 100}%)`;
       dots.forEach((d, i) => d.classList.toggle('active', i === dlIdx));
       if (liveStep) liveStep.innerHTML = `<i></i>${dlStepTexts[dlIdx]}`;
+      if (progBar) {
+        progBar.classList.remove('active');
+        if (dlIdx === 2) {
+          void progBar.offsetWidth;
+          setTimeout(() => progBar.classList.add('active'), 180);
+        }
+      }
     }
-    function startDownloadSlider() { pauseDownloadSlider(); dlTimer = setInterval(() => goDownloadSlide(dlIdx + 1), 1650); }
-    function pauseDownloadSlider() { if (dlTimer) { clearInterval(dlTimer); dlTimer = null; } }
+    function startDownloadSlider() {
+      if (dlTimer) clearInterval(dlTimer);
+      dlTimer = setInterval(() => goDownloadSlide(dlIdx + 1), 1500);
+    }
     startDownloadSlider();
 
     // Reviews Toggle
