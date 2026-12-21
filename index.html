@@ -398,35 +398,29 @@
     .flagship-phone {
       position: relative;
       z-index: 3;
-      width: 278px;
-      aspect-ratio: 9 / 19;
-      border-radius: 42px;
-      padding: 9px;
-      background: linear-gradient(145deg, #475569 0%, #1e293b 35%, #0f172a 100%);
-      box-shadow:
-        0 30px 68px rgba(15, 23, 42, 0.26),
-        0 10px 24px rgba(15, 23, 42, 0.14),
-        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 3 / 4;
       will-change: transform;
     }
     .flagship-screen {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 34px;
+      position: absolute;
+      left: 23.3%;
+      top: 7.7%;
+      width: 44.4%;
+      height: 73.2%;
+      border-radius: 16px;
       overflow: hidden;
       background: #0f172a;
+      z-index: 2;
     }
-    .flagship-screen::after {
-      content: '';
+    .hand-overlay-img {
       position: absolute;
-      top: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 68px;
-      height: 16px;
-      border-radius: 999px;
-      background: #0b0f17;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
       z-index: 4;
       pointer-events: none;
     }
@@ -436,9 +430,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: top center;
       opacity: 0;
-      transform: scale(1.04);
+      transform: scale(1.03);
       transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .flagship-screen img.active {
@@ -1151,7 +1145,7 @@
       .hero { padding: 26px 16px 36px; }
       .hero-ctas { flex-direction: column; }
       .hero-ctas .btn { width: 100%; max-width: 300px; }
-      .flagship-phone { width: 248px; }
+      .flagship-phone { max-width: 340px; }
       .radar-glow { width: 310px; height: 310px; }
       .section { padding: 48px 16px; }
       .bento-card { padding: 20px; }
@@ -1275,6 +1269,7 @@
             <img src="assets/app-screen-3.png" alt="DriveGuard Auto SOS Call" />
             <img src="assets/app-screen-4.png" alt="DriveGuard Emergency Shield" />
           </div>
+          <img src="assets/hero-hand-phone.png" alt="Real human hand holding DriveGuard smartphone" class="hand-overlay-img" />
         </div>
 
         <div class="screen-pills" id="heroScreenPills">
