@@ -416,12 +416,72 @@
       to { transform: rotate(360deg); }
     }
 
-    .flagship-phone {
+    .hero-carousel {
       position: relative;
       z-index: 3;
       width: 100%;
       max-width: 430px;
       aspect-ratio: 3 / 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateX(34px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+    .hero-slide.exit-left {
+      opacity: 0;
+      transform: translateX(-34px) scale(0.96);
+    }
+    .hero-slide-2-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      cursor: pointer;
+      filter: drop-shadow(0 22px 34px rgba(15, 23, 42, 0.22));
+    }
+    .hero-dots {
+      position: relative;
+      z-index: 4;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      border: none;
+      background: #cbd5e1;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.28s ease, background 0.28s ease;
+    }
+    .hero-dot.active {
+      width: 24px;
+      background: var(--lime);
+    }
+
+    .flagship-phone {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
       will-change: transform;
     }
     .flagship-screen {
@@ -1878,7 +1938,7 @@
       .hero { padding: 26px 16px 36px; }
       .hero-ctas { flex-direction: column; }
       .hero-ctas .btn { width: 100%; max-width: 300px; }
-      .flagship-phone { max-width: 340px; }
+      .hero-carousel, .flagship-phone { max-width: 340px; }
       .phone-flow-row {
         display: flex;
         flex-direction: column;
@@ -1995,11 +2055,14 @@
         </div>
       </div>
 
-      <!-- Real Human Hand Holding Authentic Google Play Store DriveGuard Phone -->
-      <div class="hero-stage">
+      <!-- Auto-Sliding Hero Visual Stage: Slide 1 (Hand-Held Play Store Phone) + Slide 2 (Thumbs-Up Giant Play Store Phone) -->
+      <div class="hero-stage" style="flex-direction:column;">
         <div class="radar-glow" aria-hidden="true"></div>
 
-        <div class="flagship-phone" id="heroPhone">
+        <div class="hero-carousel" id="heroCarousel">
+          <!-- Slide 1: Real Human Hand Holding Authentic Google Play Store DriveGuard Phone -->
+          <div class="hero-slide active" id="heroSlide0">
+            <div class="flagship-phone" id="heroPhone">
           <div class="flagship-screen">
             <div class="ps-statusbar">
               <span>9:41</span>
@@ -2078,6 +2141,18 @@
           </div>
 
           <img src="assets/hero-hand-phone.png" alt="Real human hand holding DriveGuard smartphone" class="hand-overlay-img" />
+            </div>
+          </div>
+
+          <!-- Slide 2: Cheerful User Thumbs-Up Beside Giant DriveGuard Play Store Phone -->
+          <div class="hero-slide" id="heroSlide1">
+            <img src="assets/hero-slide-2.png" alt="DriveGuard Beta on Google Play Store" class="hero-slide-2-img" onclick="openBetaModal()" />
+          </div>
+        </div>
+
+        <div class="hero-dots" aria-label="Hero showcase slides">
+          <button type="button" class="hero-dot active" aria-label="Slide 1" onclick="goHeroSlide(0)"></button>
+          <button type="button" class="hero-dot" aria-label="Slide 2" onclick="goHeroSlide(1)"></button>
         </div>
       </div>
     </section>
@@ -2609,6 +2684,29 @@
     }
 
     // Continuous Fast Auto-Playing 4-Step Play Store Install Flow (Never Freezes on Hover!)
+    // Hero Header 2-Slide Auto-Slider (Hand-Held Play Store Phone <-> Thumbs-Up Giant Play Store Phone)
+    let heroSlideIdx = 0, heroSlideTimer = null;
+    function goHeroSlide(idx) {
+      const s0 = document.getElementById('heroSlide0');
+      const s1 = document.getElementById('heroSlide1');
+      const dots = document.querySelectorAll('.hero-dots .hero-dot');
+      if (!s0 || !s1) return;
+      const slides = [s0, s1];
+      const prev = heroSlideIdx;
+      heroSlideIdx = (idx + 2) % 2;
+      if (prev !== heroSlideIdx) {
+        slides[prev].classList.remove('active');
+        slides[prev].classList.add('exit-left');
+        setTimeout(() => slides[prev].classList.remove('exit-left'), 680);
+      }
+      slides[heroSlideIdx].classList.remove('exit-left');
+      slides[heroSlideIdx].classList.add('active');
+      dots.forEach((d, i) => d.classList.toggle('active', i === heroSlideIdx));
+      if (heroSlideTimer) clearInterval(heroSlideTimer);
+      heroSlideTimer = setInterval(() => goHeroSlide(heroSlideIdx + 1), 3600);
+    }
+    heroSlideTimer = setInterval(() => goHeroSlide(heroSlideIdx + 1), 3600);
+
     let dlIdx = 0, dlTimer = null;
     const dlStepTexts = [
       'Step 1/4 — Open Google Play Store',
