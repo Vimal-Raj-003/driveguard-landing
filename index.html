@@ -104,15 +104,15 @@
     }
     .navbar {
       max-width: 1120px;
-      height: 64px;
+      height: 58px;
       margin: 0 auto;
-      padding: 0 14px 0 18px;
+      padding: 0 12px 0 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(226, 232, 240, 0.95);
-      box-shadow: 0 10px 32px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -189,16 +189,20 @@
       gap: 10px;
       flex-shrink: 0;
     }
+    .nav-actions .btn {
+      padding: 8px 18px;
+      font-size: 13px;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       border-radius: 999px;
-      padding: 11px 22px;
+      padding: 10px 20px;
       border: none;
       cursor: pointer;
       text-decoration: none;
@@ -286,43 +290,43 @@
 
     /* HERO — 2026 Crisp Light + Matte Slate & Electric Lime */
     .hero {
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 42px 24px 52px;
+      padding: 28px 24px 28px;
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
+      grid-template-columns: 1.05fr 0.95fr;
       align-items: center;
-      gap: 44px;
+      gap: 36px;
     }
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: #ffffff;
       border: 1px solid #dce4ec;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-      font-size: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--slate-deep);
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
     .hero-eyebrow span {
       background: var(--lime);
       color: var(--slate-deep);
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
       letter-spacing: 0.04em;
     }
     .hero-title {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(38px, 5.1vw, 64px);
+      font-size: clamp(34px, 4.4vw, 54px);
       font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.04em;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
       color: var(--slate-deep);
     }
     .hero-title .grad {
@@ -331,30 +335,38 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+    .hero-subtitle {
+      margin-top: 12px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--slate);
+      line-height: 1.45;
+      max-width: 460px;
+    }
     .hero-sub {
-      margin-top: 20px;
-      font-size: 16.5px;
+      margin-top: 8px;
+      font-size: 14.5px;
       color: var(--text-muted);
-      max-width: 490px;
-      line-height: 1.68;
+      max-width: 460px;
+      line-height: 1.62;
     }
     .hero-ctas {
-      margin-top: 28px;
+      margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
     .hero-ctas .btn {
-      padding: 14px 28px;
-      font-size: 15px;
+      padding: 11px 22px;
+      font-size: 14px;
     }
     .hero-trust {
-      margin-top: 24px;
+      margin-top: 18px;
       display: flex;
       flex-wrap: wrap;
-      gap: 18px;
-      font-size: 12.5px;
+      gap: 16px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -399,7 +411,7 @@
       position: relative;
       z-index: 3;
       width: 100%;
-      max-width: 440px;
+      max-width: 430px;
       aspect-ratio: 3 / 4;
       will-change: transform;
     }
@@ -411,8 +423,13 @@
       height: 73.2%;
       border-radius: 16px;
       overflow: hidden;
-      background: #0f172a;
+      background: #ffffff;
       z-index: 2;
+      container-type: inline-size;
+      text-align: left;
+      font-family: 'Roboto', 'Plus Jakarta Sans', -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
     }
     .hand-overlay-img {
       position: absolute;
@@ -424,20 +441,193 @@
       z-index: 4;
       pointer-events: none;
     }
-    .flagship-screen img {
+
+    /* Authentic Google Play Store UI Inside Real Hand-Held Phone */
+    .ps-statusbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4.5cqw 7cqw 2cqw;
+      font-size: 5cqw;
+      font-weight: 700;
+      color: #1f1f1f;
+    }
+    .ps-status-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 2cqw;
+      font-size: 4.4cqw;
+      font-weight: 700;
+    }
+    .ps-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2cqw 6.5cqw 3.5cqw;
+      color: #444746;
+    }
+    .ps-topbar svg { width: 7.5cqw; height: 7.5cqw; }
+    .ps-topbar-right { display: flex; align-items: center; gap: 6cqw; }
+    .ps-app-header {
+      display: flex;
+      align-items: center;
+      gap: 5.5cqw;
+      padding: 1cqw 6.5cqw 4.5cqw;
+    }
+    .ps-app-icon-wrap {
+      width: 24cqw;
+      height: 24cqw;
+      border-radius: 6cqw;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .ps-app-meta h2 {
+      font-size: 7.8cqw;
+      font-weight: 800;
+      color: #1f1f1f;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .ps-dev {
+      font-size: 4.8cqw;
+      font-weight: 700;
+      color: #01875f;
+      margin-top: 1cqw;
+    }
+    .ps-sub {
+      font-size: 4cqw;
+      color: #5f6368;
+      margin-top: 1cqw;
+      display: flex;
+      align-items: center;
+      gap: 1.8cqw;
+    }
+    .ps-sub svg { width: 4.5cqw; height: 4.5cqw; flex-shrink: 0; }
+    .ps-metrics {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr 0.85fr 1fr;
+      padding: 2cqw 4cqw 4.5cqw;
+      text-align: center;
+      align-items: center;
+    }
+    .ps-metric { position: relative; padding: 0 1cqw; }
+    .ps-metric:not(:last-child)::after {
+      content: '';
       position: absolute;
-      inset: 0;
+      right: 0;
+      top: 16%;
+      height: 68%;
+      width: 1px;
+      background: #e3e5e8;
+    }
+    .ps-metric-val {
+      font-size: 4.8cqw;
+      font-weight: 800;
+      color: #1f1f1f;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1cqw;
+    }
+    .ps-age-box {
+      display: inline-block;
+      font-size: 3.8cqw;
+      font-weight: 800;
+      border: 1px solid #1f1f1f;
+      padding: 0 1.4cqw;
+      line-height: 1.3;
+      border-radius: 2px;
+    }
+    .ps-metric-lbl {
+      font-size: 3.6cqw;
+      color: #5f6368;
+      margin-top: 0.8cqw;
+      white-space: nowrap;
+    }
+    .ps-install-wrap { padding: 0 6.5cqw 5cqw; }
+    .ps-install-btn {
+      width: 100%;
+      background: #01875f;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 3.8cqw 6cqw;
+      font-family: inherit;
+      font-size: 5.2cqw;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s ease;
+    }
+    .ps-install-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: shimmerSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .ps-install-btn:hover { background: #016f4e; }
+    .ps-install-btn.installed { background: #064e59; }
+    .ps-shots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5cqw;
+      padding: 0 6.5cqw 4.5cqw;
+    }
+    .ps-shot-img-card {
+      width: 100%;
+      aspect-ratio: 3 / 3.5;
+      border-radius: 4.5cqw;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      background: #0f172a;
+    }
+    .ps-shot-img-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
-      opacity: 0;
-      transform: scale(1.03);
-      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      display: block;
     }
-    .flagship-screen img.active {
-      opacity: 1;
-      transform: scale(1);
+    .ps-about-block {
+      padding: 3.5cqw 6.5cqw 2cqw;
+      border-top: 1px solid #f1f3f4;
+      margin-top: auto;
+    }
+    .ps-about {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 5cqw;
+      font-weight: 700;
+      color: #1f1f1f;
+    }
+    .ps-about svg { width: 6cqw; height: 6cqw; }
+    .ps-about-desc {
+      font-size: 3.9cqw;
+      color: #5f6368;
+      margin-top: 1.5cqw;
+      line-height: 1.35;
+    }
+    .ps-chips {
+      display: flex;
+      gap: 2.5cqw;
+      margin-top: 3cqw;
+      padding-bottom: 3cqw;
+    }
+    .ps-chip {
+      font-size: 3.6cqw;
+      font-weight: 600;
+      color: #444746;
+      border: 1px solid #dadce0;
+      border-radius: 2.5cqw;
+      padding: 1.2cqw 3cqw;
+      background: #ffffff;
     }
 
     /* Floating Frosted Telemetry Chips */
@@ -1120,7 +1310,7 @@
         padding: 34px 20px 44px;
         gap: 36px;
       }
-      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-subtitle, .hero-sub { margin-left: auto; margin-right: auto; }
       .hero-ctas, .hero-trust { justify-content: center; }
       .hud-chip { display: none; }
       .metrics-strip { grid-template-columns: repeat(2, 1fr); }
@@ -1211,8 +1401,9 @@
           Never Drive<br />
           <span class="grad">Drowsy Again.</span>
         </h1>
+        <h2 class="hero-subtitle">Your AI Road-Safety &amp; Eye-Tracking Co-Pilot.</h2>
         <p class="hero-sub">
-          Turn your smartphone into an intelligent AI road-safety co-pilot. Real-time eye-tracking alerts, smart face calibration, and 1-tap Auto-SOS — with zero extra car hardware.
+          Real-time drowsiness alerts, smart face calibration, and 1-tap Auto-SOS right inside your smartphone — zero extra car hardware needed.
         </p>
 
         <div class="hero-ctas">
@@ -1247,37 +1438,89 @@
         </div>
       </div>
 
-      <!-- Interactive Floating Flagship Phone Stage -->
+      <!-- Real Human Hand Holding Authentic Google Play Store DriveGuard Phone -->
       <div class="hero-stage">
         <div class="radar-glow" aria-hidden="true"></div>
 
-        <div class="hud-chip hud-chip-1">
-          <span class="hud-dot"></span>
-          <div><strong>Eyes Open • Focused</strong><small>AI Eye-Tracking Active</small></div>
-        </div>
-
-        <div class="hud-chip hud-chip-2">
-          <span class="hud-dot red"></span>
-          <div><strong>Auto-SOS Armed</strong><small>Instant GPS Dispatch</small></div>
-        </div>
-
-        <div class="flagship-phone" id="heroPhone" onmouseenter="pauseHeroScreens()" onmouseleave="startHeroScreens()">
+        <div class="flagship-phone" id="heroPhone">
           <div class="flagship-screen">
-            <img src="assets/app-screen-2.png" alt="DriveGuard Live Map &amp; Eye Alert" class="active" />
-            <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration" />
-            <img src="assets/app-screen-1.png" alt="DriveGuard Home Dashboard" />
-            <img src="assets/app-screen-3.png" alt="DriveGuard Auto SOS Call" />
-            <img src="assets/app-screen-4.png" alt="DriveGuard Emergency Shield" />
-          </div>
-          <img src="assets/hero-hand-phone.png" alt="Real human hand holding DriveGuard smartphone" class="hand-overlay-img" />
-        </div>
+            <div class="ps-statusbar">
+              <span>9:41</span>
+              <span class="ps-status-icons">
+                <span>5G</span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.5 16.4 10.7 16 12 16s2.5.4 3.5 1.1l1.4-1.4C15.5 14.6 13.8 14 12 14s-3.5.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.5 12.9 9.6 12 12 12s4.5.9 6.3 2.3l1.4-1.4C17.6 11.1 14.9 10 12 10s-5.6 1.1-7.7 2.9z"/></svg>
+                <svg width="13" height="9" viewBox="0 0 24 14" fill="none"><rect x="1" y="2" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="4.5" width="13" height="5" rx="1" fill="currentColor"/><rect x="20.5" y="5" width="2" height="4" rx="1" fill="currentColor"/></svg>
+              </span>
+            </div>
 
-        <div class="screen-pills" id="heroScreenPills">
-          <button type="button" class="screen-pill active" onclick="setHeroScreen(0)">Eye Alert</button>
-          <button type="button" class="screen-pill" onclick="setHeroScreen(1)">Calibration</button>
-          <button type="button" class="screen-pill" onclick="setHeroScreen(2)">Dashboard</button>
-          <button type="button" class="screen-pill" onclick="setHeroScreen(3)">Auto SOS</button>
-          <button type="button" class="screen-pill" onclick="setHeroScreen(4)">Shield</button>
+            <div class="ps-topbar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              <div class="ps-topbar-right">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+              </div>
+            </div>
+
+            <div class="ps-app-header">
+              <span class="logo-crop ps-app-icon-wrap">
+                <img src="assets/driveguard-logo.jpg" alt="DriveGuard Play Store Icon" />
+              </span>
+              <div class="ps-app-meta">
+                <h2>DriveGuard (Beta)</h2>
+                <div class="ps-dev">DriveGuard Technologies</div>
+                <div class="ps-sub">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  Early Access • Play Protect
+                </div>
+              </div>
+            </div>
+
+            <div class="ps-metrics">
+              <div class="ps-metric">
+                <div class="ps-metric-val">Beta</div>
+                <div class="ps-metric-lbl">Early access</div>
+              </div>
+              <div class="ps-metric">
+                <div class="ps-metric-val">18 MB</div>
+                <div class="ps-metric-lbl">Size</div>
+              </div>
+              <div class="ps-metric">
+                <div class="ps-metric-val"><span class="ps-age-box">3+</span></div>
+                <div class="ps-metric-lbl">Rated 3+</div>
+              </div>
+              <div class="ps-metric">
+                <div class="ps-metric-val">Free</div>
+                <div class="ps-metric-lbl">Beta test</div>
+              </div>
+            </div>
+
+            <div class="ps-install-wrap">
+              <button id="installBtn" type="button" class="ps-install-btn" onclick="simulateInstall()">Install</button>
+            </div>
+
+            <div class="ps-shots">
+              <div class="ps-shot-img-card">
+                <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration" />
+              </div>
+              <div class="ps-shot-img-card">
+                <img src="assets/app-screen-2.png" alt="DriveGuard Live Eye Alert" />
+              </div>
+            </div>
+
+            <div class="ps-about-block">
+              <div class="ps-about">
+                <span>About this app</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </div>
+              <div class="ps-about-desc">AI eye-tracking alerts, smart face calibration &amp; instant Auto-SOS protection.</div>
+              <div class="ps-chips">
+                <span class="ps-chip">Auto &amp; Vehicles</span>
+                <span class="ps-chip">Maps &amp; Navigation</span>
+              </div>
+            </div>
+          </div>
+
+          <img src="assets/hero-hand-phone.png" alt="Real human hand holding DriveGuard smartphone" class="hand-overlay-img" />
         </div>
       </div>
     </section>
@@ -1639,24 +1882,31 @@
       btn.textContent = vid.muted ? '🔇 Sound Off' : '🔊 Sound On';
     }
 
-    // Hero Interactive 5-Screen Phone Switcher
-    let heroIdx = 0;
-    let heroTimer = null;
-    function setHeroScreen(idx) {
-      const imgs = document.querySelectorAll('.flagship-screen img');
-      const pills = document.querySelectorAll('#heroScreenPills .screen-pill');
-      heroIdx = (idx + imgs.length) % imgs.length;
-      imgs.forEach((im, i) => im.classList.toggle('active', i === heroIdx));
-      pills.forEach((p, i) => p.classList.toggle('active', i === heroIdx));
+    // Interactive Play Store Install Button Inside Real Hand-Held Phone
+    let installing = false;
+    function simulateInstall() {
+      if (installing) return;
+      const btn = document.getElementById('installBtn');
+      if (!btn) return;
+      if (btn.classList.contains('installed')) {
+        openBetaModal();
+        return;
+      }
+      installing = true;
+      let pct = 0;
+      btn.textContent = 'Installing 0%...';
+      const timer = setInterval(() => {
+        pct += 25;
+        if (pct < 100) {
+          btn.textContent = `Installing ${pct}%...`;
+        } else {
+          clearInterval(timer);
+          btn.textContent = 'Open DriveGuard ✓';
+          btn.classList.add('installed');
+          installing = false;
+        }
+      }, 240);
     }
-    function startHeroScreens() {
-      pauseHeroScreens();
-      heroTimer = setInterval(() => setHeroScreen(heroIdx + 1), 3000);
-    }
-    function pauseHeroScreens() {
-      if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
-    }
-    startHeroScreens();
 
     // Reviews Toggle
     function toggleMoreReviews() {
