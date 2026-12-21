@@ -760,12 +760,12 @@
       color: var(--text-muted);
     }
 
-    /* 03. 1:1 Square Clean Split — Balanced Video + Real Map Card */
+    /* Uncropped 16:9 Widescreen Video + Real Map Card — Zero Cropping, Full Frame */
     .demo-split {
       display: grid;
-      grid-template-columns: 0.94fr 1.06fr;
-      align-items: stretch;
-      gap: 32px;
+      grid-template-columns: 1.18fr 0.82fr;
+      align-items: center;
+      gap: 28px;
       margin-bottom: 44px;
       background: #ffffff;
       border: 1px solid var(--glass-border);
@@ -776,10 +776,9 @@
     .demo-video-free {
       position: relative;
       width: 100%;
-      max-width: 470px;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 16 / 9;
       margin: 0 auto;
-      border-radius: 22px;
+      border-radius: 20px;
       overflow: hidden;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
       background: #0f172a;
@@ -787,8 +786,7 @@
     .demo-video-free video {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center;
+      object-fit: contain;
       display: block;
     }
     .video-pill {
@@ -865,14 +863,13 @@
       line-height: 1.55;
     }
 
-    /* Real Interactive Map Card — Aligns Symmetrically with 1:1 Square Video */
+    /* Real Interactive Map Card — Balanced Height Next to 16:9 Video */
     .real-map-card {
       position: relative;
       width: 100%;
-      flex: 1;
-      min-height: 255px;
-      margin-top: 6px;
-      border-radius: 20px;
+      height: 210px;
+      margin-top: 4px;
+      border-radius: 18px;
       overflow: hidden;
       border: 1px solid var(--glass-border);
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
@@ -1654,8 +1651,8 @@
       .hero-ctas, .hero-trust { justify-content: center; }
       .hud-chip { display: none; }
       .demo-split { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
-      .demo-video-free { max-width: 420px; }
-      .real-map-card { height: 270px; flex: none; }
+      .demo-video-free { max-width: 100%; }
+      .real-map-card { height: 250px; }
       .flow-showcase-card { padding: 26px 18px; }
       .phone-flow-row {
         display: grid;
@@ -1923,7 +1920,7 @@
       <div id="live-demo" class="demo-split reveal">
         <div class="demo-video-free">
           <span class="video-pill"><i></i>Live App Demo</span>
-          <video id="driveguardVideo" src="assets/driveguard-demo.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
+          <video id="driveguardVideo" src="assets/driveguard-demo.mp4?v=2" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
           <button type="button" class="mute-btn" onclick="toggleDemoSound(this)">🔇 Sound Off</button>
         </div>
 
