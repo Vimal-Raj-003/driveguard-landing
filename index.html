@@ -1049,6 +1049,119 @@
       margin-bottom: 26px;
     }
 
+    /* Row 2: Clean 2-Column Auto-Sliding Download Phone Card */
+    .dl-slider-card {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 40px;
+      background: #ffffff;
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 36px 44px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.05);
+    }
+    .dl-slider-copy h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+      color: var(--slate-deep);
+      margin-top: 10px;
+    }
+    .dl-slider-copy p {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.62;
+      max-width: 440px;
+    }
+    .dl-phone-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .slider-phone {
+      position: relative;
+      width: 100%;
+      max-width: 266px;
+      aspect-ratio: 9 / 16;
+      border-radius: 36px;
+      padding: 4px;
+      background: linear-gradient(145deg, #64748b 0%, #1e293b 22%, #0f172a 55%, #334155 88%, #475569 100%);
+      box-shadow:
+        0 24px 54px rgba(15, 23, 42, 0.25),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+    .slider-phone-bezel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 32px;
+      background: #090b0f;
+      padding: 6px;
+      overflow: hidden;
+    }
+    .slider-phone-bezel::before {
+      content: '';
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #090b0f;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .slider-phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .slider-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slider-slide {
+      min-width: 100%;
+      height: 100%;
+    }
+    .slider-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+    .slider-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slider-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      border: none;
+      background: #cbd5e1;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .slider-dot.active {
+      width: 22px;
+      background: var(--lime);
+    }
+
     /* Matte Slate + Electric Lime 4-Metric Bar */
     .metrics-strip {
       margin-top: 22px;
@@ -1452,6 +1565,13 @@
         gap: 20px;
       }
       .flow-arrow { display: none; }
+      .dl-slider-card {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+        gap: 26px;
+        text-align: center;
+      }
+      .dl-slider-copy p { margin-left: auto; margin-right: auto; }
       .metrics-strip { grid-template-columns: repeat(2, 1fr); }
       .steps-grid { grid-template-columns: 1fr; }
       .steps-grid::before { display: none; }
@@ -1761,32 +1881,35 @@
           </div>
         </div>
 
-        <!-- Row 2: Download in 30 Seconds (4 Compact Play Store Phones with Arrows) -->
-        <div class="flow-showcase-card reveal">
-          <div class="flow-head">
+        <!-- Row 2: Clean 2-Column Auto-Sliding Download Phone -->
+        <div class="dl-slider-card reveal" onmouseenter="pauseDownloadSlider()" onmouseleave="startDownloadSlider()">
+          <div class="dl-slider-copy">
             <span class="bento-badge">4-Step Install</span>
             <h3>Download in 30 Seconds</h3>
-            <p>Open Play Store → Search DriveGuard → Install → Open &amp; Drive Safe.</p>
+            <p>Open Play Store, search DriveGuard, tap Install (18 MB), and start driving protected.</p>
+            <div style="margin-top:20px;">
+              <button type="button" class="btn btn-cyan" onclick="openBetaModal()">Download Beta Free</button>
+            </div>
           </div>
-          <div class="phone-flow-row">
-            <div class="flow-step">
-              <div class="mini-phone"><div class="mini-phone-bezel"><div class="mini-phone-screen"><img src="assets/dl-step-1.jpg" alt="Open Play Store" loading="lazy" /></div></div></div>
-              <span class="flow-caption">1. Open Play Store</span>
+
+          <div class="dl-phone-col">
+            <div class="slider-phone">
+              <div class="slider-phone-bezel">
+                <div class="slider-phone-screen">
+                  <div id="downloadTrack" class="slider-track">
+                    <div class="slider-slide"><img src="assets/dl-step-1.jpg" alt="Step 1: Open Play Store" loading="lazy" /></div>
+                    <div class="slider-slide"><img src="assets/dl-step-2.jpg" alt="Step 2: Search DriveGuard" loading="lazy" /></div>
+                    <div class="slider-slide"><img src="assets/dl-step-3.jpg" alt="Step 3: Tap Install" loading="lazy" /></div>
+                    <div class="slider-slide"><img src="assets/dl-step-4.jpg" alt="Step 4: Open DriveGuard" loading="lazy" /></div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <span class="flow-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-            <div class="flow-step">
-              <div class="mini-phone"><div class="mini-phone-bezel"><div class="mini-phone-screen"><img src="assets/dl-step-2.jpg" alt="Search DriveGuard" loading="lazy" /></div></div></div>
-              <span class="flow-caption">2. Search DriveGuard</span>
-            </div>
-            <span class="flow-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-            <div class="flow-step">
-              <div class="mini-phone"><div class="mini-phone-bezel"><div class="mini-phone-screen"><img src="assets/dl-step-3.jpg" alt="Tap Install" loading="lazy" /></div></div></div>
-              <span class="flow-caption">3. Tap Install</span>
-            </div>
-            <span class="flow-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
-            <div class="flow-step">
-              <div class="mini-phone"><div class="mini-phone-bezel"><div class="mini-phone-screen"><img src="assets/dl-step-4.jpg" alt="Open DriveGuard" loading="lazy" /></div></div></div>
-              <span class="flow-caption">4. Open &amp; Drive Safe</span>
+            <div class="slider-dots" id="downloadDots">
+              <button type="button" class="slider-dot active" aria-label="Install Step 1" onclick="goDownloadSlide(0)"></button>
+              <button type="button" class="slider-dot" aria-label="Install Step 2" onclick="goDownloadSlide(1)"></button>
+              <button type="button" class="slider-dot" aria-label="Install Step 3" onclick="goDownloadSlide(2)"></button>
+              <button type="button" class="slider-dot" aria-label="Install Step 4" onclick="goDownloadSlide(3)"></button>
             </div>
           </div>
         </div>
@@ -2107,6 +2230,20 @@
         }
       }, 240);
     }
+
+    // Auto-Sliding Row 2: 4-Step Google Play Store Download Slider
+    let dlIdx = 0, dlTimer = null;
+    function goDownloadSlide(idx) {
+      const track = document.getElementById('downloadTrack');
+      const dots = document.querySelectorAll('#downloadDots .slider-dot');
+      if (!track) return;
+      dlIdx = (idx + 4) % 4;
+      track.style.transform = `translateX(-${dlIdx * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === dlIdx));
+    }
+    function startDownloadSlider() { pauseDownloadSlider(); dlTimer = setInterval(() => goDownloadSlide(dlIdx + 1), 3000); }
+    function pauseDownloadSlider() { if (dlTimer) { clearInterval(dlTimer); dlTimer = null; } }
+    startDownloadSlider();
 
     // Reviews Toggle
     function toggleMoreReviews() {
