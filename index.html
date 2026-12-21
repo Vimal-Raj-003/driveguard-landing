@@ -760,23 +760,24 @@
       color: var(--text-muted);
     }
 
-    /* Uncropped 16:9 Widescreen Video + Real Map Card — Zero Cropping, Full Frame */
+    /* Big Dominant Widescreen Video + Real Map Card — Full Height, Zero Wasted Space */
     .demo-split {
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      align-items: center;
-      gap: 28px;
+      grid-template-columns: 1.48fr 0.92fr;
+      align-items: stretch;
+      gap: 24px;
       margin-bottom: 44px;
       background: #ffffff;
       border: 1px solid var(--glass-border);
       border-radius: 28px;
-      padding: 28px;
+      padding: 22px;
       box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
     }
     .demo-video-free {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 9;
+      height: 100%;
+      min-height: 410px;
       margin: 0 auto;
       border-radius: 20px;
       overflow: hidden;
@@ -786,7 +787,9 @@
     .demo-video-free video {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.04);
       display: block;
     }
     .video-pill {
@@ -863,11 +866,12 @@
       line-height: 1.55;
     }
 
-    /* Real Interactive Map Card — Balanced Height Next to 16:9 Video */
+    /* Real Interactive Map Card — Aligns Symmetrically with Big Video Stage */
     .real-map-card {
       position: relative;
       width: 100%;
-      height: 210px;
+      flex: 1;
+      min-height: 225px;
       margin-top: 4px;
       border-radius: 18px;
       overflow: hidden;
@@ -1650,9 +1654,9 @@
       .hero-subtitle, .hero-sub { margin-left: auto; margin-right: auto; }
       .hero-ctas, .hero-trust { justify-content: center; }
       .hud-chip { display: none; }
-      .demo-split { grid-template-columns: 1fr; padding: 20px; gap: 24px; }
-      .demo-video-free { max-width: 100%; }
-      .real-map-card { height: 250px; }
+      .demo-split { grid-template-columns: 1fr; padding: 18px; gap: 22px; }
+      .demo-video-free { max-width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+      .real-map-card { height: 250px; flex: none; }
       .flow-showcase-card { padding: 26px 18px; }
       .phone-flow-row {
         display: grid;
