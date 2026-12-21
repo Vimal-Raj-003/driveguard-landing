@@ -928,51 +928,265 @@
       font-weight: 800;
     }
 
-    /* 4 Uncropped Full App Screens Grid (ZERO Cutoffs!) */
-    .screens-showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      align-items: start;
+    /* Alternating Zigzag Auto-Sliding Phone Showcases (App Usage + 4-Step Play Store Download) */
+    .zigzag-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      margin-top: 12px;
     }
-    .screen-item {
+    .zigzag-card {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 44px;
       background: #ffffff;
       border: 1px solid var(--glass-border);
-      border-radius: 22px;
-      padding: 16px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+      border-radius: 28px;
+      padding: 40px 44px;
+      box-shadow: 0 12px 34px rgba(15, 23, 42, 0.05);
     }
-    .screen-item:hover {
-      transform: translateY(-4px);
-      border-color: var(--glass-border-hover);
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09);
+    .zigzag-card.reverse {
+      grid-template-columns: 1.1fr 0.9fr;
     }
-    .screen-img-wrap {
+    .zigzag-phone-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .slider-phone {
+      position: relative;
       width: 100%;
-      border-radius: 14px;
+      max-width: 276px;
+      aspect-ratio: 9 / 18.5;
+      border-radius: 38px;
+      padding: 8px;
+      background: linear-gradient(145deg, #475569 0%, #1e293b 40%, #0f172a 100%);
+      box-shadow:
+        0 24px 54px rgba(15, 23, 42, 0.22),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+    .slider-phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 30px;
       overflow: hidden;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
+      background: #ffffff;
     }
-    .screen-img-wrap img {
+    .slider-track {
+      display: flex;
       width: 100%;
-      height: auto;
-      object-fit: contain;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slider-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .slider-slide > img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
       display: block;
     }
-    .screen-item h4 {
+    .slider-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .slider-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      border: none;
+      background: #cbd5e1;
+      padding: 0;
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .slider-dot.active {
+      width: 22px;
+      background: var(--lime);
+    }
+
+    .zigzag-copy h3 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 16px;
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+      color: var(--slate-deep);
+      margin-top: 10px;
+    }
+    .zigzag-copy > p {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.62;
+    }
+    .sync-steps {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sync-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      background: #f8fafc;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      width: 100%;
+      transition: all 0.22s ease;
+    }
+    .sync-step:hover { border-color: #dce4ec; background: #f1f5f9; }
+    .sync-step.active {
+      background: #ffffff;
+      border-color: var(--lime);
+      box-shadow: 0 8px 22px rgba(132, 204, 22, 0.14);
+    }
+    .sync-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: var(--slate-deep);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.2s ease;
+    }
+    .sync-step.active .sync-num {
+      background: var(--slate-deep);
+      color: var(--lime-bright);
+    }
+    .sync-step strong {
+      display: block;
+      font-size: 14px;
       font-weight: 700;
       color: var(--slate-deep);
-      margin-top: 14px;
     }
-    .screen-item p {
-      font-size: 13px;
+    .sync-step span {
+      display: block;
+      font-size: 12.5px;
       color: var(--text-muted);
-      margin-top: 5px;
-      line-height: 1.5;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    /* Authentic 4-Step Google Play Download UI Slides Inside Row 2 Phone */
+    .dl-slide {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      padding: 14px 14px 16px;
+      font-family: 'Roboto', 'Plus Jakarta Sans', sans-serif;
+      color: #1f1f1f;
+      text-align: left;
+    }
+    .dl-status {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: #444746;
+      margin-bottom: 12px;
+    }
+    .dl-step-chip {
+      align-self: flex-start;
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--lime-soft);
+      color: var(--lime-dark);
+      margin-bottom: 12px;
+    }
+    .dl-search-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: #f1f3f4;
+      border: 1.5px solid #dadce0;
+      font-size: 12px;
+      color: #5f6368;
+      margin-bottom: 14px;
+    }
+    .dl-search-bar.focused {
+      background: #ffffff;
+      border-color: #01875f;
+      color: #1f1f1f;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(1, 135, 95, 0.14);
+    }
+    .dl-play-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .dl-play-card.highlight {
+      background: #ffffff;
+      border: 1.5px solid #01875f;
+      box-shadow: 0 8px 20px rgba(1, 135, 95, 0.12);
+    }
+    .dl-install-pill {
+      margin-top: 14px;
+      width: 100%;
+      padding: 10px;
+      border-radius: 999px;
+      background: #01875f;
+      color: #ffffff;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(1, 135, 95, 0.28);
+    }
+    .dl-open-hero {
+      flex: 1;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .dl-open-btn {
+      margin-top: 6px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--slate-deep);
+      font-size: 12px;
+      font-weight: 800;
     }
 
     /* Matte Slate + Electric Lime 4-Metric Bar */
@@ -1357,7 +1571,6 @@
 
     /* Responsive — Laptop, Tablet, Mobile */
     @media (max-width: 1024px) {
-      .screens-showcase-grid { grid-template-columns: repeat(2, 1fr); }
       .reviews-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 900px) {
@@ -1371,6 +1584,12 @@
       .hero-ctas, .hero-trust { justify-content: center; }
       .hud-chip { display: none; }
       .demo-split { grid-template-columns: 1fr; gap: 28px; }
+      .zigzag-card, .zigzag-card.reverse {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+        gap: 26px;
+      }
+      .zigzag-card.reverse .zigzag-phone-col { order: -1; }
       .metrics-strip { grid-template-columns: repeat(2, 1fr); }
       .steps-grid { grid-template-columns: 1fr; }
       .steps-grid::before { display: none; }
@@ -1378,7 +1597,6 @@
     @media (max-width: 720px) {
       .nav-links, .nav-actions { display: none; }
       .menu-toggle { display: inline-flex; }
-      .screens-showcase-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
       .reviews-grid { grid-template-columns: 1fr; }
       .cta-banner { padding: 34px 22px; justify-content: center; text-align: center; }
       .cta-left { flex-direction: column; text-align: center; }
@@ -1637,38 +1855,185 @@
         </div>
       </div>
 
-      <!-- Bottom Row: All 4 Real App Screens Displayed Completely Uncropped -->
-      <div class="screens-showcase-grid">
-        <div class="screen-item reveal">
-          <div class="screen-img-wrap">
-            <img src="assets/app-screen-1.png" alt="DriveGuard Home Dashboard" loading="lazy" />
+      <!-- Alternating Zigzag Auto-Sliding Phone Showcases -->
+      <div class="zigzag-stack">
+        <!-- Row 1: Left Auto-Sliding App Usage Phone | Right Synced Explanation -->
+        <div class="zigzag-card reveal" onmouseenter="pauseUsageSlider()" onmouseleave="startUsageSlider()">
+          <div class="zigzag-phone-col">
+            <div class="slider-phone">
+              <div class="slider-phone-screen">
+                <div id="usageTrack" class="slider-track">
+                  <div class="slider-slide"><img src="assets/usage-1.png" alt="DriveGuard Home Dashboard" loading="lazy" /></div>
+                  <div class="slider-slide"><img src="assets/app-face-calibration.png" alt="Smart Face Calibration" loading="lazy" /></div>
+                  <div class="slider-slide"><img src="assets/usage-2.png" alt="Live Map &amp; Eye Alert" loading="lazy" /></div>
+                  <div class="slider-slide"><img src="assets/usage-3.png" alt="Auto SOS Call" loading="lazy" /></div>
+                  <div class="slider-slide"><img src="assets/usage-4.png" alt="Emergency Profile Shield" loading="lazy" /></div>
+                </div>
+              </div>
+            </div>
+            <div class="slider-dots" id="usageDots">
+              <button type="button" class="slider-dot active" aria-label="Screen 1" onclick="goUsageSlide(0)"></button>
+              <button type="button" class="slider-dot" aria-label="Screen 2" onclick="goUsageSlide(1)"></button>
+              <button type="button" class="slider-dot" aria-label="Screen 3" onclick="goUsageSlide(2)"></button>
+              <button type="button" class="slider-dot" aria-label="Screen 4" onclick="goUsageSlide(3)"></button>
+              <button type="button" class="slider-dot" aria-label="Screen 5" onclick="goUsageSlide(4)"></button>
+            </div>
           </div>
-          <h4>Home Dashboard</h4>
-          <p>Start driving in 1 tap with live safety status and instant SOS controls.</p>
+
+          <div class="zigzag-copy">
+            <span class="bento-badge">Inside DriveGuard App</span>
+            <h3>How DriveGuard Protects Every Mile</h3>
+            <p>All 5 real screens work together automatically so you stay focused from start to finish — zero manual hassle while driving.</p>
+            <div class="sync-steps" id="usageSteps">
+              <button type="button" class="sync-step active" onclick="goUsageSlide(0)">
+                <span class="sync-num">1</span>
+                <div><strong>Home Dashboard</strong><span>Start Guard Mode in 1 tap with live safety readiness and quick SOS access.</span></div>
+              </button>
+              <button type="button" class="sync-step" onclick="goUsageSlide(1)">
+                <span class="sync-num">2</span>
+                <div><strong>Smart Face Calibration</strong><span>3-second AI eye &amp; head-pose baseline setup tuned specifically to your face.</span></div>
+              </button>
+              <button type="button" class="sync-step" onclick="goUsageSlide(2)">
+                <span class="sync-num">3</span>
+                <div><strong>Live Map &amp; Eye Alert</strong><span>Tracks drowsiness in 0.3s while keeping your live route visible on screen.</span></div>
+              </button>
+              <button type="button" class="sync-step" onclick="goUsageSlide(3)">
+                <span class="sync-num">4</span>
+                <div><strong>Auto-SOS Emergency Call</strong><span>Automatically calls family with your live GPS coordinates if eyes stay closed.</span></div>
+              </button>
+              <button type="button" class="sync-step" onclick="goUsageSlide(4)">
+                <span class="sync-num">5</span>
+                <div><strong>Emergency Profile Shield</strong><span>Keeps vehicle number, blood group &amp; ICE contacts stored safely on-device.</span></div>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="screen-item reveal">
-          <div class="screen-img-wrap">
-            <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration" loading="lazy" />
+        <!-- Row 2 (Zigzag Flipped): Left 4-Step Play Store Download Guide | Right Auto-Sliding 4-Screen Play Store Phone -->
+        <div class="zigzag-card reverse reveal" onmouseenter="pauseDownloadSlider()" onmouseleave="startDownloadSlider()">
+          <div class="zigzag-copy">
+            <span class="bento-badge">4-Step Quick Install</span>
+            <h3>How to Download &amp; Open DriveGuard Beta</h3>
+            <p>Getting started takes less than 30 seconds on any Android smartphone — lightweight 18 MB download with zero extra car hardware.</p>
+            <div class="sync-steps" id="downloadSteps">
+              <button type="button" class="sync-step active" onclick="goDownloadSlide(0)">
+                <span class="sync-num">1</span>
+                <div><strong>Open Google Play Store</strong><span>Tap the Google Play Store app on your Android home screen.</span></div>
+              </button>
+              <button type="button" class="sync-step" onclick="goDownloadSlide(1)">
+                <span class="sync-num">2</span>
+                <div><strong>Search “DriveGuard”</strong><span>Type DriveGuard in the top search bar and select the official teal car-eye app.</span></div>
+              </button>
+              <button type="button" class="sync-step" onclick="goDownloadSlide(2)">
+                <span class="sync-num">3</span>
+                <div><strong>Tap Install (18 MB)</strong><span>Hit the green Install button — installs in seconds with Play Protect verification.</span></div>
+              </button>
+              <button type="button" class="sync-step" onclick="goDownloadSlide(3)">
+                <span class="sync-num">4</span>
+                <div><strong>Open &amp; Start Driving Safe</strong><span>Tap Open, finish 3-second calibration, and hit the road fully protected.</span></div>
+              </button>
+            </div>
           </div>
-          <h4>Smart Face Calibration</h4>
-          <p>3-second AI eye &amp; head-pose baseline setup for zero false alarms.</p>
-        </div>
 
-        <div class="screen-item reveal">
-          <div class="screen-img-wrap">
-            <img src="assets/app-screen-3.png" alt="DriveGuard Auto SOS Call" loading="lazy" />
-          </div>
-          <h4>Auto-SOS Call</h4>
-          <p>Automatically dials trusted family contacts with your live GPS location.</p>
-        </div>
+          <div class="zigzag-phone-col">
+            <div class="slider-phone">
+              <div class="slider-phone-screen">
+                <div id="downloadTrack" class="slider-track">
+                  <!-- Step 1: Open Google Play Store -->
+                  <div class="slider-slide">
+                    <div class="dl-slide">
+                      <div class="dl-status"><span>9:41</span><span>5G • 100%</span></div>
+                      <span class="dl-step-chip">Step 1 • Play Store</span>
+                      <div class="dl-search-bar">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+                        <span>Search apps &amp; games</span>
+                      </div>
+                      <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#f8fafc;border-radius:18px;border:1px solid #e2e8f0;padding:18px;text-align:center;">
+                        <svg width="46" height="50" viewBox="0 0 24 26" fill="none">
+                          <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#4285F4"/>
+                          <path d="M16.5 17.1L12.7 13.3V13V12.7L16.5 8.9L16.7 9L21.2 11.6C22.5 12.3 22.5 13.6 21.2 14.3L16.7 16.9L16.5 17.1Z" fill="#FBBC04"/>
+                          <path d="M16.7 16.9L12.7 13L1.1 24.6C1.5 25 2.2 25.1 3 24.6L16.7 16.9Z" fill="#EA4335"/>
+                          <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#34A853"/>
+                        </svg>
+                        <div>
+                          <div style="font-size:15px;font-weight:800;color:#0f172a;">Google Play Store</div>
+                          <div style="font-size:11.5px;color:#64748b;margin-top:3px;">Tap the search bar at the top</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-        <div class="screen-item reveal">
-          <div class="screen-img-wrap">
-            <img src="assets/app-screen-4.png" alt="DriveGuard Emergency Profile Shield" loading="lazy" />
+                  <!-- Step 2: Search DriveGuard -->
+                  <div class="slider-slide">
+                    <div class="dl-slide">
+                      <div class="dl-status"><span>9:41</span><span>5G • 100%</span></div>
+                      <span class="dl-step-chip">Step 2 • Search App</span>
+                      <div class="dl-search-bar focused">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+                        <span>DriveGuard</span>
+                      </div>
+                      <div class="dl-play-card highlight">
+                        <span class="logo-crop" style="width:48px;height:48px;border-radius:12px;">
+                          <img src="assets/driveguard-logo.jpg" alt="DriveGuard" />
+                        </span>
+                        <div style="min-width:0;">
+                          <div style="font-size:13.5px;font-weight:800;color:#0f172a;">DriveGuard (Beta)</div>
+                          <div style="font-size:10.5px;font-weight:700;color:#01875f;">DriveGuard Technologies</div>
+                          <div style="font-size:10px;color:#64748b;margin-top:2px;">Early Access • 18 MB</div>
+                        </div>
+                      </div>
+                      <div style="margin-top:12px;font-size:11px;color:#64748b;text-align:center;">Tap the official DriveGuard result ↑</div>
+                    </div>
+                  </div>
+
+                  <!-- Step 3: Tap Install -->
+                  <div class="slider-slide">
+                    <div class="dl-slide">
+                      <div class="dl-status"><span>9:41</span><span>5G • 100%</span></div>
+                      <span class="dl-step-chip">Step 3 • Install Beta</span>
+                      <div class="dl-play-card">
+                        <span class="logo-crop" style="width:52px;height:52px;border-radius:13px;">
+                          <img src="assets/driveguard-logo.jpg" alt="DriveGuard" />
+                        </span>
+                        <div>
+                          <div style="font-size:14.5px;font-weight:800;color:#0f172a;">DriveGuard (Beta)</div>
+                          <div style="font-size:10.5px;font-weight:700;color:#01875f;">Play Protect Verified</div>
+                          <div style="font-size:10px;color:#64748b;margin-top:2px;">18 MB • Free Beta</div>
+                        </div>
+                      </div>
+                      <div class="dl-install-pill">Install</div>
+                      <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;">
+                        <div style="border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;"><img src="assets/app-face-calibration.png" alt="Preview 1" style="width:100%;height:100%;object-fit:cover;object-position:top;" /></div>
+                        <div style="border-radius:10px;overflow:hidden;border:1px solid #e2e8f0;"><img src="assets/usage-2.png" alt="Preview 2" style="width:100%;height:100%;object-fit:cover;object-position:top;" /></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Step 4: Open & Drive Safe -->
+                  <div class="slider-slide">
+                    <div class="dl-slide">
+                      <div class="dl-status"><span>9:41</span><span>5G • 100%</span></div>
+                      <span class="dl-step-chip">Step 4 • Open App</span>
+                      <div class="dl-open-hero">
+                        <span class="logo-crop" style="width:62px;height:62px;border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,0.35);">
+                          <img src="assets/driveguard-logo.jpg" alt="DriveGuard" />
+                        </span>
+                        <div style="font-size:17px;font-weight:800;">Welcome to DriveGuard</div>
+                        <div style="font-size:11.5px;color:#cbd5e1;line-height:1.45;">AI Eye-Tracking &amp; Auto-SOS armed and ready for your drive.</div>
+                        <span class="dl-open-btn">Start Driving →</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="slider-dots" id="downloadDots">
+              <button type="button" class="slider-dot active" aria-label="Install Step 1" onclick="goDownloadSlide(0)"></button>
+              <button type="button" class="slider-dot" aria-label="Install Step 2" onclick="goDownloadSlide(1)"></button>
+              <button type="button" class="slider-dot" aria-label="Install Step 3" onclick="goDownloadSlide(2)"></button>
+              <button type="button" class="slider-dot" aria-label="Install Step 4" onclick="goDownloadSlide(3)"></button>
+            </div>
           </div>
-          <h4>Emergency Shield</h4>
-          <p>Stores vehicle, blood group, and family ICE details securely on-device.</p>
         </div>
       </div>
 
@@ -1987,6 +2352,39 @@
         }
       }, 240);
     }
+
+    // Auto-Sliding Row 1: App Usage 5-Screen Slider
+    let usageIdx = 0, usageTimer = null;
+    function goUsageSlide(idx) {
+      const track = document.getElementById('usageTrack');
+      const dots = document.querySelectorAll('#usageDots .slider-dot');
+      const steps = document.querySelectorAll('#usageSteps .sync-step');
+      if (!track) return;
+      usageIdx = (idx + 5) % 5;
+      track.style.transform = `translateX(-${usageIdx * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === usageIdx));
+      steps.forEach((s, i) => s.classList.toggle('active', i === usageIdx));
+    }
+    function startUsageSlider() { pauseUsageSlider(); usageTimer = setInterval(() => goUsageSlide(usageIdx + 1), 3000); }
+    function pauseUsageSlider() { if (usageTimer) { clearInterval(usageTimer); usageTimer = null; } }
+
+    // Auto-Sliding Row 2: 4-Step Google Play Store Download Slider
+    let dlIdx = 0, dlTimer = null;
+    function goDownloadSlide(idx) {
+      const track = document.getElementById('downloadTrack');
+      const dots = document.querySelectorAll('#downloadDots .slider-dot');
+      const steps = document.querySelectorAll('#downloadSteps .sync-step');
+      if (!track) return;
+      dlIdx = (idx + 4) % 4;
+      track.style.transform = `translateX(-${dlIdx * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === dlIdx));
+      steps.forEach((s, i) => s.classList.toggle('active', i === dlIdx));
+    }
+    function startDownloadSlider() { pauseDownloadSlider(); dlTimer = setInterval(() => goDownloadSlide(dlIdx + 1), 3000); }
+    function pauseDownloadSlider() { if (dlTimer) { clearInterval(dlTimer); dlTimer = null; } }
+
+    startUsageSlider();
+    startDownloadSlider();
 
     // Reviews Toggle
     function toggleMoreReviews() {
