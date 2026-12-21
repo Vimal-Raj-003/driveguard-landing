@@ -957,12 +957,12 @@
       align-items: center;
       gap: 14px;
     }
-    /* Realistic Titanium Smartphone Hardware Frame — Exact 9:16 Inner Screen (Zero Side Clipping!) */
+    /* Realistic Titanium Smartphone Hardware Frame — Exact 9:16 Inner Screen */
     .slider-phone {
       position: relative;
       width: 100%;
-      max-width: 280px;
-      aspect-ratio: 9 / 16.4;
+      max-width: 276px;
+      aspect-ratio: 9 / 16;
       border-radius: 36px;
       padding: 4px;
       background: linear-gradient(145deg, #64748b 0%, #1e293b 22%, #0f172a 55%, #334155 88%, #475569 100%);
@@ -1045,7 +1045,7 @@
     .slider-slide > img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center center;
       display: block;
     }
@@ -1937,51 +1937,18 @@
           <div class="zigzag-copy">
             <span class="bento-badge">Inside DriveGuard</span>
             <h3>What DriveGuard Does</h3>
-            <p>Real-time AI protection on every drive.</p>
-            <div class="sync-steps" id="usageSteps">
-              <button type="button" class="sync-step active" onclick="goUsageSlide(0)">
-                <span class="sync-num">1</span>
-                <div><strong>1-Tap Start</strong><span>Instant safety dashboard &amp; SOS.</span></div>
-              </button>
-              <button type="button" class="sync-step" onclick="goUsageSlide(1)">
-                <span class="sync-num">2</span>
-                <div><strong>Face Calibration</strong><span>3-second AI eye &amp; head-pose setup.</span></div>
-              </button>
-              <button type="button" class="sync-step" onclick="goUsageSlide(2)">
-                <span class="sync-num">3</span>
-                <div><strong>Live Map &amp; Eye Alert</strong><span>0.3s wake alert with live GPS route.</span></div>
-              </button>
-              <button type="button" class="sync-step" onclick="goUsageSlide(3)">
-                <span class="sync-num">4</span>
-                <div><strong>Auto-SOS Call</strong><span>Auto-dials family with live location.</span></div>
-              </button>
-            </div>
+            <p>Real-time AI eye-tracking, smart calibration, live GPS alerts, and instant Auto-SOS — all in one sleek app.</p>
           </div>
         </div>
 
-        <!-- Row 2 (Zigzag Flipped): Left Short 4-Step Install Guide | Right Auto-Sliding 4-Screen Play Store Phone -->
+        <!-- Row 2 (Zigzag Flipped): Left Clean Heading | Right Auto-Sliding 4-Screen Play Store Phone -->
         <div class="zigzag-card reverse reveal" onmouseenter="pauseDownloadSlider()" onmouseleave="startDownloadSlider()">
           <div class="zigzag-copy">
             <span class="bento-badge">4-Step Install</span>
             <h3>Download in 30 Seconds</h3>
-            <p>18 MB Android Beta. Zero extra hardware.</p>
-            <div class="sync-steps" id="downloadSteps">
-              <button type="button" class="sync-step active" onclick="goDownloadSlide(0)">
-                <span class="sync-num">1</span>
-                <div><strong>Open Play Store</strong><span>Launch Google Play on Android.</span></div>
-              </button>
-              <button type="button" class="sync-step" onclick="goDownloadSlide(1)">
-                <span class="sync-num">2</span>
-                <div><strong>Search “DriveGuard”</strong><span>Tap the official DriveGuard Beta app.</span></div>
-              </button>
-              <button type="button" class="sync-step" onclick="goDownloadSlide(2)">
-                <span class="sync-num">3</span>
-                <div><strong>Tap Install</strong><span>Fast 18 MB Play Protect download.</span></div>
-              </button>
-              <button type="button" class="sync-step" onclick="goDownloadSlide(3)">
-                <span class="sync-num">4</span>
-                <div><strong>Open &amp; Drive Safe</strong><span>Tap Open and start protected.</span></div>
-              </button>
+            <p>Open Play Store, search DriveGuard, tap Install (18 MB), and start driving protected.</p>
+            <div style="margin-top:20px;">
+              <button type="button" class="btn btn-cyan" onclick="openBetaModal()">Download Beta Free</button>
             </div>
           </div>
 
