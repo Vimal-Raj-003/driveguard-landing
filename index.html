@@ -2195,13 +2195,20 @@
         if (p && typeof p.catch === 'function') p.catch(() => {});
       };
       tryPlay();
-      vid.addEventListener('loadeddata', tryPlay, { once: true });
-      vid.addEventListener('canplay', tryPlay, { once: true });
+      vid.addEventListener('loadeddata', tryPlay);
+      vid.addEventListener('canplay', tryPlay);
+      vid.addEventListener('ended', () => {
+        vid.currentTime = 0;
+        tryPlay();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) tryPlay();
+      });
       const vidObs = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) tryPlay();
         });
-      }, { threshold: 0.1 });
+      }, { threshold: 0.05 });
       vidObs.observe(vid);
     }
 
