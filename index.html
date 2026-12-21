@@ -760,132 +760,39 @@
       color: var(--text-muted);
     }
 
-    /* APPLE / LINEAR ASYMMETRIC BENTO GRID (Crisp White + Slate & Lime) */
-    .bento-grid {
+    /* Clean Uncropped Video + Real Map + Full App Screens Showcase */
+    .demo-split {
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
+      grid-template-columns: 0.92fr 1.08fr;
+      align-items: center;
+      gap: 42px;
+      margin-bottom: 48px;
     }
-    .bento-card {
+    .demo-video-free {
       position: relative;
-      background: #ffffff;
-      border: 1px solid var(--glass-border);
-      border-radius: var(--radius);
-      padding: 26px;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto;
+      border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .bento-card:hover {
-      border-color: var(--glass-border-hover);
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
-    }
-    .bento-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--lime-dark);
-      background: var(--lime-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .bento-badge.red {
-      color: #b91c1c;
-      background: rgba(239, 68, 68, 0.12);
-    }
-    .bento-card h3 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--slate-deep);
-    }
-    .bento-card p {
-      margin-top: 8px;
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .bento-span-7 {
-      grid-column: span 7;
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      align-items: center;
-      gap: 22px;
-    }
-    .bento-span-5 {
-      grid-column: span 5;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
-      border-color: #1e293b;
-      color: #ffffff;
-    }
-    .bento-span-5 h3 { color: #ffffff; }
-    .bento-span-5 .bento-badge {
-      background: rgba(163, 230, 53, 0.16);
-      color: var(--lime-bright);
-    }
-    .bento-span-4 {
-      grid-column: span 4;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .bento-shot {
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #e2e8f0;
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.2);
       background: #0f172a;
-      aspect-ratio: 16 / 11;
     }
-    .bento-shot.tall { aspect-ratio: 9 / 13; max-height: 270px; margin: 0 auto; }
-    .bento-shot img {
+    .demo-video-free video {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-    .bento-card:hover .bento-shot img { transform: scale(1.04); }
-
-    /* Cinema Video Card Inside Dark Slate Bento Tile */
-    .video-stage {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(163, 230, 53, 0.25);
-      background: #05080f;
-      aspect-ratio: 16 / 10;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
-    }
-    .video-stage video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
       display: block;
     }
     .video-pill {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 14px;
+      left: 14px;
       z-index: 3;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.82);
       backdrop-filter: blur(8px);
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #ffffff;
       display: inline-flex;
@@ -900,22 +807,173 @@
     }
     .mute-btn {
       position: absolute;
-      bottom: 10px;
-      right: 10px;
+      bottom: 14px;
+      right: 14px;
       z-index: 3;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
-      padding: 6px 12px;
-      background: rgba(15, 23, 42, 0.84);
+      padding: 7px 14px;
+      background: rgba(15, 23, 42, 0.86);
       backdrop-filter: blur(8px);
       color: #ffffff;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       transition: background 0.2s ease, color 0.2s ease;
     }
     .mute-btn:hover { background: var(--lime); color: var(--slate-deep); border-color: var(--lime); }
+
+    .demo-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .bento-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--lime-dark);
+      background: var(--lime-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .demo-right-col h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--slate-deep);
+    }
+    .demo-right-col p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Real Interactive Map Card */
+    .real-map-card {
+      position: relative;
+      width: 100%;
+      height: 290px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      background: #e2e8f0;
+    }
+    .real-map-card iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .map-live-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+    }
+    .map-live-badge i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--lime-bright);
+      box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.25);
+      display: inline-block;
+    }
+    .map-bottom-bar {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid #dce4ec;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-deep);
+    }
+    .map-status-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--lime-soft);
+      color: var(--lime-dark);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* 4 Uncropped Full App Screens Grid (ZERO Cutoffs!) */
+    .screens-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .screen-item {
+      background: #ffffff;
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .screen-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.09);
+    }
+    .screen-img-wrap {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+    .screen-img-wrap img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .screen-item h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--slate-deep);
+      margin-top: 14px;
+    }
+    .screen-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 5px;
+      line-height: 1.5;
+    }
 
     /* Matte Slate + Electric Lime 4-Metric Bar */
     .metrics-strip {
@@ -1299,8 +1357,7 @@
 
     /* Responsive — Laptop, Tablet, Mobile */
     @media (max-width: 1024px) {
-      .bento-span-7, .bento-span-5 { grid-column: span 12; }
-      .bento-span-4 { grid-column: span 6; }
+      .screens-showcase-grid { grid-template-columns: repeat(2, 1fr); }
       .reviews-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 900px) {
@@ -1313,6 +1370,7 @@
       .hero-subtitle, .hero-sub { margin-left: auto; margin-right: auto; }
       .hero-ctas, .hero-trust { justify-content: center; }
       .hud-chip { display: none; }
+      .demo-split { grid-template-columns: 1fr; gap: 28px; }
       .metrics-strip { grid-template-columns: repeat(2, 1fr); }
       .steps-grid { grid-template-columns: 1fr; }
       .steps-grid::before { display: none; }
@@ -1320,8 +1378,7 @@
     @media (max-width: 720px) {
       .nav-links, .nav-actions { display: none; }
       .menu-toggle { display: inline-flex; }
-      .bento-span-7 { grid-template-columns: 1fr; }
-      .bento-span-4 { grid-column: span 12; }
+      .screens-showcase-grid { grid-template-columns: 1fr; max-width: 340px; margin: 0 auto; }
       .reviews-grid { grid-template-columns: 1fr; }
       .cta-banner { padding: 34px 22px; justify-content: center; text-align: center; }
       .cta-left { flex-direction: column; text-align: center; }
@@ -1543,7 +1600,7 @@
       </div>
     </div>
 
-    <!-- APPLE / LINEAR BENTO GRID -->
+    <!-- PRODUCT SHOWCASE: BIG BOX-FREE VIDEO + REAL LIVE MAP + 4 UNCROPPED APP SCREENS -->
     <section id="product" class="section">
       <div class="section-head reveal">
         <span class="eyebrow">Built for Real Indian Roads</span>
@@ -1551,70 +1608,71 @@
         <p>Engineered for night highways, solo commutes, and family trips — fast, battery-friendly, and always alert.</p>
       </div>
 
-      <div class="bento-grid">
-        <!-- Big Card 1 (7 Cols): Live AI Eye-Alert -->
-        <div class="bento-card bento-span-7 reveal">
-          <div>
-            <span class="bento-badge">AI Vision Engine</span>
-            <h3>Instant Drowsiness &amp; Eye-Close Alerts</h3>
-            <p>On-device AI monitors blink rate and head-pose in real time. The split second your eyes droop, DriveGuard triggers a crisp audio-visual wake alert — even with zero internet.</p>
-          </div>
-          <div class="bento-shot tall">
-            <img src="assets/app-screen-2.png" alt="DriveGuard Live Map &amp; Eye Alert Screen" loading="lazy" />
-          </div>
+      <!-- Top Row: Bigger Uncropped Box-Free Video + Real Interactive Map -->
+      <div id="live-demo" class="demo-split reveal">
+        <div class="demo-video-free">
+          <span class="video-pill"><i></i>Live App Demo</span>
+          <video id="driveguardVideo" src="assets/driveguard-demo.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          <button type="button" class="mute-btn" onclick="toggleDemoSound(this)">🔇 Sound Off</button>
         </div>
 
-        <!-- Card 2 (5 Cols): Cinema Live Demo Video -->
-        <div id="live-demo" class="bento-card bento-span-5 reveal">
-          <div>
-            <span class="bento-badge">Real App in Action</span>
-            <h3>Watch DriveGuard Live</h3>
-          </div>
-          <div class="video-stage">
-            <span class="video-pill"><i></i>Live Demo</span>
-            <video id="driveguardVideo" src="assets/driveguard-demo.mp4" autoplay muted loop playsinline preload="metadata"></video>
-            <button type="button" class="mute-btn" onclick="toggleDemoSound(this)">🔇 Sound Off</button>
-          </div>
-        </div>
+        <div class="demo-right-col">
+          <span class="bento-badge">Real-Time AI &amp; Live GPS Map</span>
+          <h3>Instant Drowsiness Alerts &amp; Live Highway Tracking</h3>
+          <p>Watch how DriveGuard works on real roads: on-device AI tracks eye-close &amp; head-pose in 0.3 seconds while live GPS keeps your route visible and ready for instant 1-tap family sharing or Auto-SOS.</p>
 
-        <!-- Card 3 (4 Cols): Smart Face Calibration -->
-        <div class="bento-card bento-span-4 reveal">
-          <div>
-            <span class="bento-badge">3-Second Setup</span>
-            <h3>Smart Face Calibration</h3>
-            <p>Quickly learns your natural eye and head-pose baseline before every drive for zero false alarms.</p>
-          </div>
-          <div class="bento-shot">
-            <img src="assets/app-face-calibration.png" alt="Smart Face Calibration Screen" loading="lazy" />
-          </div>
-        </div>
-
-        <!-- Card 4 (4 Cols): Auto SOS Call -->
-        <div class="bento-card bento-span-4 reveal">
-          <div>
-            <span class="bento-badge red">Emergency Response</span>
-            <h3>Auto-SOS &amp; Live GPS</h3>
-            <p>Instant emergency alert dispatches your exact GPS pin and initiates an automated SOS call to trusted contacts.</p>
-          </div>
-          <div class="bento-shot">
-            <img src="assets/app-screen-3.png" alt="Auto SOS Call Screen" loading="lazy" />
-          </div>
-        </div>
-
-        <!-- Card 5 (4 Cols): Emergency Profile Shield -->
-        <div class="bento-card bento-span-4 reveal">
-          <div>
-            <span class="bento-badge">Privacy First</span>
-            <h3>Emergency Profile Shield</h3>
-            <p>Store blood group, ICE contacts, and vehicle details securely on-device for instant first-responder access.</p>
-          </div>
-          <div class="bento-shot">
-            <img src="assets/app-screen-4.png" alt="Emergency Profile Shield Screen" loading="lazy" />
+          <!-- Real Interactive Live Map (OpenStreetMap) -->
+          <div class="real-map-card">
+            <span class="map-live-badge"><i></i>DriveGuard Live Map • Eye-Alert Active</span>
+            <iframe
+              title="DriveGuard Live Road Map"
+              loading="lazy"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=80.1600%2C12.9700%2C80.2900%2C13.1000&amp;layer=mapnik&amp;marker=13.0350%2C80.2250">
+            </iframe>
+            <div class="map-bottom-bar">
+              <span>Live Route &amp; GPS Co-Pilot Ready</span>
+              <span class="map-status-pill">● Guard Active</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Glassmorphic Beta Metrics Strip -->
+      <!-- Bottom Row: All 4 Real App Screens Displayed Completely Uncropped -->
+      <div class="screens-showcase-grid">
+        <div class="screen-item reveal">
+          <div class="screen-img-wrap">
+            <img src="assets/app-screen-1.png" alt="DriveGuard Home Dashboard" loading="lazy" />
+          </div>
+          <h4>Home Dashboard</h4>
+          <p>Start driving in 1 tap with live safety status and instant SOS controls.</p>
+        </div>
+
+        <div class="screen-item reveal">
+          <div class="screen-img-wrap">
+            <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration" loading="lazy" />
+          </div>
+          <h4>Smart Face Calibration</h4>
+          <p>3-second AI eye &amp; head-pose baseline setup for zero false alarms.</p>
+        </div>
+
+        <div class="screen-item reveal">
+          <div class="screen-img-wrap">
+            <img src="assets/app-screen-3.png" alt="DriveGuard Auto SOS Call" loading="lazy" />
+          </div>
+          <h4>Auto-SOS Call</h4>
+          <p>Automatically dials trusted family contacts with your live GPS location.</p>
+        </div>
+
+        <div class="screen-item reveal">
+          <div class="screen-img-wrap">
+            <img src="assets/app-screen-4.png" alt="DriveGuard Emergency Profile Shield" loading="lazy" />
+          </div>
+          <h4>Emergency Shield</h4>
+          <p>Stores vehicle, blood group, and family ICE details securely on-device.</p>
+        </div>
+      </div>
+
+      <!-- Matte Slate + Electric Lime Beta Metrics Strip -->
       <div class="metrics-strip reveal">
         <div class="metric-box">
           <div class="metric-val" data-target="1.0" data-decimals="1" data-prefix="v">v1.0</div>
