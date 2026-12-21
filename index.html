@@ -1612,7 +1612,7 @@
       <div id="live-demo" class="demo-split reveal">
         <div class="demo-video-free">
           <span class="video-pill"><i></i>Live App Demo</span>
-          <video id="driveguardVideo" src="assets/driveguard-demo.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          <video id="driveguardVideo" src="assets/driveguard-demo.mp4" autoplay muted loop playsinline webkit-playsinline preload="auto"></video>
           <button type="button" class="mute-btn" onclick="toggleDemoSound(this)">🔇 Sound Off</button>
         </div>
 
@@ -1936,8 +1936,30 @@
       const vid = document.getElementById('driveguardVideo');
       if (!vid) return;
       vid.muted = !vid.muted;
-      if (!vid.muted) vid.play().catch(() => {});
+      vid.play().catch(() => {});
       btn.textContent = vid.muted ? '🔇 Sound Off' : '🔊 Sound On';
+    }
+
+    // Guarantee Reliable Auto-Play on Load & Scroll (Desktop + Mobile)
+    function ensureVideoAutoplay() {
+      const vid = document.getElementById('driveguardVideo');
+      if (!vid) return;
+      vid.muted = true;
+      vid.defaultMuted = true;
+      vid.loop = true;
+      const tryPlay = () => {
+        const p = vid.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      };
+      tryPlay();
+      vid.addEventListener('loadeddata', tryPlay, { once: true });
+      vid.addEventListener('canplay', tryPlay, { once: true });
+      const vidObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) tryPlay();
+        });
+      }, { threshold: 0.1 });
+      vidObs.observe(vid);
     }
 
     // Interactive Play Store Install Button Inside Real Hand-Held Phone
@@ -2042,6 +2064,7 @@
 
     // Scroll Progress + Back-to-Top + Active Nav + Anime.js Motion
     window.addEventListener('DOMContentLoaded', () => {
+      ensureVideoAutoplay();
       const progressBar = document.getElementById('scrollProgress');
       const topBtn = document.getElementById('backToTop');
       const heroPhone = document.getElementById('heroPhone');
