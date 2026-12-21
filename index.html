@@ -3,48 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DriveGuard Beta — Smart Driving &amp; Road Safety App</title>
+  <title>DriveGuard Beta — AI Road Safety &amp; Eye-Tracking Co-Pilot</title>
   <link rel="icon" type="image/jpeg" href="assets/driveguard-logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js" defer></script>
   <style>
     :root {
-      --bg-hero: #f4f6f9;
-      --bg-soft: #f6f8fa;
-      --bg-page: #ffffff;
-      --ink: #1e293b;
-      --ink-deep: #0f172a;
-      --ink-muted: #5b6778;
-      --brand-dark: #1e293b;
-      --brand-slate: #0f172a;
-      --brand-lime: #84cc16;
-      --brand-lime-bright: #a3e635;
-      --brand-lime-dark: #65a30d;
-      --logo-teal: #0092a3;
-      --play-green: #01875f;
-      --border: #e2e8f0;
-      --radius-lg: 20px;
+      --bg: #05080f;
+      --bg-elev: #0b111d;
+      --glass: rgba(13, 21, 35, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --glass-border-hover: rgba(0, 224, 240, 0.42);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #00e0f0;
+      --cyan-soft: rgba(0, 224, 240, 0.14);
+      --teal: #0099a8;
+      --emerald: #10b981;
+      --coral: #f43f5e;
+      --radius: 24px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
+    html, body {
       scroll-behavior: smooth;
       max-width: 100%;
       overflow-x: hidden;
-    }
-    body {
+      background: var(--bg);
+      color: var(--text);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink);
-      background: var(--bg-page);
       line-height: 1.6;
-      max-width: 100%;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Clean Logo Cropper — completely removes JPG black outer corners */
+    /* Ambient Background Mesh Glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(680px 480px at 78% 12%, rgba(0, 224, 240, 0.14), transparent 65%),
+        radial-gradient(520px 420px at 14% 28%, rgba(0, 153, 168, 0.1), transparent 70%),
+        radial-gradient(600px 400px at 50% 88%, rgba(0, 224, 240, 0.08), transparent 70%);
+    }
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 35%, transparent 100%);
+    }
+
+    /* Top Cyan Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #0099a8, #00e0f0, #5eead4);
+      z-index: 120;
+      pointer-events: none;
+      box-shadow: 0 0 12px rgba(0, 224, 240, 0.7);
+    }
+
+    /* Clean Logo Cropper */
     .logo-crop {
       overflow: hidden;
       background: #ffffff;
@@ -52,7 +83,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid rgba(6, 78, 89, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
     .logo-crop img {
       width: 100%;
@@ -62,107 +93,75 @@
       display: block;
     }
 
-    /* Top Electric Lime Scroll Progress Bar */
-    .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
-      background: linear-gradient(90deg, #84cc16 0%, #a3e635 60%, #00c2cb 100%);
-      z-index: 100;
-      pointer-events: none;
-      transition: width 0.08s linear;
-    }
-
-    /* 68px Single-Row Header */
-    .navbar {
+    /* Floating Frosted-Glass Pill Navbar */
+    .nav-wrap {
       position: sticky;
-      top: 0;
-      z-index: 50;
-      height: 68px;
-      background: rgba(239, 242, 247, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+      top: 14px;
+      z-index: 60;
+      padding: 0 16px;
     }
-    .nav-inner {
-      max-width: 1160px;
-      height: 100%;
+    .navbar {
+      max-width: 1120px;
+      height: 64px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 14px 0 18px;
+      border-radius: 999px;
+      background: rgba(9, 15, 26, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 18px;
     }
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--ink);
+      color: var(--text);
       flex-shrink: 0;
     }
-    .brand-icon-wrap {
-      width: 36px;
-      height: 36px;
+    .brand-icon {
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(6, 78, 89, 0.12);
+      box-shadow: 0 0 16px rgba(0, 224, 240, 0.25);
     }
     .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
       font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
+      font-weight: 700;
+      letter-spacing: -0.03em;
     }
-    .brand-name span { color: var(--logo-teal); }
-    .beta-pill {
+    .brand-name span { color: var(--cyan); }
+    .beta-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11px;
+      gap: 5px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(132, 204, 22, 0.16);
-      color: #3f6212;
-      border: 1px solid rgba(132, 204, 22, 0.45);
+      background: rgba(0, 224, 240, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 224, 240, 0.35);
     }
-    .beta-pill i {
+    .beta-tag i {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #65a30d;
-      display: inline-block;
-      animation: pulseBeta 1.8s ease-in-out infinite;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      animation: pulseGlow 1.8s ease-in-out infinite;
     }
-    @keyframes pulseBeta {
+    @keyframes pulseGlow {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
-    }
-    .hero-beta-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: var(--ink-deep);
-      border: 1px solid #d9e2ec;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-    }
-    .hero-beta-badge span {
-      background: var(--brand-lime);
-      color: var(--ink-deep);
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
+      50% { transform: scale(1.45); opacity: 0.5; }
     }
 
     .nav-links {
@@ -172,45 +171,22 @@
       list-style: none;
     }
     .nav-links a {
+      color: var(--text-muted);
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
-      color: var(--ink-muted);
-      position: relative;
-      padding: 6px 0;
       white-space: nowrap;
       transition: color 0.2s ease;
     }
     .nav-links a:hover,
-    .nav-links a.active { color: var(--ink-deep); }
-    .nav-links a.active::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -2px;
-      width: 22px;
-      height: 2.5px;
-      border-radius: 99px;
-      background: var(--brand-lime);
-    }
+    .nav-links a.active { color: #ffffff; }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
-    .nav-text-link {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      text-decoration: none;
-      padding: 8px 12px;
-      border-radius: 999px;
-      transition: background 0.2s ease;
-    }
-    .nav-text-link:hover { background: rgba(6, 78, 89, 0.06); }
-
     .btn {
       display: inline-flex;
       align-items: center;
@@ -218,934 +194,568 @@
       gap: 8px;
       font-family: inherit;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       border-radius: 999px;
-      padding: 10px 22px;
+      padding: 11px 22px;
+      border: none;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-      border: none;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-dark {
-      background: var(--brand-slate);
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
-    }
-    .btn-dark:hover {
-      background: #1e293b;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
-    }
-    .btn-lime {
-      background: var(--brand-lime);
-      color: var(--ink-deep);
-      font-weight: 700;
+      white-space: nowrap;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 8px 22px rgba(132, 204, 22, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .btn-lime::after,
-    .btn-white::after {
+    .btn:hover { transform: translateY(-1.5px); }
+    .btn-cyan {
+      background: linear-gradient(135deg, #00e5f5 0%, #00c4d4 100%);
+      color: #041016;
+      box-shadow: 0 0 28px rgba(0, 224, 240, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .btn-cyan::after {
       content: '';
       position: absolute;
       top: 0;
-      left: -85%;
+      left: -80%;
       width: 50%;
       height: 100%;
-      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.42), transparent);
-      animation: btnShimmer 3.8s ease-in-out infinite;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: shimmerSweep 3.5s ease-in-out infinite;
       pointer-events: none;
     }
-    .btn-lime:hover {
-      background: #77bc12;
-      box-shadow: 0 12px 28px rgba(132, 204, 22, 0.48);
+    .btn-cyan:hover {
+      box-shadow: 0 0 38px rgba(0, 224, 240, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
-
+    @keyframes shimmerSweep {
+      0%, 60% { left: -80%; }
+      100% { left: 140%; }
+    }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(0, 224, 240, 0.45);
+    }
     .menu-toggle {
       display: none;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 10px;
       width: 40px;
       height: 40px;
-      cursor: pointer;
-      color: var(--ink);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
     }
 
     /* Mobile Slide Drawer */
     .mobile-drawer {
       display: none;
       position: fixed;
-      inset: 68px 0 0 0;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(14px);
-      padding: 24px;
-      z-index: 45;
+      inset: 88px 16px auto 16px;
+      z-index: 58;
+      background: rgba(9, 15, 26, 0.96);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 20px;
       flex-direction: column;
-      gap: 12px;
-      border-top: 1px solid var(--border);
+      gap: 6px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
-    .mobile-drawer.open { display: flex; }
+    .mobile-drawer.open { display: flex; animation: fadeUp 0.2s ease-out both; }
     .mobile-drawer a {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--ink);
+      color: #e2e8f0;
       text-decoration: none;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
+      font-size: 15.5px;
+      font-weight: 600;
+      padding: 12px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
-    .mobile-drawer a.btn-lime {
-      color: var(--ink-deep);
-      border-bottom: none;
-      padding: 13px 22px;
-      font-weight: 700;
-      text-align: center;
-    }
+    .mobile-drawer .btn-cyan { margin-top: 10px; width: 100%; }
 
-    /* Hero + Stats Bar Framed Cleanly Above the Fold */
+    /* Main Wrapper */
+    main, footer { position: relative; z-index: 2; }
+
+    /* HERO — 2026 Flagship Editorial + Interactive Live Phone Stage */
     .hero {
-      position: relative;
-      background: linear-gradient(180deg, #eff2f7 0%, #f0f2f7 100%);
-      overflow: hidden;
-      padding: 20px 24px 0;
-    }
-    .hero-bg-ring {
-      position: absolute;
-      right: 7%;
-      top: 18px;
-      width: 460px;
-      height: 460px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(30, 41, 59, 0.06);
-      pointer-events: none;
-    }
-    .hero-bg-ring::after {
-      content: '';
-      position: absolute;
-      inset: 48px;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(132, 204, 22, 0.22);
-    }
-
-    .hero-inner {
-      position: relative;
       max-width: 1160px;
       margin: 0 auto;
+      padding: 46px 24px 56px;
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
       align-items: center;
-      gap: 40px;
+      gap: 44px;
     }
-
-    /* Left Copy */
-    .hero-copy {
-      padding-bottom: 42px;
-      animation: fadeUp 0.5s ease-out both;
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 224, 240, 0.08);
+      border: 1px solid rgba(0, 224, 240, 0.28);
+      font-size: 12px;
+      font-weight: 700;
+      color: #a5f3fc;
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow span {
+      background: var(--cyan);
+      color: #041016;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
     }
     .hero-title {
-      font-size: clamp(34px, 4.3vw, 52px);
-      font-weight: 800;
-      line-height: 1.13;
-      letter-spacing: -0.03em;
-      color: var(--ink);
-      max-width: 520px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(38px, 5.1vw, 64px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: #ffffff;
     }
-    .splash-anchor {
-      position: relative;
-      display: inline-block;
+    .hero-title .grad {
+      background: linear-gradient(95deg, #00e5f5 0%, #67e8f9 55%, #ffffff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .doodle-splash {
-      position: absolute;
-      top: -18px;
-      right: -28px;
-      width: 34px;
-      height: 24px;
-      pointer-events: none;
-    }
-    .doodle-splash path {
-      stroke: var(--brand-lime);
-      stroke-width: 2.8;
-      stroke-linecap: round;
-      fill: none;
-      stroke-dasharray: 40;
-      stroke-dashoffset: 40;
-      animation: drawStroke 0.65s ease-out 0.3s forwards;
-    }
-    .underline-wrap {
-      position: relative;
-      display: inline-block;
-    }
-    .doodle-underline {
-      position: absolute;
-      left: -2px;
-      bottom: -8px;
-      width: 102%;
-      height: 12px;
-      pointer-events: none;
-    }
-    .doodle-underline path {
-      stroke: var(--brand-lime);
-      stroke-width: 4.2;
-      stroke-linecap: round;
-      fill: none;
-      stroke-dasharray: 280;
-      stroke-dashoffset: 280;
-      animation: drawStroke 0.8s ease-out 0.4s forwards;
-    }
-
     .hero-sub {
       margin-top: 20px;
-      font-size: 15.5px;
-      color: var(--ink-muted);
-      max-width: 445px;
-      line-height: 1.65;
+      font-size: 16.5px;
+      color: var(--text-muted);
+      max-width: 490px;
+      line-height: 1.68;
     }
-
-    .hero-cta-row {
-      margin-top: 26px;
+    .hero-ctas {
+      margin-top: 30px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 14px;
     }
-    .hero-cta-row .btn-lime {
-      padding: 13px 32px;
+    .hero-ctas .btn {
+      padding: 14px 28px;
       font-size: 15px;
     }
-
-    /* Official-style Google Play Badge Button (Crisp White Card Matching Slate & Lime Theme) */
-    .gplay-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 18px 8px 14px;
-      border-radius: 12px;
-      background: #ffffff;
-      border: 1.5px solid #dce3ec;
-      color: var(--ink-deep);
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .gplay-badge:hover {
-      transform: translateY(-1px);
-      border-color: var(--brand-lime);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
-    }
-    .gplay-text {
+    .hero-trust {
+      margin-top: 26px;
       display: flex;
-      flex-direction: column;
-      line-height: 1.12;
-      text-align: left;
-    }
-    .gplay-text small {
-      font-size: 9px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-    }
-    .gplay-text strong {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--ink-deep);
-      letter-spacing: -0.01em;
-    }
-
-    /* Right Visual — Transparent Real Human Hand Holding Live DriveGuard Play Store Phone */
-    .hero-visual {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      animation: fadeUp 0.6s ease-out 0.1s both;
-    }
-    .hero-human-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 430px;
-      aspect-ratio: 3 / 4;
-      display: block;
-      z-index: 2;
-      will-change: transform;
-      margin-bottom: -6px;
-    }
-    .hand-screen-layer {
-      position: absolute;
-      left: 23.3%;
-      top: 7.7%;
-      width: 44.4%;
-      height: 73.2%;
-      border-radius: 16px;
-      background: #ffffff;
-      overflow: hidden;
-      z-index: 2;
-      container-type: inline-size;
-      text-align: left;
-      font-family: 'Roboto', 'Plus Jakarta Sans', -apple-system, sans-serif;
-      display: flex;
-      flex-direction: column;
-    }
-    .hand-overlay-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    /* Proportional Play Store UI Inside Real Hand-Held Phone (Uses cqw so it's razor-sharp at every viewport) */
-    .ps-statusbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 4.5cqw 7cqw 2cqw;
-      font-size: 5cqw;
-      font-weight: 700;
-      color: #1f1f1f;
-    }
-    .ps-status-icons {
-      display: inline-flex;
-      align-items: center;
-      gap: 2cqw;
-      font-size: 4.4cqw;
-      font-weight: 700;
-    }
-    .ps-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 2cqw 6.5cqw 3.5cqw;
-      color: #444746;
-    }
-    .ps-topbar svg { width: 7.5cqw; height: 7.5cqw; }
-    .ps-topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 6cqw;
-    }
-    .ps-app-header {
-      display: flex;
-      align-items: center;
-      gap: 5.5cqw;
-      padding: 1cqw 6.5cqw 4.5cqw;
-    }
-    .ps-app-icon-wrap {
-      width: 24cqw;
-      height: 24cqw;
-      border-radius: 6cqw;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    }
-    .ps-app-meta h2 {
-      font-size: 8.2cqw;
-      font-weight: 800;
-      color: #1f1f1f;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-    }
-    .ps-dev {
-      font-size: 4.9cqw;
-      font-weight: 700;
-      color: var(--play-green);
-      margin-top: 1cqw;
-    }
-    .ps-sub {
-      font-size: 4.1cqw;
-      color: #5f6368;
-      margin-top: 1cqw;
-      display: flex;
-      align-items: center;
-      gap: 1.8cqw;
-    }
-    .ps-sub svg { width: 4.5cqw; height: 4.5cqw; flex-shrink: 0; }
-    .ps-metrics {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr 0.85fr 1fr;
-      padding: 2cqw 4cqw 4.5cqw;
-      text-align: center;
-      align-items: center;
-    }
-    .ps-metric { position: relative; padding: 0 1cqw; }
-    .ps-metric:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      top: 16%;
-      height: 68%;
-      width: 1px;
-      background: #e3e5e8;
-    }
-    .ps-metric-val {
-      font-size: 4.8cqw;
-      font-weight: 800;
-      color: #1f1f1f;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1cqw;
-    }
-    .ps-metric-val svg { width: 4cqw; height: 4cqw; }
-    .ps-age-box {
-      display: inline-block;
-      font-size: 3.8cqw;
-      font-weight: 800;
-      border: 1px solid #1f1f1f;
-      padding: 0 1.4cqw;
-      line-height: 1.3;
-      border-radius: 2px;
-    }
-    .ps-metric-lbl {
-      font-size: 3.6cqw;
-      color: #5f6368;
-      margin-top: 0.8cqw;
-      white-space: nowrap;
-    }
-    .ps-install-wrap { padding: 0 6.5cqw 5cqw; }
-    .ps-install-btn {
-      width: 100%;
-      background: var(--play-green);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 3.8cqw 6cqw;
-      font-family: inherit;
-      font-size: 5.2cqw;
-      font-weight: 700;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: background 0.2s ease;
-    }
-    .ps-install-btn::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -80%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-      animation: btnShimmer 3.4s ease-in-out infinite;
-      pointer-events: none;
-    }
-    .ps-install-btn:hover { background: #016f4e; }
-    .ps-install-btn.installed { background: #064e59; }
-    .ps-install-btn.installed::after { display: none; }
-    @keyframes btnShimmer {
-      0%, 62% { left: -80%; }
-      100% { left: 135%; }
-    }
-    .ps-shots {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3.5cqw;
-      padding: 0 6.5cqw 4.5cqw;
-    }
-    .ps-shot-img-card {
-      width: 100%;
-      aspect-ratio: 3 / 3.5;
-      border-radius: 4.5cqw;
-      overflow: hidden;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-      background: #0f172a;
-    }
-    .ps-shot-img-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-    .ps-about-block {
-      padding: 3.5cqw 6.5cqw 2cqw;
-      border-top: 1px solid #f1f3f4;
-      margin-top: auto;
-    }
-    .ps-about {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 5cqw;
-      font-weight: 700;
-      color: #1f1f1f;
-    }
-    .ps-about svg { width: 6cqw; height: 6cqw; }
-    .ps-about-desc {
-      font-size: 3.9cqw;
-      color: #5f6368;
-      margin-top: 1.5cqw;
-      line-height: 1.35;
-    }
-    .ps-chips {
-      display: flex;
-      gap: 2.5cqw;
-      margin-top: 3cqw;
-      padding-bottom: 3cqw;
-    }
-    .ps-chip {
-      font-size: 3.6cqw;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: #444746;
-      border: 1px solid #dadce0;
-      border-radius: 2.5cqw;
-      padding: 1.2cqw 3cqw;
-      background: #ffffff;
+      color: #94a3b8;
+    }
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-trust svg { color: var(--cyan); }
+
+    /* Hero Right — Glowing 3D Flagship Phone Stage with Real App Screens */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .radar-glow {
+      position: absolute;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 224, 240, 0.22) 0%, rgba(0, 153, 168, 0.06) 48%, transparent 72%);
+      border: 1px solid rgba(0, 224, 240, 0.14);
+      pointer-events: none;
+    }
+    .radar-glow::after {
+      content: '';
+      position: absolute;
+      inset: 34px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 224, 240, 0.24);
+      animation: spinSlow 36s linear infinite;
     }
     @keyframes spinSlow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    .hero-bg-ring::after {
-      animation: spinSlow 46s linear infinite;
+
+    .flagship-phone {
+      position: relative;
+      z-index: 3;
+      width: 278px;
+      aspect-ratio: 9 / 19;
+      border-radius: 42px;
+      padding: 9px;
+      background: linear-gradient(145deg, #334155 0%, #0f172a 35%, #1e293b 100%);
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.72),
+        0 0 50px rgba(0, 224, 240, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      will-change: transform;
+    }
+    .flagship-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 34px;
+      overflow: hidden;
+      background: #070c15;
+    }
+    .flagship-screen img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      opacity: 0;
+      transform: scale(1.04);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .flagship-screen img.active {
+      opacity: 1;
+      transform: scale(1);
     }
 
-    /* Floating Glass Status Chips Around Hero Hand (Desktop) */
-    .hero-float-chip {
+    /* Floating Glass HUD Telemetry Chips */
+    .hud-chip {
       position: absolute;
-      z-index: 6;
+      z-index: 5;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-deep);
-      white-space: nowrap;
+      gap: 9px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(11, 18, 32, 0.86);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 224, 240, 0.28);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
       pointer-events: none;
     }
-    .hero-float-chip i {
-      width: 7px;
-      height: 7px;
+    .hud-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--brand-lime);
-      box-shadow: 0 0 0 3px rgba(132, 204, 22, 0.25);
-      display: inline-block;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      flex-shrink: 0;
     }
-    .float-chip-1 { top: 18%; left: -12px; animation: floatBob 4.2s ease-in-out infinite; }
-    .float-chip-2 { bottom: 26%; right: -10px; animation: floatBob 4.8s ease-in-out 0.9s infinite; }
-    @keyframes floatBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+    .hud-dot.red { background: var(--coral); box-shadow: 0 0 10px var(--coral); }
+    .hud-chip strong { display: block; font-size: 12px; color: #ffffff; line-height: 1.2; }
+    .hud-chip small { display: block; font-size: 10.5px; color: #94a3b8; }
+    .hud-chip-1 { top: 14%; left: -18px; animation: floatHud 4.2s ease-in-out infinite; }
+    .hud-chip-2 { bottom: 18%; right: -18px; animation: floatHud 4.8s ease-in-out 0.8s infinite; }
+    @keyframes floatHud {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
     }
 
-    /* Live Continuous Feature Marquee Ribbon */
+    /* Interactive Screen Switcher Pills Below Hero Phone */
+    .screen-pills {
+      position: relative;
+      z-index: 4;
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .screen-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: #94a3b8;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .screen-pill:hover { color: #ffffff; border-color: rgba(0, 224, 240, 0.35); }
+    .screen-pill.active {
+      background: rgba(0, 224, 240, 0.16);
+      color: var(--cyan);
+      border-color: rgba(0, 224, 240, 0.55);
+    }
+
+    /* Sleek Continuous Feature Marquee */
     .marquee-bar {
-      background: #0f172a;
-      border-top: 1px solid rgba(163, 230, 53, 0.16);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(11, 17, 29, 0.7);
       overflow: hidden;
-      padding: 11px 0;
-      user-select: none;
+      padding: 13px 0;
     }
     .marquee-track {
       display: flex;
       width: max-content;
-      gap: 36px;
-      animation: marqueeScroll 26s linear infinite;
+      gap: 42px;
+      animation: marqueeMove 28s linear infinite;
     }
-    .marquee-bar:hover .marquee-track {
-      animation-play-state: paused;
-    }
+    .marquee-bar:hover .marquee-track { animation-play-state: paused; }
     .marquee-item {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
       white-space: nowrap;
     }
-    .marquee-dot {
+    .marquee-item i {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--brand-lime-bright);
-      flex-shrink: 0;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
     }
-    @keyframes marqueeScroll {
+    @keyframes marqueeMove {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    /* Full-Width Signature Matte Slate + Electric Lime Stats Bar */
-    .stats-bar {
-      background: linear-gradient(90deg, #172030 0%, #1e293b 55%, #172030 100%);
-      color: #ffffff;
-      padding: 26px 24px;
-    }
-    .stats-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-    .stat-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      position: relative;
-    }
-    .stat-item:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      top: 16%;
-      height: 68%;
-      width: 1px;
-      background: rgba(255, 255, 255, 0.14);
-    }
-    .stat-num {
-      font-size: clamp(26px, 2.8vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-      color: var(--brand-lime-bright);
-    }
-    .stat-label {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: rgba(241, 245, 249, 0.85);
-      line-height: 1.3;
-      max-width: 100px;
-    }
-
-    /* Sections — Tight, Balanced Spacing (No Wasted Whitespace) */
+    /* Section Container */
     .section {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 46px 24px;
+      padding: 68px 24px;
     }
     .section-head {
       text-align: center;
-      max-width: 580px;
-      margin: 0 auto 28px;
+      max-width: 640px;
+      margin: 0 auto 40px;
     }
     .eyebrow {
       display: inline-block;
       font-size: 12px;
       font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--brand-lime-dark);
-      margin-bottom: 8px;
+      color: var(--cyan);
+      margin-bottom: 10px;
     }
     .section-head h2 {
-      font-size: clamp(26px, 3vw, 34px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--ink);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 3.6vw, 42px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: #ffffff;
       text-wrap: balance;
     }
     .section-head p {
-      margin-top: 10px;
-      font-size: 15px;
-      color: var(--ink-muted);
+      margin-top: 12px;
+      font-size: 15.5px;
+      color: var(--text-muted);
     }
 
-    /* Features Grid */
-    .features-grid {
+    /* APPLE / LINEAR ASYMMETRIC BENTO GRID */
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-    .feature-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px 16px 22px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .feature-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(132, 204, 22, 0.55);
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
-    }
-    .feature-thumb {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-radius: 13px;
-      overflow: hidden;
-      background: #f1f8fa;
-      margin-bottom: 16px;
-      border: 1px solid rgba(6, 78, 89, 0.06);
-    }
-    .feature-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-    .feature-card:hover .feature-thumb img {
-      transform: scale(1.04);
-    }
-    .feature-card h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      padding: 0 4px;
-    }
-    .feature-card p {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      line-height: 1.58;
-      padding: 0 4px;
-    }
-
-    /* Real App Preview Showcase Section (Image + Video Together) */
-    .app-preview-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      align-items: center;
-      gap: 40px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 36px 38px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.05);
-    }
-    .app-preview-media {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(12, 1fr);
       gap: 18px;
-      align-items: stretch;
     }
-    .app-media-card {
+    .bento-card {
       position: relative;
-      border-radius: 22px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 26px;
       overflow: hidden;
-      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
-      border: 3px solid #ffffff;
-      background: #0f172a;
-      aspect-ratio: 9 / 16;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .app-media-card:hover {
-      transform: translateY(-5px) scale(1.015);
-      box-shadow: 0 24px 52px rgba(15, 23, 42, 0.22);
+    .bento-card:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(0, 224, 240, 0.08);
     }
-    .app-media-card img,
-    .app-media-card video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .media-chip {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 3;
+    .bento-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
-    .media-chip i {
+    .bento-badge.red {
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.14);
+    }
+    .bento-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .bento-card p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .bento-span-7 {
+      grid-column: span 7;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 22px;
+    }
+    .bento-span-5 {
+      grid-column: span 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .bento-span-4 {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .bento-shot {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #060b14;
+      aspect-ratio: 16 / 11;
+    }
+    .bento-shot.tall { aspect-ratio: 9 / 13; max-height: 270px; margin: 0 auto; }
+    .bento-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .bento-card:hover .bento-shot img { transform: scale(1.04); }
+
+    /* Cinema Video Card Inside Bento */
+    .video-stage {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 224, 240, 0.25);
+      background: #03060c;
+      aspect-ratio: 16 / 10;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 224, 240, 0.12);
+    }
+    .video-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 8, 15, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .video-pill i {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--brand-lime-bright);
-      display: inline-block;
+      background: var(--cyan);
     }
-    .mute-toggle {
+    .mute-btn {
       position: absolute;
-      bottom: 12px;
-      right: 12px;
+      bottom: 10px;
+      right: 10px;
       z-index: 3;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 999px;
       padding: 6px 12px;
-      background: rgba(15, 23, 42, 0.82);
+      background: rgba(5, 8, 15, 0.82);
       backdrop-filter: blur(8px);
       color: #ffffff;
       font-family: inherit;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      transition: background 0.2s ease, transform 0.15s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .mute-toggle:hover {
-      background: var(--brand-lime);
-      color: var(--ink-deep);
-      transform: scale(1.04);
-    }
+    .mute-btn:hover { background: var(--cyan); color: #041016; border-color: var(--cyan); }
 
-    /* Auto-Sliding 5-Screen App Carousel */
-    .app-carousel-track {
-      display: flex;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .app-carousel-slide {
-      min-width: 100%;
-      height: 100%;
-      position: relative;
-    }
-    .app-carousel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-    .carousel-bar {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
-    }
-    .carousel-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .carousel-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-    .carousel-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.38);
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      transition: width 0.25s ease, background 0.25s ease;
-    }
-    .carousel-dot.active {
-      width: 16px;
-      background: var(--brand-lime-bright);
-    }
-    .carousel-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 4;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(15, 23, 42, 0.72);
-      color: #ffffff;
-      font-size: 16px;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      opacity: 0.85;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-    .carousel-nav:hover {
-      background: var(--brand-lime);
-      color: var(--ink-deep);
-      opacity: 1;
-    }
-    .carousel-prev { left: 8px; }
-    .carousel-next { right: 8px; }
-    .app-preview-copy h2 {
-      font-size: clamp(24px, 2.8vw, 32px);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      line-height: 1.2;
-      margin-top: 6px;
-    }
-    .app-preview-copy > p {
-      margin-top: 12px;
-      font-size: 15px;
-      color: var(--ink-muted);
-      line-height: 1.65;
-    }
-    .app-check-list {
-      list-style: none;
+    /* Stats Strip (Glassmorphic 4-Metric Bar) */
+    .metrics-strip {
       margin-top: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
     }
-    .app-check-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--ink);
+    .metric-box {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
     }
-    .app-check-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: rgba(132, 204, 22, 0.2);
-      color: #3f6212;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
+    .metric-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-lbl {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
-    /* How It Works */
-    .soft-band {
-      background: var(--bg-soft);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
+    /* 3-Step Protected Flow */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 20px;
       position: relative;
     }
     .steps-grid::before {
       content: '';
       position: absolute;
-      top: 44px;
-      left: 16%;
-      right: 16%;
+      top: 42px;
+      left: 15%;
+      right: 15%;
       height: 2px;
-      background: repeating-linear-gradient(90deg, rgba(132, 204, 22, 0.7) 0 8px, transparent 8px 16px);
+      background: repeating-linear-gradient(90deg, rgba(0, 224, 240, 0.55) 0 8px, transparent 8px 16px);
       background-size: 32px 2px;
       animation: dashFlow 1.6s linear infinite;
       pointer-events: none;
@@ -1156,158 +766,115 @@
       to { background-position: 32px 0; }
     }
     .step-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px 24px;
       position: relative;
       z-index: 1;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
     .step-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(132, 204, 22, 0.55);
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.07);
+      border-color: var(--glass-border-hover);
     }
     .step-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--brand-slate);
-      color: var(--brand-lime-bright);
-      font-size: 14px;
-      font-weight: 800;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(0, 224, 240, 0.14);
+      border: 1px solid rgba(0, 224, 240, 0.4);
+      color: var(--cyan);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 16px;
     }
-    .step-card h3 {
-      font-size: 16.5px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .step-card p {
-      font-size: 14px;
-      color: var(--ink-muted);
-    }
+    .step-card h3 { font-size: 17px; font-weight: 700; color: #ffffff; margin-bottom: 8px; }
+    .step-card p { font-size: 14px; color: var(--text-muted); }
 
-    /* Driver Reviews */
+    /* Early Beta Tester Reviews (Dark Glass + Real Pixar 3D Avatars) */
     .reviews-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
     .review-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      will-change: transform;
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
     .review-card:hover {
-      border-color: rgba(132, 204, 22, 0.55);
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+      transform: translateY(-3px);
+      border-color: var(--glass-border-hover);
     }
-    .review-card:hover .toy-avatar {
-      transform: translateY(-4px) scale(1.1) rotate(-4deg);
-    }
-    .stars {
-      display: inline-flex;
-      gap: 3px;
-      color: #f59e0b;
-    }
-    .review-text {
-      font-size: 14px;
-      color: var(--ink);
-      line-height: 1.6;
-    }
+    .review-card:hover .toy-avatar { transform: scale(1.08) rotate(-3deg); }
+    .review-card.extra-review { display: none; }
+    .reviews-grid.expanded .review-card.extra-review { display: flex; }
+    .stars { display: inline-flex; gap: 3px; color: #fbbf24; }
+    .review-text { font-size: 14px; color: #e2e8f0; line-height: 1.62; margin-top: 10px; }
     .reviewer {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding-top: 12px;
-      border-top: 1px solid #f1f5f7;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
     }
     .toy-avatar {
-      width: 50px;
-      height: 50px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
-      border: 2px solid #ffffff;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       overflow: hidden;
-      background: #f1f5f9;
+      flex-shrink: 0;
+      border: 2px solid rgba(0, 224, 240, 0.35);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .toy-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-    }
-    .reviewer strong { display: block; font-size: 13.5px; }
-    .reviewer span { font-size: 12px; color: var(--ink-muted); }
+    .toy-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .reviewer strong { display: block; font-size: 13.5px; color: #ffffff; }
+    .reviewer span { font-size: 12px; color: var(--text-muted); }
 
-    .review-card.extra-review {
-      display: none;
-    }
-    .reviews-grid.expanded .review-card.extra-review {
-      display: flex;
-      animation: fadeUp 0.35s ease-out both;
-    }
-    .reviews-more-wrap {
-      margin-top: 20px;
-      text-align: left;
-    }
+    .reviews-more-wrap { margin-top: 20px; text-align: left; }
     .see-more-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 0;
       background: transparent;
       border: none;
-      color: var(--brand-dark);
+      color: var(--cyan);
       font-family: inherit;
       font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: color 0.18s ease, opacity 0.18s ease;
+      padding: 4px 0;
     }
-    .see-more-btn:hover {
-      color: var(--brand-lime-dark);
-    }
-    .see-more-btn svg {
-      transition: transform 0.25s ease;
-      color: var(--brand-lime-dark);
-    }
-    .see-more-btn.expanded svg {
-      transform: rotate(180deg);
-    }
+    .see-more-btn svg { transition: transform 0.25s ease; }
+    .see-more-btn.expanded svg { transform: rotate(180deg); }
 
-    /* Clean FAQ Accordion */
+    /* FAQ Accordion */
     .faq-list {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
     .faq-item {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
       overflow: hidden;
+      transition: border-color 0.2s ease;
     }
+    .faq-item.open { border-color: rgba(0, 224, 240, 0.35); }
     .faq-q {
       width: 100%;
       background: none;
@@ -1317,18 +884,14 @@
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
-      color: var(--ink);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       cursor: pointer;
     }
-    .faq-q svg {
-      flex-shrink: 0;
-      transition: transform 0.2s ease;
-      color: var(--brand-lime-dark);
-    }
+    .faq-q svg { flex-shrink: 0; color: var(--cyan); transition: transform 0.22s ease; }
     .faq-item.open .faq-q svg { transform: rotate(180deg); }
     .faq-a {
       max-height: 0;
@@ -1336,86 +899,94 @@
       overflow: hidden;
       padding: 0 22px;
       font-size: 14px;
-      color: var(--ink-muted);
+      color: var(--text-muted);
       line-height: 1.65;
-      transition: max-height 0.32s ease, opacity 0.28s ease, padding 0.28s ease;
+      transition: max-height 0.32s ease, opacity 0.26s ease, padding 0.26s ease;
     }
-    .faq-item.open .faq-a {
-      max-height: 220px;
-      opacity: 1;
-      padding: 0 22px 18px;
-    }
+    .faq-item.open .faq-a { max-height: 220px; opacity: 1; padding: 0 22px 18px; }
 
-    /* Bottom Download CTA Banner — Matte Slate + Electric Lime CTA */
+    /* Final High-Impact Glowing Download Banner */
     .cta-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border-radius: 26px;
-      padding: 40px 38px;
-      color: #ffffff;
+      position: relative;
+      border-radius: 30px;
+      padding: 52px 44px;
+      background:
+        radial-gradient(600px 260px at 85% 0%, rgba(0, 224, 240, 0.22), transparent 65%),
+        linear-gradient(135deg, #0b1424 0%, #071b24 100%);
+      border: 1px solid rgba(0, 224, 240, 0.28);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      border: 1px solid rgba(163, 230, 53, 0.16);
+      gap: 28px;
     }
     .cta-left {
       display: flex;
       align-items: center;
-      gap: 18px;
-      max-width: 580px;
+      gap: 20px;
+      max-width: 600px;
     }
     .cta-logo-wrap {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      box-shadow: 0 0 28px rgba(0, 224, 240, 0.3);
     }
     .cta-left h2 {
-      font-size: clamp(22px, 2.5vw, 28px);
-      font-weight: 800;
-      line-height: 1.22;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
     }
     .cta-left p {
-      margin-top: 6px;
-      font-size: 14.5px;
-      color: rgba(226, 232, 240, 0.85);
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--text-muted);
     }
-    .btn-white {
-      background: var(--brand-lime);
-      color: var(--ink-deep);
-      padding: 13px 26px;
-      font-weight: 800;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 10px 24px rgba(132, 204, 22, 0.28);
-    }
-    .btn-white:hover { background: var(--brand-lime-bright); }
 
-    /* Interactive Beta Access Modal + Back-to-Top UX */
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 32px 24px 40px;
+    }
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--cyan); }
+
+    /* Interactive Dark-Glass Beta Modal */
     .beta-modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 120;
-      background: rgba(15, 23, 42, 0.62);
-      backdrop-filter: blur(6px);
+      z-index: 150;
+      background: rgba(2, 6, 14, 0.78);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-    .beta-modal-backdrop.open {
-      display: flex;
-      animation: fadeUp 0.22s ease-out both;
-    }
+    .beta-modal-backdrop.open { display: flex; animation: fadeUp 0.22s ease-out both; }
     .beta-modal {
       width: 100%;
       max-width: 440px;
-      background: #ffffff;
-      border-radius: 24px;
+      background: #0b1220;
+      border: 1px solid rgba(0, 224, 240, 0.3);
+      border-radius: 26px;
       padding: 28px 26px 24px;
-      box-shadow: 0 28px 64px rgba(15, 23, 42, 0.28);
-      border: 1px solid var(--border);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75), 0 0 40px rgba(0, 224, 240, 0.12);
       position: relative;
       text-align: left;
     }
@@ -1426,34 +997,19 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
       font-size: 18px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.18s ease;
     }
-    .modal-close:hover { background: #e2e8f0; }
-    .modal-head {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .modal-head h3 {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--ink-deep);
-      line-height: 1.2;
-    }
-    .modal-head p {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.14); }
+    .modal-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .modal-head h3 { font-family: 'Space Grotesk', sans-serif; font-size: 20px; color: #ffffff; }
+    .modal-head p { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
     .modal-perks {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1462,72 +1018,42 @@
       text-align: center;
     }
     .modal-perk {
-      background: #f6f8fa;
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       padding: 8px 6px;
     }
-    .modal-perk strong {
-      display: block;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--ink-deep);
-    }
-    .modal-perk span {
-      font-size: 10.5px;
-      color: var(--ink-muted);
-    }
-    .modal-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .modal-perk strong { display: block; font-size: 13px; color: var(--cyan); }
+    .modal-perk span { font-size: 10.5px; color: var(--text-muted); }
+    .modal-form { display: flex; flex-direction: column; gap: 10px; }
     .modal-input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 14px;
       border-radius: 12px;
-      border: 1.5px solid #d5dfe8;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
       font-family: inherit;
       font-size: 14px;
-      color: var(--ink-deep);
       outline: none;
-      transition: border-color 0.2s ease;
     }
-    .modal-input:focus { border-color: var(--brand-lime-dark); }
-    .modal-submit {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 12px;
-      border: none;
-      background: var(--brand-lime);
-      color: var(--ink-deep);
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-    .modal-submit:hover { background: #77bc12; transform: translateY(-1px); }
+    .modal-input:focus { border-color: var(--cyan); }
+    .modal-input::placeholder { color: #64748b; }
     .modal-success {
       display: none;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      color: #166534;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
       border-radius: 14px;
       padding: 14px;
       font-size: 13.5px;
-      font-weight: 600;
       line-height: 1.5;
       margin-top: 8px;
     }
     .modal-success.show { display: block; }
-    .modal-note {
-      margin-top: 12px;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      text-align: center;
-    }
+    .modal-note { margin-top: 12px; font-size: 11.5px; color: #64748b; text-align: center; }
 
+    /* Back to Top */
     .back-to-top {
       position: fixed;
       right: 18px;
@@ -1536,10 +1062,10 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      border: 1px solid rgba(163, 230, 53, 0.35);
-      background: #0f172a;
-      color: var(--brand-lime-bright);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+      border: 1px solid rgba(0, 224, 240, 0.35);
+      background: rgba(11, 18, 32, 0.9);
+      color: var(--cyan);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -1547,845 +1073,493 @@
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
-      transition: opacity 0.22s ease, transform 0.22s ease, background 0.2s ease;
+      transition: all 0.22s ease;
     }
-    .back-to-top.show {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-    .back-to-top:hover {
-      background: var(--brand-lime);
-      color: var(--ink-deep);
-    }
+    .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-to-top:hover { background: var(--cyan); color: #041016; }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 34px 24px;
-      background: #ffffff;
-    }
-    .footer-inner {
-      max-width: 1160px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-    }
-    .footer-links a {
-      color: var(--ink-muted);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    .footer-links a:hover { color: var(--brand-dark); }
-
-    /* Subtle Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes drawStroke {
-      to { stroke-dashoffset: 0; }
-    }
 
     /* Responsive — Laptop, Tablet, Mobile */
     @media (max-width: 1024px) {
-      .nav-inner, .hero-inner, .stats-inner, .section, .footer-inner {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
-      .hero-inner {
-        gap: 28px;
-      }
-      .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .reviews-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .bento-span-7, .bento-span-5 { grid-column: span 12; }
+      .bento-span-4 { grid-column: span 6; }
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
     }
-
     @media (max-width: 900px) {
-      .nav-inner { gap: 14px; }
-      .nav-links { gap: 16px; }
-      .nav-actions .btn { padding: 9px 16px; font-size: 13px; white-space: nowrap; }
-      .hero { padding: 28px 20px 0; }
-      .hero-inner {
+      .hero {
         grid-template-columns: 1fr;
         text-align: center;
-        gap: 28px;
+        padding: 34px 20px 44px;
+        gap: 36px;
       }
-      .hero-copy { padding-bottom: 0; }
-      .hero-title, .hero-sub { margin-left: auto; margin-right: auto; }
-      .hero-cta-row { justify-content: center; }
-      .hero-bg-ring {
-        right: 50%;
-        transform: translateX(50%);
-        top: auto;
-        bottom: -60px;
-        width: 340px;
-        height: 340px;
-      }
-      .stats-inner {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-      }
-      .stat-item:nth-child(2)::after { display: none; }
-      .steps-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-ctas, .hero-trust { justify-content: center; }
+      .hud-chip { display: none; }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: 1fr; }
       .steps-grid::before { display: none; }
-      .hero-float-chip { display: none; }
-      .app-preview-grid {
-        grid-template-columns: 1fr;
-        padding: 24px 18px;
-        gap: 24px;
-        text-align: center;
-      }
-      .app-preview-media {
-        max-width: 520px;
-        margin: 0 auto;
-        width: 100%;
-      }
-      .app-check-list li {
-        justify-content: center;
-        text-align: left;
-      }
     }
-
     @media (max-width: 720px) {
-      .navbar { height: 62px; }
-      .mobile-drawer { inset: 62px 0 0 0; padding: 20px; }
       .nav-links, .nav-actions { display: none; }
       .menu-toggle { display: inline-flex; }
-      .reviews-grid { grid-template-columns: 1fr; gap: 16px; }
-      .features-grid { grid-template-columns: 1fr; gap: 16px; }
-      .stat-item::after { display: none; }
-      .cta-banner {
-        padding: 28px 20px;
-        border-radius: 20px;
-        justify-content: center;
-        text-align: center;
-      }
-      .cta-left {
-        flex-direction: column;
-        text-align: center;
-        gap: 14px;
-      }
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
-        gap: 14px;
-      }
-      .footer-links {
-        justify-content: center;
-        gap: 16px;
-      }
+      .bento-span-7 { grid-template-columns: 1fr; }
+      .bento-span-4 { grid-column: span 12; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .cta-banner { padding: 34px 22px; justify-content: center; text-align: center; }
+      .cta-left { flex-direction: column; text-align: center; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
     }
-
-    @media (max-width: 540px) {
-      .nav-inner { padding: 0 16px; }
-      .brand-name { font-size: 17.5px; }
-      .brand-icon-wrap { width: 32px; height: 32px; border-radius: 9px; }
-
-      .hero { padding: 22px 16px 0; }
-      .hero-title {
-        font-size: clamp(28px, 8.2vw, 36px);
-        line-height: 1.15;
-      }
-      .doodle-splash {
-        width: 26px;
-        height: 18px;
-        top: -13px;
-        right: -20px;
-      }
-      .hero-sub {
-        margin-top: 14px;
-        font-size: 14.5px;
-        line-height: 1.6;
-      }
-      .hero-cta-row {
-        margin-top: 20px;
-        flex-direction: column;
-        gap: 10px;
-      }
-      .hero-cta-row .btn-lime,
-      .hero-cta-row .gplay-badge {
-        width: 100%;
-        max-width: 280px;
-        justify-content: center;
-        min-height: 46px;
-      }
-      .hero-human-wrap { max-width: 340px; }
-
-      .stats-bar { padding: 20px 16px; }
-      .stats-inner { gap: 16px 12px; }
-      .stat-item {
-        flex-direction: column;
-        text-align: center;
-        gap: 4px;
-      }
-      .stat-num { font-size: 26px; }
-      .stat-label {
-        font-size: 11.5px;
-        max-width: 130px;
-      }
-
-      .section { padding: 34px 16px; }
-      .section-head { margin-bottom: 22px; }
-      .section-head h2 { font-size: 24px; }
-      .section-head p { font-size: 14px; }
-
-      .feature-card { padding: 14px 14px 18px; border-radius: 16px; }
-      .step-card { padding: 20px 18px; border-radius: 16px; }
-      .review-card { padding: 18px; border-radius: 16px; }
-      .faq-q { padding: 15px 16px; font-size: 14px; }
-      .faq-a { padding: 0 16px 15px; font-size: 13.5px; }
-      .app-preview-media { grid-template-columns: 1fr; max-width: 290px; }
-
-      .cta-banner .btn-white {
-        width: 100%;
-        max-width: 280px;
-      }
+    @media (max-width: 520px) {
+      .nav-wrap { top: 10px; padding: 0 12px; }
+      .navbar { height: 58px; padding: 0 12px 0 14px; }
+      .brand-name { font-size: 17px; }
+      .hero { padding: 26px 16px 36px; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { width: 100%; max-width: 300px; }
+      .flagship-phone { width: 248px; }
+      .radar-glow { width: 310px; height: 310px; }
+      .section { padding: 48px 16px; }
+      .bento-card { padding: 20px; }
+      .cta-banner .btn-cyan { width: 100%; }
     }
   </style>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="grid-overlay" aria-hidden="true"></div>
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
-  <!-- 68px Clean Header -->
-  <header class="navbar">
-    <div class="nav-inner">
+  <!-- Floating Glass Pill Navbar -->
+  <div class="nav-wrap">
+    <header class="navbar">
       <a href="#home" class="brand">
-        <span class="logo-crop brand-icon-wrap">
+        <span class="logo-crop brand-icon">
           <img src="assets/driveguard-logo.jpg" alt="DriveGuard Logo" />
         </span>
         <span class="brand-name">Drive<span>Guard.</span></span>
-        <span class="beta-pill"><i></i>Beta</span>
+        <span class="beta-tag"><i></i>Beta</span>
       </a>
 
       <ul class="nav-links">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#features">Features</a></li>
+        <li><a href="#home" class="active">Overview</a></li>
+        <li><a href="#product">Features</a></li>
         <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#reviews">Testers</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
 
       <div class="nav-actions">
-        <a href="#faq" class="nav-text-link">Support</a>
-        <button type="button" class="btn btn-dark" onclick="openBetaModal('Header')">Join Beta</button>
+        <button type="button" class="btn btn-cyan" onclick="openBetaModal()">Download Beta</button>
       </div>
 
-      <button class="menu-toggle" aria-label="Open menu" onclick="toggleMenu()">
+      <button type="button" class="menu-toggle" aria-label="Open menu" onclick="toggleMenu()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
         </svg>
       </button>
-    </div>
-  </header>
+    </header>
+  </div>
 
   <!-- Mobile Drawer -->
   <nav id="mobileDrawer" class="mobile-drawer">
-    <a href="#home" onclick="toggleMenu()">Home</a>
-    <a href="#features" onclick="toggleMenu()">Features</a>
+    <a href="#home" onclick="toggleMenu()">Overview</a>
+    <a href="#product" onclick="toggleMenu()">Features &amp; Demo</a>
     <a href="#how-it-works" onclick="toggleMenu()">How It Works</a>
+    <a href="#reviews" onclick="toggleMenu()">Early Testers</a>
     <a href="#faq" onclick="toggleMenu()">FAQ</a>
-    <button type="button" class="btn btn-lime" style="margin-top:8px;" onclick="toggleMenu(); openBetaModal('Mobile Menu');">Join DriveGuard Beta</button>
+    <button type="button" class="btn btn-cyan" onclick="toggleMenu(); openBetaModal();">Download Beta Free</button>
   </nav>
 
-  <!-- Hero Section (Framed Above-the-Fold with Stats Bar) -->
-  <section id="home" class="hero">
-    <div class="hero-bg-ring"></div>
-    <div class="hero-inner">
-      <!-- Left Copy -->
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
       <div class="hero-copy">
-        <div class="hero-beta-badge">
+        <div class="hero-eyebrow">
           <span>BETA v1.0</span>
-          Early Access Now Open on Android
+          Android Early Access Now Open
         </div>
         <h1 class="hero-title">
-          Every
-          <span class="splash-anchor">
-            Drive
-            <svg class="doodle-splash" viewBox="0 0 38 26" aria-hidden="true">
-              <path d="M8 20 L14 4 M20 18 L29 8 M24 23 L35 19" />
-            </svg>
-          </span><br />
-          Protected In A<br />
-          <span class="underline-wrap">
-            Smart Way!
-            <svg class="doodle-underline" viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M3 10 Q 130 2 257 9" />
-            </svg>
-          </span>
+          Never Drive<br />
+          <span class="grad">Drowsy Again.</span>
         </h1>
-
         <p class="hero-sub">
-          Enjoy every journey anywhere and anytime — real-time road protection, smart safety alerts, and peace of mind with DriveGuard.
+          Turn your smartphone into an intelligent AI road-safety co-pilot. Real-time eye-tracking alerts, smart face calibration, and 1-tap Auto-SOS — with zero extra car hardware.
         </p>
 
-        <div class="hero-cta-row">
-          <button type="button" class="btn btn-lime" onclick="openBetaModal('Hero Join Beta')">Join Beta Free</button>
-          <button type="button" class="gplay-badge" onclick="openBetaModal('Google Play Beta')">
-            <!-- Official 4-Color Google Play Logo -->
-            <svg width="22" height="24" viewBox="0 0 24 26" fill="none" aria-hidden="true">
-              <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#4285F4"/>
-              <path d="M16.5 17.1L12.7 13.3V13V12.7L16.5 8.9L16.7 9L21.2 11.6C22.5 12.3 22.5 13.6 21.2 14.3L16.7 16.9L16.5 17.1Z" fill="#FBBC04"/>
-              <path d="M16.7 16.9L12.7 13L1.1 24.6C1.5 25 2.2 25.1 3 24.6L16.7 16.9Z" fill="#EA4335"/>
-              <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#34A853"/>
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-cyan" onclick="openBetaModal()">
+            <svg width="18" height="20" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+              <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#041016"/>
+              <path d="M16.5 17.1L12.7 13.3V13V12.7L16.5 8.9L16.7 9L21.2 11.6C22.5 12.3 22.5 13.6 21.2 14.3L16.7 16.9L16.5 17.1Z" fill="#041016"/>
+              <path d="M16.7 16.9L12.7 13L1.1 24.6C1.5 25 2.2 25.1 3 24.6L16.7 16.9Z" fill="#041016"/>
+              <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#041016"/>
             </svg>
-            <span class="gplay-text">
-              <small>TRY BETA ON</small>
-              <strong>Google Play</strong>
-            </span>
+            Download Beta Free
           </button>
+          <a href="#live-demo" class="btn btn-glass">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Watch Live Demo
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            18 MB Lightweight
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Works Offline
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Play Protect Verified
+          </span>
         </div>
       </div>
 
-      <!-- Right Visual: Real Human Hand Holding Live Interactive DriveGuard Play Store Phone -->
-      <div class="hero-visual">
-        <div class="hero-human-wrap">
-          <!-- Crisp Live Interactive Google Play Store UI Perfectly Aligned Inside Hand-Held Phone -->
-          <div class="hand-screen-layer">
-            <div class="ps-statusbar">
-              <span>9:41</span>
-              <span class="ps-status-icons">
-                <span>5G</span>
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.5 16.4 10.7 16 12 16s2.5.4 3.5 1.1l1.4-1.4C15.5 14.6 13.8 14 12 14s-3.5.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.5 12.9 9.6 12 12 12s4.5.9 6.3 2.3l1.4-1.4C17.6 11.1 14.9 10 12 10s-5.6 1.1-7.7 2.9z"/></svg>
-                <svg width="13" height="9" viewBox="0 0 24 14" fill="none"><rect x="1" y="2" width="18" height="10" rx="2.5" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="4.5" width="13" height="5" rx="1" fill="currentColor"/><rect x="20.5" y="5" width="2" height="4" rx="1" fill="currentColor"/></svg>
-              </span>
-            </div>
+      <!-- Interactive Floating Flagship Phone Stage -->
+      <div class="hero-stage">
+        <div class="radar-glow" aria-hidden="true"></div>
 
-            <div class="ps-topbar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-              <div class="ps-topbar-right">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
-                <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
-              </div>
-            </div>
-
-            <div class="ps-app-header">
-              <span class="logo-crop ps-app-icon-wrap">
-                <img src="assets/driveguard-logo.jpg" alt="DriveGuard Play Store Icon" />
-              </span>
-              <div class="ps-app-meta">
-                <h2>DriveGuard (Beta)</h2>
-                <div class="ps-dev">DriveGuard Technologies</div>
-                <div class="ps-sub">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#01875f" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                  Early Access • Play Protect
-                </div>
-              </div>
-            </div>
-
-            <div class="ps-metrics">
-              <div class="ps-metric">
-                <div class="ps-metric-val">Beta</div>
-                <div class="ps-metric-lbl">Early access</div>
-              </div>
-              <div class="ps-metric">
-                <div class="ps-metric-val">18 MB</div>
-                <div class="ps-metric-lbl">Size</div>
-              </div>
-              <div class="ps-metric">
-                <div class="ps-metric-val"><span class="ps-age-box">3+</span></div>
-                <div class="ps-metric-lbl">Rated 3+</div>
-              </div>
-              <div class="ps-metric">
-                <div class="ps-metric-val">Free</div>
-                <div class="ps-metric-lbl">Beta test</div>
-              </div>
-            </div>
-
-            <div class="ps-install-wrap">
-              <button id="installBtn" class="ps-install-btn" onclick="simulateInstall()">Install</button>
-            </div>
-
-            <div class="ps-shots">
-              <div class="ps-shot-img-card">
-                <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration" />
-              </div>
-              <div class="ps-shot-img-card">
-                <img src="assets/playstore-shot-2.jpg" alt="DriveGuard Family Trip Share" />
-              </div>
-            </div>
-
-            <div class="ps-about-block">
-              <div class="ps-about">
-                <span>About this app</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </div>
-              <div class="ps-about-desc">Smart road safety alerts, 1-tap family trip sharing &amp; live SOS protection.</div>
-              <div class="ps-chips">
-                <span class="ps-chip">Auto &amp; Vehicles</span>
-                <span class="ps-chip">Maps &amp; Navigation</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 100% Transparent PNG Overlay of Real Natural Human Hand + Matte Black Phone Bezel -->
-          <img src="assets/hero-hand-phone.png" alt="Real human hand holding DriveGuard smartphone" class="hand-overlay-img" />
-
-          <!-- Subtle Floating Status Pills (Desktop Only) -->
-          <div class="hero-float-chip float-chip-1"><i></i>AI Eye-Alert Active</div>
-          <div class="hero-float-chip float-chip-2"><i></i>24/7 Auto SOS Ready</div>
+        <div class="hud-chip hud-chip-1">
+          <span class="hud-dot"></span>
+          <div><strong>Eyes Open • Focused</strong><small>AI Eye-Tracking Active</small></div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Signature Full-Width Brand Stats Bar (Beta Edition) -->
-  <section class="stats-bar">
-    <div class="stats-inner">
-      <div class="stat-item">
-        <span class="stat-num" data-target="1.0" data-decimals="1" data-prefix="v" data-suffix="">v1.0</span>
-        <span class="stat-label">Public Beta Now Live</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num" data-target="10" data-suffix="+">10+</span>
-        <span class="stat-label">Smart Safety Alerts</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num" data-target="18" data-suffix="MB">18MB</span>
-        <span class="stat-label">Lightweight Android App</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num" data-target="100" data-suffix="%">100%</span>
-        <span class="stat-label">Free Early Access Beta</span>
-      </div>
-    </div>
-  </section>
+        <div class="hud-chip hud-chip-2">
+          <span class="hud-dot red"></span>
+          <div><strong>Auto-SOS Armed</strong><small>Instant GPS Dispatch</small></div>
+        </div>
 
-  <!-- Continuous Live Feature Marquee Ribbon -->
-  <div class="marquee-bar" aria-hidden="true">
-    <div class="marquee-track">
-      <span class="marquee-item"><span class="marquee-dot"></span>AI Eye-Tracking &amp; Fatigue Alert</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>Smart Face Calibration</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>Auto SOS Emergency Call</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>1-Tap Live Family Trip Share</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>18 MB Lightweight Android Beta</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>Zero Hardware Needed</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>AI Eye-Tracking &amp; Fatigue Alert</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>Smart Face Calibration</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>Auto SOS Emergency Call</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>1-Tap Live Family Trip Share</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>18 MB Lightweight Android Beta</span>
-      <span class="marquee-item"><span class="marquee-dot"></span>Zero Hardware Needed</span>
-    </div>
-  </div>
-
-  <!-- Key Features -->
-  <section id="features" class="section">
-    <div class="section-head reveal">
-      <span class="eyebrow">Why DriveGuard</span>
-      <h2>Simple, Smart Protection on Every Road</h2>
-      <p>Everything you need for a safer, calmer driving experience — built into one lightweight app.</p>
-    </div>
-
-    <div class="features-grid">
-      <div class="feature-card reveal">
-        <div class="feature-thumb">
-          <img src="assets/feature-alerts.jpg" alt="Smart Guard Alerts 3D Radar" loading="lazy" />
-        </div>
-        <h3>Smart Guard Alerts</h3>
-        <p>Instant voice and visual cues keep you sharp on highways, night drives, and daily city commutes.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-thumb">
-          <img src="assets/feature-tracking.jpg" alt="Live Trip Sharing 3D Map" loading="lazy" />
-        </div>
-        <h3>Live Trip Sharing</h3>
-        <p>Share your real-time route and ETA with family in one tap so loved ones stay completely worry-free.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-thumb">
-          <img src="assets/feature-sos.jpg" alt="1-Tap Emergency SOS 3D Shield" loading="lazy" />
-        </div>
-        <h3>1-Tap Emergency SOS</h3>
-        <p>Quick-reach SOS trigger instantly sends your exact live GPS coordinates to your trusted contacts.</p>
-      </div>
-      <div class="feature-card reveal">
-        <div class="feature-thumb">
-          <img src="assets/feature-score.jpg" alt="Drive Score Insights 3D Gauge" loading="lazy" />
-        </div>
-        <h3>Drive Score Insights</h3>
-        <p>Clean post-trip summaries help you monitor smooth braking, safe speeds, and daily driving habits.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Inside DriveGuard Beta — Real App Video & Screen Preview -->
-  <section id="app-preview" class="section" style="padding-top: 10px;">
-    <div class="app-preview-grid reveal">
-      <div class="app-preview-media">
-        <div class="app-media-card">
-          <span class="media-chip"><i></i>Live App Demo</span>
-          <video id="driveguardVideo" src="assets/driveguard-demo.mp4" autoplay muted loop playsinline preload="metadata"></video>
-          <button type="button" class="mute-toggle" onclick="toggleDemoSound(this)">🔇 Sound Off</button>
-        </div>
-        <div class="app-media-card" id="appCarouselCard" onmouseenter="pauseAppCarousel()" onmouseleave="startAppCarousel()">
-          <button type="button" class="carousel-nav carousel-prev" aria-label="Previous screen" onclick="goAppSlide(appSlideIdx - 1)">‹</button>
-          <button type="button" class="carousel-nav carousel-next" aria-label="Next screen" onclick="goAppSlide(appSlideIdx + 1)">›</button>
-          <div id="appCarouselTrack" class="app-carousel-track">
-            <div class="app-carousel-slide" data-label="Smart Face Calibration">
-              <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration" />
-            </div>
-            <div class="app-carousel-slide" data-label="Home Dashboard">
-              <img src="assets/app-screen-1.png" alt="DriveGuard Home Dashboard" loading="lazy" />
-            </div>
-            <div class="app-carousel-slide" data-label="Live Map &amp; Eye Alert">
-              <img src="assets/app-screen-2.png" alt="DriveGuard Live Map &amp; Eye Alert" loading="lazy" />
-            </div>
-            <div class="app-carousel-slide" data-label="Auto SOS Call">
-              <img src="assets/app-screen-3.png" alt="DriveGuard Auto SOS Call" loading="lazy" />
-            </div>
-            <div class="app-carousel-slide" data-label="Emergency Shield">
-              <img src="assets/app-screen-4.png" alt="DriveGuard Emergency Profile Shield" loading="lazy" />
-            </div>
-          </div>
-          <div class="carousel-bar">
-            <span id="carouselLabel" class="carousel-label">Smart Face Calibration</span>
-            <div class="carousel-dots" id="carouselDots">
-              <button type="button" class="carousel-dot active" aria-label="Slide 1" onclick="goAppSlide(0)"></button>
-              <button type="button" class="carousel-dot" aria-label="Slide 2" onclick="goAppSlide(1)"></button>
-              <button type="button" class="carousel-dot" aria-label="Slide 3" onclick="goAppSlide(2)"></button>
-              <button type="button" class="carousel-dot" aria-label="Slide 4" onclick="goAppSlide(3)"></button>
-              <button type="button" class="carousel-dot" aria-label="Slide 5" onclick="goAppSlide(4)"></button>
-            </div>
+        <div class="flagship-phone" id="heroPhone" onmouseenter="pauseHeroScreens()" onmouseleave="startHeroScreens()">
+          <div class="flagship-screen">
+            <img src="assets/app-screen-2.png" alt="DriveGuard Live Map &amp; Eye Alert" class="active" />
+            <img src="assets/app-face-calibration.png" alt="DriveGuard Smart Face Calibration" />
+            <img src="assets/app-screen-1.png" alt="DriveGuard Home Dashboard" />
+            <img src="assets/app-screen-3.png" alt="DriveGuard Auto SOS Call" />
+            <img src="assets/app-screen-4.png" alt="DriveGuard Emergency Shield" />
           </div>
         </div>
+
+        <div class="screen-pills" id="heroScreenPills">
+          <button type="button" class="screen-pill active" onclick="setHeroScreen(0)">Eye Alert</button>
+          <button type="button" class="screen-pill" onclick="setHeroScreen(1)">Calibration</button>
+          <button type="button" class="screen-pill" onclick="setHeroScreen(2)">Dashboard</button>
+          <button type="button" class="screen-pill" onclick="setHeroScreen(3)">Auto SOS</button>
+          <button type="button" class="screen-pill" onclick="setHeroScreen(4)">Shield</button>
+        </div>
       </div>
-      <div class="app-preview-copy">
-        <span class="eyebrow">Inside DriveGuard Beta</span>
-        <h2>See DriveGuard in Action — Live Demo &amp; Smart Calibration</h2>
-        <p>Watch how DriveGuard protects your drive in real time, starting with quick AI eye &amp; head-pose baseline calibration tailored to every driver.</p>
-        <ul class="app-check-list">
-          <li>
-            <span class="app-check-icon">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </span>
-            Instant AI Eye &amp; Head-Pose Baseline Calibration
-          </li>
-          <li>
-            <span class="app-check-icon">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </span>
-            Real-Time “Eyes Open” Status &amp; Fatigue Detection
-          </li>
-          <li>
-            <span class="app-check-icon">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </span>
-            Quick 1-Tap Driver &amp; Vehicle Profile Setup
-          </li>
-        </ul>
+    </section>
+
+    <!-- Continuous Feature Marquee -->
+    <div class="marquee-bar" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item"><i></i>Real-Time AI Eye-Tracking</span>
+        <span class="marquee-item"><i></i>Smart Face Calibration</span>
+        <span class="marquee-item"><i></i>Instant Auto-SOS Call</span>
+        <span class="marquee-item"><i></i>1-Tap Family Trip Share</span>
+        <span class="marquee-item"><i></i>18 MB Lightweight Android Beta</span>
+        <span class="marquee-item"><i></i>Zero Extra Car Hardware</span>
+        <span class="marquee-item"><i></i>Real-Time AI Eye-Tracking</span>
+        <span class="marquee-item"><i></i>Smart Face Calibration</span>
+        <span class="marquee-item"><i></i>Instant Auto-SOS Call</span>
+        <span class="marquee-item"><i></i>1-Tap Family Trip Share</span>
+        <span class="marquee-item"><i></i>18 MB Lightweight Android Beta</span>
+        <span class="marquee-item"><i></i>Zero Extra Car Hardware</span>
       </div>
     </div>
-  </section>
 
-  <!-- How It Works -->
-  <div id="how-it-works" class="soft-band">
-    <section class="section">
+    <!-- APPLE / LINEAR BENTO GRID -->
+    <section id="product" class="section">
       <div class="section-head reveal">
-        <span class="eyebrow">How It Works</span>
-        <h2>Ready to Drive in 3 Easy Steps</h2>
-        <p>No complicated hardware or setup. Install once and stay protected on every trip.</p>
+        <span class="eyebrow">Built for Real Indian Roads</span>
+        <h2>Every Critical Safety Layer in One Sleek App</h2>
+        <p>Engineered for night highways, solo commutes, and family trips — fast, battery-friendly, and always alert.</p>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Big Card 1 (7 Cols): Live AI Eye-Alert -->
+        <div class="bento-card bento-span-7 reveal">
+          <div>
+            <span class="bento-badge">AI Vision Engine</span>
+            <h3>Instant Drowsiness &amp; Eye-Close Alerts</h3>
+            <p>On-device AI monitors blink rate and head-pose in real time. The split second your eyes droop, DriveGuard triggers a crisp audio-visual wake alert — even with zero internet.</p>
+          </div>
+          <div class="bento-shot tall">
+            <img src="assets/app-screen-2.png" alt="DriveGuard Live Map &amp; Eye Alert Screen" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Card 2 (5 Cols): Cinema Live Demo Video -->
+        <div id="live-demo" class="bento-card bento-span-5 reveal">
+          <div>
+            <span class="bento-badge">Real App in Action</span>
+            <h3>Watch DriveGuard Live</h3>
+          </div>
+          <div class="video-stage">
+            <span class="video-pill"><i></i>Live Demo</span>
+            <video id="driveguardVideo" src="assets/driveguard-demo.mp4" autoplay muted loop playsinline preload="metadata"></video>
+            <button type="button" class="mute-btn" onclick="toggleDemoSound(this)">🔇 Sound Off</button>
+          </div>
+        </div>
+
+        <!-- Card 3 (4 Cols): Smart Face Calibration -->
+        <div class="bento-card bento-span-4 reveal">
+          <div>
+            <span class="bento-badge">3-Second Setup</span>
+            <h3>Smart Face Calibration</h3>
+            <p>Quickly learns your natural eye and head-pose baseline before every drive for zero false alarms.</p>
+          </div>
+          <div class="bento-shot">
+            <img src="assets/app-face-calibration.png" alt="Smart Face Calibration Screen" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Card 4 (4 Cols): Auto SOS Call -->
+        <div class="bento-card bento-span-4 reveal">
+          <div>
+            <span class="bento-badge red">Emergency Response</span>
+            <h3>Auto-SOS &amp; Live GPS</h3>
+            <p>Instant emergency alert dispatches your exact GPS pin and initiates an automated SOS call to trusted contacts.</p>
+          </div>
+          <div class="bento-shot">
+            <img src="assets/app-screen-3.png" alt="Auto SOS Call Screen" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Card 5 (4 Cols): Emergency Profile Shield -->
+        <div class="bento-card bento-span-4 reveal">
+          <div>
+            <span class="bento-badge">Privacy First</span>
+            <h3>Emergency Profile Shield</h3>
+            <p>Store blood group, ICE contacts, and vehicle details securely on-device for instant first-responder access.</p>
+          </div>
+          <div class="bento-shot">
+            <img src="assets/app-screen-4.png" alt="Emergency Profile Shield Screen" loading="lazy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Glassmorphic Beta Metrics Strip -->
+      <div class="metrics-strip reveal">
+        <div class="metric-box">
+          <div class="metric-val" data-target="1.0" data-decimals="1" data-prefix="v">v1.0</div>
+          <div class="metric-lbl">Public Android Beta</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" data-target="18" data-suffix="MB">18MB</div>
+          <div class="metric-lbl">Ultra-Light App Size</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" data-target="0.3" data-decimals="1" data-suffix="s">0.3s</div>
+          <div class="metric-lbl">Alert Response Time</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" data-target="100" data-suffix="%">100%</div>
+          <div class="metric-lbl">Free Early Access</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">Effortless Setup</span>
+        <h2>Protected in Under 30 Seconds</h2>
+        <p>No OBD dongles, no wiring, no subscription wall — just mount your phone and drive.</p>
       </div>
 
       <div class="steps-grid">
         <div class="step-card reveal">
-          <div class="step-num">1</div>
-          <h3>Install from Play Store</h3>
-          <p>Download the lightweight 18 MB DriveGuard app on your Android phone in seconds.</p>
+          <span class="step-num">01</span>
+          <h3>Install DriveGuard Beta</h3>
+          <p>Download the 18 MB Android Beta app and sign in with your driver &amp; vehicle profile.</p>
         </div>
         <div class="step-card reveal">
-          <div class="step-num">2</div>
-          <h3>Tap Start Guard Mode</h3>
-          <p>Place your phone on the dashboard mount and enable real-time road protection with one tap.</p>
+          <span class="step-num">02</span>
+          <h3>Calibrate Your Baseline</h3>
+          <p>Look straight ahead for 3 seconds so AI locks onto your eyes and head position accurately.</p>
         </div>
         <div class="step-card reveal">
-          <div class="step-num">3</div>
-          <h3>Drive with Confidence</h3>
-          <p>Enjoy calm, protected journeys with smart alerts, live family share, and automatic trip logs.</p>
+          <span class="step-num">03</span>
+          <h3>Drive with Total Confidence</h3>
+          <p>Get instant fatigue alerts, share live ETAs with family, and keep Auto-SOS armed 24/7.</p>
         </div>
       </div>
     </section>
-  </div>
 
-  <!-- Trusted Driver Reviews -->
-  <section class="section">
-    <div class="section-head reveal">
-      <span class="eyebrow">Early Beta Feedback</span>
-      <h2>What Early Beta Testers Say</h2>
-      <p>Honest feedback from early drivers testing DriveGuard Beta on daily commutes and highways.</p>
-    </div>
-
-    <div id="reviewsGrid" class="reviews-grid">
-      <div class="review-card reveal">
-        <div>
-          <div class="stars" aria-label="5 out of 5 stars">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="review-text" style="margin-top:12px;">“Super clean and lightweight. I use it on every Chennai–Coimbatore highway drive — the smart alerts genuinely keep me focused.”</p>
-        </div>
-        <div class="reviewer">
-          <span class="toy-avatar"><img src="assets/avatar-1.jpg" alt="Arun Kumar" loading="lazy" /></span>
-          <div><strong>Arun Kumar</strong><span>Daily Highway Commuter</span></div>
-        </div>
-      </div>
-
-      <div class="review-card reveal">
-        <div>
-          <div class="stars" aria-label="5 out of 5 stars">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="review-text" style="margin-top:12px;">“My family loves the 1-tap live trip share. Whenever I drive late from office, they can see my ETA without calling repeatedly.”</p>
-        </div>
-        <div class="reviewer">
-          <span class="toy-avatar"><img src="assets/avatar-2.jpg" alt="Priya Ramesh" loading="lazy" /></span>
-          <div><strong>Priya Ramesh</strong><span>City Car Owner</span></div>
-        </div>
-      </div>
-
-      <div class="review-card reveal">
-        <div>
-          <div class="stars" aria-label="5 out of 5 stars">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="review-text" style="margin-top:12px;">“Zero clutter, zero battery drain, and works smoothly even on budget Android phones. Best driving companion app right now.”</p>
-        </div>
-        <div class="reviewer">
-          <span class="toy-avatar"><img src="assets/avatar-3.jpg" alt="Vignesh S." loading="lazy" /></span>
-          <div><strong>Vignesh S.</strong><span>Fleet Driver</span></div>
-        </div>
-      </div>
-
-      <!-- Extra Reviews (Shown on See More Click) -->
-      <div class="review-card extra-review">
-        <div>
-          <div class="stars" aria-label="5 out of 5 stars">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="review-text" style="margin-top:12px;">“I drive night shifts regularly and the smart fatigue voice alerts are a lifesaver. Instant response without any annoying popups.”</p>
-        </div>
-        <div class="reviewer">
-          <span class="toy-avatar"><img src="assets/avatar-5.jpg" alt="Karthik M." loading="lazy" /></span>
-          <div><strong>Karthik M.</strong><span>Night Shift IT Commuter</span></div>
-        </div>
-      </div>
-
-      <div class="review-card extra-review">
-        <div>
-          <div class="stars" aria-label="5 out of 5 stars">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="review-text" style="margin-top:12px;">“Solo weekend drives feel much safer now. Knowing 1-tap SOS sends my live GPS immediately gives me real peace of mind.”</p>
-        </div>
-        <div class="reviewer">
-          <span class="toy-avatar"><img src="assets/avatar-4.jpg" alt="Divya Sundar" loading="lazy" /></span>
-          <div><strong>Divya Sundar</strong><span>Weekend Road Tripper</span></div>
-        </div>
-      </div>
-
-      <div class="review-card extra-review">
-        <div>
-          <div class="stars" aria-label="5 out of 5 stars">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="review-text" style="margin-top:12px;">“The Drive Score summary after each outstation trip actually improved my braking smoothness and fuel mileage.”</p>
-        </div>
-        <div class="reviewer">
-          <span class="toy-avatar"><img src="assets/avatar-9.jpg" alt="Senthil Nathan" loading="lazy" /></span>
-          <div><strong>Senthil Nathan</strong><span>Outstation Cab Partner</span></div>
-        </div>
-      </div>
-
-      <div class="review-card extra-review">
-        <div>
-          <div class="stars" aria-label="5 out of 5 stars">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="review-text" style="margin-top:12px;">“My parents can track our airport pickups live right from a simple link — they don't even need to install another app.”</p>
-        </div>
-        <div class="reviewer">
-          <span class="toy-avatar"><img src="assets/avatar-6.jpg" alt="Meenakshi R." loading="lazy" /></span>
-          <div><strong>Meenakshi R.</strong><span>Family SUV Owner</span></div>
-        </div>
-      </div>
-
-      <div class="review-card extra-review">
-        <div>
-          <div class="stars" aria-label="5 out of 5 stars">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="review-text" style="margin-top:12px;">“I'm on the road 6 hours a day for field visits. DriveGuard runs quietly all day without heating up my phone.”</p>
-        </div>
-        <div class="reviewer">
-          <span class="toy-avatar"><img src="assets/avatar-7.jpg" alt="Deepak Raj" loading="lazy" /></span>
-          <div><strong>Deepak Raj</strong><span>Sales Field Executive</span></div>
-        </div>
-      </div>
-
-      <div class="review-card extra-review">
-        <div>
-          <div class="stars" aria-label="5 out of 5 stars">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="review-text" style="margin-top:12px;">“As a new driver, the gentle speed and road alerts gave me so much confidence in city traffic without feeling overwhelming.”</p>
-        </div>
-        <div class="reviewer">
-          <span class="toy-avatar"><img src="assets/avatar-8.jpg" alt="Harini Vel" loading="lazy" /></span>
-          <div><strong>Harini Vel</strong><span>New Car Driver</span></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="reviews-more-wrap">
-      <button id="seeMoreReviewsBtn" class="see-more-btn" aria-expanded="false" onclick="toggleMoreReviews()">
-        <span id="seeMoreReviewsText">Show more</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <div id="faq" class="soft-band">
-    <section class="section">
+    <!-- EARLY BETA TESTER REVIEWS -->
+    <section id="reviews" class="section">
       <div class="section-head reveal">
-        <span class="eyebrow">Common Questions</span>
+        <span class="eyebrow">Early Beta Testers</span>
+        <h2>Trusted by Real Night &amp; Highway Drivers</h2>
+        <p>Feedback from early commuters testing DriveGuard Beta across city and highway routes.</p>
+      </div>
+
+      <div id="reviewsGrid" class="reviews-grid">
+        <div class="review-card reveal">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">“I use it on every Chennai–Coimbatore night highway run. The eye-tracking wake alert genuinely keeps me sharp without draining battery.”</p>
+          </div>
+          <div class="reviewer">
+            <span class="toy-avatar"><img src="assets/avatar-1.jpg" alt="Arun Kumar" loading="lazy" /></span>
+            <div><strong>Arun Kumar</strong><span>Highway Commuter</span></div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">“The 3-second face calibration is super smooth and my family loves getting my live ETA whenever I drive back late from office.”</p>
+          </div>
+          <div class="reviewer">
+            <span class="toy-avatar"><img src="assets/avatar-2.jpg" alt="Priya Ramesh" loading="lazy" /></span>
+            <div><strong>Priya Ramesh</strong><span>City Car Owner</span></div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">“Zero clutter, runs offline on highways with weak signal, and works smoothly even on my mid-range Android phone.”</p>
+          </div>
+          <div class="reviewer">
+            <span class="toy-avatar"><img src="assets/avatar-3.jpg" alt="Vignesh S." loading="lazy" /></span>
+            <div><strong>Vignesh S.</strong><span>Fleet Driver</span></div>
+          </div>
+        </div>
+
+        <div class="review-card extra-review">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">“Driving night shifts used to worry my parents. Having Auto-SOS and live eye-alerts running quietly gives everyone peace of mind.”</p>
+          </div>
+          <div class="reviewer">
+            <span class="toy-avatar"><img src="assets/avatar-5.jpg" alt="Karthik M." loading="lazy" /></span>
+            <div><strong>Karthik M.</strong><span>Night Shift IT Commuter</span></div>
+          </div>
+        </div>
+
+        <div class="review-card extra-review">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">“Solo weekend road trips feel way safer now. The Emergency Profile Shield and 1-tap SOS are thoughtfully designed.”</p>
+          </div>
+          <div class="reviewer">
+            <span class="toy-avatar"><img src="assets/avatar-4.jpg" alt="Divya Sundar" loading="lazy" /></span>
+            <div><strong>Divya Sundar</strong><span>Weekend Road Tripper</span></div>
+          </div>
+        </div>
+
+        <div class="review-card extra-review">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">“No extra car hardware needed — just clipped my phone to the dash mount and DriveGuard was protecting my trip in 20 seconds.”</p>
+          </div>
+          <div class="reviewer">
+            <span class="toy-avatar"><img src="assets/avatar-9.jpg" alt="Senthil Nathan" loading="lazy" /></span>
+            <div><strong>Senthil Nathan</strong><span>Outstation Driver</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-more-wrap">
+        <button id="seeMoreReviewsBtn" type="button" class="see-more-btn" aria-expanded="false" onclick="toggleMoreReviews()">
+          <span id="seeMoreReviewsText">Show more</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="section-head reveal">
+        <span class="eyebrow">Quick Answers</span>
         <h2>Frequently Asked Questions</h2>
-        <p>Quick answers before you hit the road with DriveGuard.</p>
       </div>
 
       <div class="faq-list reveal">
         <div class="faq-item open">
-          <button class="faq-q" aria-expanded="true" onclick="toggleFaq(this)">
-            Is DriveGuard free to download on Google Play?
+          <button type="button" class="faq-q" aria-expanded="true" onclick="toggleFaq(this)">
+            Is DriveGuard Beta free to download?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a">Yes! Core road safety alerts, live trip sharing, and 1-tap SOS are completely free to download and use on Android.</div>
+          <div class="faq-a">Yes! DriveGuard Beta v1.0 is 100% free during Early Access on Android, including AI eye-tracking alerts, Smart Face Calibration, and Auto-SOS.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
-            Does DriveGuard drain phone battery during long trips?
+          <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+            Does AI eye-tracking work offline or in low-light night drives?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a">No. DriveGuard is engineered to be ultra-lightweight (just 18 MB) with battery-optimized background GPS tracking.</div>
+          <div class="faq-a">Yes. Core eye-tracking and fatigue alerts run directly on your device so they work even on highways with zero mobile network.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+          <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
             Do I need any extra car hardware or OBD device?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a">Not at all. DriveGuard runs directly on your smartphone using built-in sensors — just mount your phone and tap Start.</div>
+          <div class="faq-a">No extra hardware is required. DriveGuard uses your smartphone's built-in front camera and GPS — just mount your phone on the dashboard.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
-            Is my location data private and secure?
+          <button type="button" class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">
+            Is my camera feed or location stored on any server?
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
-          <div class="faq-a">100%. Your trip location is only shared with contacts you explicitly choose, and stops automatically the moment your trip ends.</div>
+          <div class="faq-a">Never. Eye-tracking runs 100% locally on your phone with zero video recording, and live GPS is only shared with contacts you choose.</div>
         </div>
       </div>
     </section>
-  </div>
 
-  <!-- Bottom Beta Download CTA -->
-  <section id="download" class="section">
-    <div class="cta-banner reveal">
-      <div class="cta-left">
-        <span class="logo-crop cta-logo-wrap">
-          <img src="assets/driveguard-logo.jpg" alt="DriveGuard Icon" />
-        </span>
-        <div>
-          <h2>Get DriveGuard Beta on Your Phone Today</h2>
-          <p>Try DriveGuard Beta free on Android for smarter, safer journeys every day.</p>
+    <!-- FINAL DOWNLOAD BANNER -->
+    <section id="download" class="section">
+      <div class="cta-banner reveal">
+        <div class="cta-left">
+          <span class="logo-crop cta-logo-wrap">
+            <img src="assets/driveguard-logo.jpg" alt="DriveGuard Icon" />
+          </span>
+          <div>
+            <h2>Make Every Drive Safer Starting Tonight.</h2>
+            <p>Download DriveGuard Beta v1.0 free on Android and experience AI road safety firsthand.</p>
+          </div>
         </div>
+        <button type="button" class="btn btn-cyan" style="padding:15px 30px;font-size:15px;" onclick="openBetaModal()">
+          <svg width="18" height="20" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#041016"/>
+            <path d="M16.5 17.1L12.7 13.3V13V12.7L16.5 8.9L16.7 9L21.2 11.6C22.5 12.3 22.5 13.6 21.2 14.3L16.7 16.9L16.5 17.1Z" fill="#041016"/>
+            <path d="M16.7 16.9L12.7 13L1.1 24.6C1.5 25 2.2 25.1 3 24.6L16.7 16.9Z" fill="#041016"/>
+            <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#041016"/>
+          </svg>
+          Try Beta on Google Play
+        </button>
       </div>
-      <button type="button" class="btn btn-white" onclick="openBetaModal('Bottom CTA')">
-        <svg width="18" height="20" viewBox="0 0 24 26" fill="none" aria-hidden="true">
-          <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#4285F4"/>
-          <path d="M16.5 17.1L12.7 13.3V13V12.7L16.5 8.9L16.7 9L21.2 11.6C22.5 12.3 22.5 13.6 21.2 14.3L16.7 16.9L16.5 17.1Z" fill="#FBBC04"/>
-          <path d="M16.7 16.9L12.7 13L1.1 24.6C1.5 25 2.2 25.1 3 24.6L16.7 16.9Z" fill="#EA4335"/>
-          <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#34A853"/>
-        </svg>
-        Try Beta on Google Play
-      </button>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Clean Footer -->
+  <!-- Footer -->
   <footer>
     <div class="footer-inner">
       <a href="#home" class="brand">
-        <span class="logo-crop" style="width:30px;height:30px;border-radius:8px;">
+        <span class="logo-crop" style="width:28px;height:28px;border-radius:8px;">
           <img src="assets/driveguard-logo.jpg" alt="DriveGuard" />
         </span>
         <span class="brand-name" style="font-size:16px;">Drive<span>Guard.</span></span>
       </a>
       <div class="footer-links">
-        <a href="#home">Home</a>
-        <a href="#features">Features</a>
-        <a href="#app-preview">App Demo</a>
+        <a href="#home">Overview</a>
+        <a href="#product">Features</a>
+        <a href="#live-demo">Live Demo</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -2393,7 +1567,7 @@
     </div>
   </footer>
 
-  <!-- Interactive Join DriveGuard Beta Modal -->
+  <!-- Interactive Beta Download Modal -->
   <div id="betaModal" class="beta-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="betaModalTitle" onclick="if(event.target===this) closeBetaModal()">
     <div class="beta-modal">
       <button type="button" class="modal-close" aria-label="Close modal" onclick="closeBetaModal()">×</button>
@@ -2402,34 +1576,38 @@
           <img src="assets/driveguard-logo.jpg" alt="DriveGuard Icon" />
         </span>
         <div>
-          <h3 id="betaModalTitle">Join DriveGuard Beta</h3>
-          <p>Android Early Access v1.0 • Free Testing</p>
+          <h3 id="betaModalTitle">Download DriveGuard Beta</h3>
+          <p>Android Early Access v1.0 • Free</p>
         </div>
       </div>
 
       <div class="modal-perks">
         <div class="modal-perk"><strong>18 MB</strong><span>Lightweight</span></div>
-        <div class="modal-perk"><strong>Android 8+</strong><span>Ready Now</span></div>
+        <div class="modal-perk"><strong>Offline AI</strong><span>Eye-Tracking</span></div>
         <div class="modal-perk"><strong>100% Free</strong><span>Beta Access</span></div>
       </div>
 
       <form id="betaModalForm" class="modal-form" onsubmit="submitBetaSignup(event)">
-        <input id="modalName" type="text" required placeholder="Your Name (e.g., Arun)" class="modal-input" />
-        <input id="modalEmail" type="email" required placeholder="Google Play Email (for Beta Invite)" class="modal-input" />
-        <button type="submit" class="modal-submit">Get Instant Beta Invite →</button>
+        <input id="modalName" type="text" required placeholder="Your Name" class="modal-input" />
+        <input id="modalEmail" type="email" required placeholder="Google Play Email (for Instant Beta Link)" class="modal-input" />
+        <button type="submit" class="btn btn-cyan" style="width:100%;padding:13px;">Get Instant Beta Access →</button>
       </form>
 
       <div id="modalSuccess" class="modal-success" aria-live="polite"></div>
-      <div class="modal-note">Verified by Play Protect • Zero spam, instant Android Beta access.</div>
+      <div class="modal-note">Play Protect Verified • Zero spam, instant Android Beta invite.</div>
     </div>
   </div>
 
-  <!-- Smooth Back-to-Top Floating Button -->
+  <!-- Back to Top -->
   <button id="backToTop" type="button" class="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
 
   <script>
+    function toggleMenu() {
+      document.getElementById('mobileDrawer').classList.toggle('open');
+    }
+
     function toggleDemoSound(btn) {
       const vid = document.getElementById('driveguardVideo');
       if (!vid) return;
@@ -2438,46 +1616,26 @@
       btn.textContent = vid.muted ? '🔇 Sound Off' : '🔊 Sound On';
     }
 
-    // Auto-Sliding 5-Screen DriveGuard App Carousel
-    let appSlideIdx = 0;
-    let appSlideTimer = null;
-    const appSlideLabels = [
-      'Smart Face Calibration',
-      'Home Dashboard',
-      'Live Map & Eye Alert',
-      'Auto SOS Call',
-      'Emergency Shield'
-    ];
-
-    function goAppSlide(idx) {
-      const track = document.getElementById('appCarouselTrack');
-      const label = document.getElementById('carouselLabel');
-      const dots = document.querySelectorAll('#carouselDots .carousel-dot');
-      if (!track) return;
-      appSlideIdx = (idx + appSlideLabels.length) % appSlideLabels.length;
-      track.style.transform = `translateX(-${appSlideIdx * 100}%)`;
-      if (label) label.textContent = appSlideLabels[appSlideIdx];
-      dots.forEach((d, i) => d.classList.toggle('active', i === appSlideIdx));
+    // Hero Interactive 5-Screen Phone Switcher
+    let heroIdx = 0;
+    let heroTimer = null;
+    function setHeroScreen(idx) {
+      const imgs = document.querySelectorAll('.flagship-screen img');
+      const pills = document.querySelectorAll('#heroScreenPills .screen-pill');
+      heroIdx = (idx + imgs.length) % imgs.length;
+      imgs.forEach((im, i) => im.classList.toggle('active', i === heroIdx));
+      pills.forEach((p, i) => p.classList.toggle('active', i === heroIdx));
     }
-
-    function startAppCarousel() {
-      pauseAppCarousel();
-      appSlideTimer = setInterval(() => goAppSlide(appSlideIdx + 1), 2800);
+    function startHeroScreens() {
+      pauseHeroScreens();
+      heroTimer = setInterval(() => setHeroScreen(heroIdx + 1), 3000);
     }
-
-    function pauseAppCarousel() {
-      if (appSlideTimer) {
-        clearInterval(appSlideTimer);
-        appSlideTimer = null;
-      }
+    function pauseHeroScreens() {
+      if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
     }
+    startHeroScreens();
 
-    startAppCarousel();
-
-    function toggleMenu() {
-      document.getElementById('mobileDrawer').classList.toggle('open');
-    }
-
+    // Reviews Toggle
     function toggleMoreReviews() {
       const grid = document.getElementById('reviewsGrid');
       const btn = document.getElementById('seeMoreReviewsBtn');
@@ -2490,14 +1648,15 @@
         anime({
           targets: '#reviewsGrid .extra-review',
           opacity: [0, 1],
-          translateY: [18, 0],
-          delay: anime.stagger(65),
-          duration: 480,
+          translateY: [16, 0],
+          delay: anime.stagger(70),
+          duration: 460,
           easing: 'easeOutCubic'
         });
       }
     }
 
+    // FAQ Toggle
     function toggleFaq(btn) {
       const item = btn.parentElement;
       const wasOpen = item.classList.contains('open');
@@ -2512,8 +1671,7 @@
       }
     }
 
-    let installing = false;
-    // Interactive Beta Modal UX (Works for Every CTA Button)
+    // Interactive Beta Modal
     function openBetaModal() {
       const modal = document.getElementById('betaModal');
       if (!modal) return;
@@ -2522,326 +1680,103 @@
       const firstInput = document.getElementById('modalName');
       if (firstInput) setTimeout(() => firstInput.focus(), 80);
     }
-
     function closeBetaModal() {
       const modal = document.getElementById('betaModal');
       if (!modal) return;
       modal.classList.remove('open');
       document.body.style.overflow = '';
     }
-
     function submitBetaSignup(e) {
       e.preventDefault();
       const name = document.getElementById('modalName').value.trim();
       const email = document.getElementById('modalEmail').value.trim();
-      const form = document.getElementById('betaModalForm');
-      const box = document.getElementById('modalSuccess');
       if (!name || !email) return;
       try {
         const list = JSON.parse(localStorage.getItem('driveguard_beta_signups') || '[]');
         list.push({ name, email, ts: new Date().toISOString() });
         localStorage.setItem('driveguard_beta_signups', JSON.stringify(list));
       } catch (err) {}
-      form.style.display = 'none';
+      document.getElementById('betaModalForm').style.display = 'none';
+      const box = document.getElementById('modalSuccess');
       box.innerHTML = `🎉 Welcome to DriveGuard Beta, <strong>${name}</strong>!<br/>Your Android Beta invite has been queued for <strong>${email}</strong>.`;
       box.classList.add('show');
     }
-
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeBetaModal();
-        const drawer = document.getElementById('mobileDrawer');
-        if (drawer) drawer.classList.remove('open');
+        const d = document.getElementById('mobileDrawer');
+        if (d) d.classList.remove('open');
       }
     });
 
-    // Touch Swipe Support for 5-Screen App Carousel (Mobile UX)
-    (function initCarouselSwipe() {
-      const card = document.getElementById('appCarouselCard');
-      if (!card) return;
-      let startX = 0;
-      card.addEventListener('touchstart', (e) => {
-        startX = e.touches[0].clientX;
-        pauseAppCarousel();
-      }, { passive: true });
-      card.addEventListener('touchend', (e) => {
-        const diff = startX - e.changedTouches[0].clientX;
-        if (Math.abs(diff) > 36) goAppSlide(appSlideIdx + (diff > 0 ? 1 : -1));
-        startAppCarousel();
-      }, { passive: true });
-    })();
-
-    function simulateInstall() {
-      if (installing) return;
-      const btn = document.getElementById('installBtn');
-      if (btn.classList.contains('installed')) {
-        openBetaModal();
-        return;
-      }
-      installing = true;
-      let pct = 0;
-      btn.textContent = 'Installing 0%...';
-      const timer = setInterval(() => {
-        pct += 25;
-        if (pct < 100) {
-          btn.textContent = `Installing ${pct}%...`;
-        } else {
-          clearInterval(timer);
-          btn.textContent = 'Open DriveGuard ✓';
-          btn.classList.add('installed');
-          installing = false;
-        }
-      }, 240);
-    }
-
-    function triggerHeroInstall(e) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(() => {
-        const btn = document.getElementById('installBtn');
-        if (!btn.classList.contains('installed')) simulateInstall();
-      }, 450);
-    }
-
-    // Subtle Scroll Reveal + Anime.js & Motion Animations (Zero Layout/Color Changes)
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    function initDriveGuardMotion() {
-      if (prefersReduced || !window.anime) {
-        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-        return;
-      }
-
-      // 1. Silky Staggered Hero Entrance (Pinterest-style)
-      const heroTl = anime.timeline({ easing: 'easeOutExpo' });
-      heroTl
-        .add({
-          targets: '.hero-title',
-          opacity: [0, 1],
-          translateY: [22, 0],
-          duration: 620
-        })
-        .add({
-          targets: '.hero-sub',
-          opacity: [0, 1],
-          translateY: [16, 0],
-          duration: 520
-        }, '-=420')
-        .add({
-          targets: '.hero-cta-row > *',
-          opacity: [0, 1],
-          translateY: [14, 0],
-          scale: [0.96, 1],
-          delay: anime.stagger(80),
-          duration: 500
-        }, '-=360')
-        .add({
-          targets: '.hero-human-wrap',
-          opacity: [0, 1],
-          translateY: [28, 0],
-          duration: 720,
-          easing: 'spring(1, 80, 14, 0)'
-        }, '-=520')
-        .add({
-          targets: '.doodle-splash path, .doodle-underline path',
-          strokeDashoffset: [anime.setDashoffset, 0],
-          duration: 760,
-          delay: anime.stagger(110),
-          easing: 'easeInOutSine'
-        }, '-=580');
-
-      // 2. Smooth Animated Stats Count-Up (0 -> Target)
-      let statsAnimated = false;
-      const statsEl = document.querySelector('.stats-bar');
-      const runStatsCounter = () => {
-        if (statsAnimated) return;
-        statsAnimated = true;
-        document.querySelectorAll('.stat-num[data-target]').forEach((el, idx) => {
-          const target = parseFloat(el.dataset.target);
-          const prefix = el.dataset.prefix || '';
-          const suffix = el.dataset.suffix || '';
-          const decimals = parseInt(el.dataset.decimals || '0', 10);
-          const obj = { val: 0 };
-          anime({
-            targets: obj,
-            val: target,
-            duration: 1200,
-            delay: idx * 90,
-            easing: 'easeOutExpo',
-            update: () => {
-              el.textContent = prefix + (decimals ? obj.val.toFixed(decimals) : Math.round(obj.val)) + suffix;
-            }
-          });
-        });
-      };
-
-      if (statsEl) {
-        const statsObs = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              runStatsCounter();
-              statsObs.disconnect();
-            }
-          });
-        }, { threshold: 0.25 });
-        statsObs.observe(statsEl);
-      }
-
-      // 3. Staggered Scroll Reveals for Sections & Cards
-      const revealGroups = document.querySelectorAll('.features-grid, .steps-grid, .reviews-grid');
-      const groupObs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const cards = entry.target.querySelectorAll('.reveal');
-            cards.forEach(c => c.classList.add('visible'));
-            anime({
-              targets: cards,
-              opacity: [0, 1],
-              translateY: [20, 0],
-              delay: anime.stagger(75),
-              duration: 560,
-              easing: 'easeOutCubic'
-            });
-            groupObs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.14 });
-      revealGroups.forEach(g => groupObs.observe(g));
-
-      // Single reveal items (section heads, FAQ list, CTA banner)
-      const singleObs = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            anime({
-              targets: entry.target,
-              opacity: [0, 1],
-              translateY: [16, 0],
-              duration: 520,
-              easing: 'easeOutCubic'
-            });
-            singleObs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.14 });
-
-      document.querySelectorAll('.reveal').forEach(el => {
-        if (!el.closest('.features-grid, .steps-grid, .reviews-grid')) {
-          singleObs.observe(el);
-        }
-      });
-      // 4. Continuous Ambient Hero Motion (Floating Clouds)
-      anime({
-        targets: '.cloud-1',
-        translateX: [-8, 12],
-        translateY: [-4, 5],
-        duration: 4200,
-        direction: 'alternate',
-        loop: true,
-        easing: 'easeInOutSine'
-      });
-      anime({
-        targets: '.cloud-2',
-        translateX: [10, -10],
-        translateY: [4, -5],
-        duration: 4800,
-        direction: 'alternate',
-        loop: true,
-        easing: 'easeInOutSine'
-      });
-
-      // 5. Playful Toy Avatar Spring Bounce on Review Reveal
-      const revGrid = document.getElementById('reviewsGrid');
-      if (revGrid) {
-        const toyObs = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              anime({
-                targets: '#reviewsGrid .toy-avatar',
-                scale: [0.4, 1],
-                rotate: [-16, 0],
-                delay: anime.stagger(100),
-                duration: 720,
-                easing: 'spring(1, 75, 11, 0)'
-              });
-              toyObs.disconnect();
-            }
-          });
-        }, { threshold: 0.2 });
-        toyObs.observe(revGrid);
-      }
-    }
-
-    // 3D Interactive Card Tilt + Scroll Progress + Subtle Phone Parallax
-    function initInteractiveMotion() {
+    // Scroll Progress + Back-to-Top + Active Nav + Anime.js Motion
+    window.addEventListener('DOMContentLoaded', () => {
       const progressBar = document.getElementById('scrollProgress');
-      const heroHumanEl = document.querySelector('.hero-human-wrap');
       const topBtn = document.getElementById('backToTop');
+      const heroPhone = document.getElementById('heroPhone');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const sectionIds = ['home', 'product', 'how-it-works', 'reviews', 'faq'];
+
       window.addEventListener('scroll', () => {
         const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
         if (progressBar && maxScroll > 0) {
           progressBar.style.width = `${Math.min(100, (window.scrollY / maxScroll) * 100)}%`;
         }
-        if (topBtn) {
-          topBtn.classList.toggle('show', window.scrollY > 420);
+        if (topBtn) topBtn.classList.toggle('show', window.scrollY > 420);
+        if (heroPhone && window.innerWidth > 900) {
+          heroPhone.style.transform = `translateY(${-Math.min(20, window.scrollY * 0.06)}px)`;
         }
-        if (heroHumanEl && !prefersReduced && window.innerWidth > 900) {
-          const shift = Math.min(18, window.scrollY * 0.06);
-          heroHumanEl.style.transform = `translateY(${-shift}px)`;
-        }
+        const y = window.scrollY + 140;
+        let current = 'home';
+        sectionIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= y) current = id;
+        });
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${current}`));
       }, { passive: true });
 
-      if (!prefersReduced && window.matchMedia('(hover: hover)').matches) {
-        document.querySelectorAll('.feature-card, .review-card').forEach(card => {
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.classList.contains('metrics-strip') && window.anime) {
+              entry.target.querySelectorAll('.metric-val[data-target]').forEach((el, idx) => {
+                const target = parseFloat(el.dataset.target);
+                const prefix = el.dataset.prefix || '';
+                const suffix = el.dataset.suffix || '';
+                const decimals = parseInt(el.dataset.decimals || '0', 10);
+                const obj = { val: 0 };
+                anime({
+                  targets: obj,
+                  val: target,
+                  duration: 1100,
+                  delay: idx * 90,
+                  easing: 'easeOutExpo',
+                  update: () => {
+                    el.textContent = prefix + (decimals ? obj.val.toFixed(decimals) : Math.round(obj.val)) + suffix;
+                  }
+                });
+              });
+            }
+            revealObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+      // Subtle 3D tilt on Bento cards (Desktop)
+      if (window.matchMedia('(hover: hover)').matches) {
+        document.querySelectorAll('.bento-card').forEach(card => {
           card.addEventListener('mousemove', (e) => {
             const r = card.getBoundingClientRect();
-            const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
-            const ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
-            card.style.transform = `perspective(700px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+            const rx = ((e.clientY - r.top) / r.height - 0.5) * -4.5;
+            const ry = ((e.clientX - r.left) / r.width - 0.5) * 4.5;
+            card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
           });
-          card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-          });
+          card.addEventListener('mouseleave', () => { card.style.transform = ''; });
         });
       }
-    }
-
-    // Motion (motiondivision/motion) subtle spring tap feedback via ESM
-    window.addEventListener('DOMContentLoaded', () => {
-      initInteractiveMotion();
-      initDriveGuardMotion();
-      import('https://cdn.jsdelivr.net/npm/motion@11.15.0/+esm')
-        .then(({ animate }) => {
-          if (prefersReduced) return;
-          document.querySelectorAll('.btn, .gplay-badge, .ps-install-btn').forEach(btn => {
-            btn.addEventListener('pointerdown', () => {
-              animate(btn, { scale: 0.96 }, { type: 'spring', stiffness: 500, damping: 28 });
-            });
-            btn.addEventListener('pointerup', () => {
-              animate(btn, { scale: 1 }, { type: 'spring', stiffness: 420, damping: 22 });
-            });
-            btn.addEventListener('pointerleave', () => {
-              animate(btn, { scale: 1 }, { duration: 0.15 });
-            });
-          });
-        })
-        .catch(() => {});
     });
-
-    // Active Nav Highlight on Scroll
-    const sections = ['home', 'features', 'how-it-works', 'faq'];
-    const navLinks = document.querySelectorAll('.nav-links a');
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY + 120;
-      let current = 'home';
-      sections.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.offsetTop <= y) current = id;
-      });
-      navLinks.forEach(a => {
-        a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
-      });
-    }, { passive: true });
   </script>
 </body>
 </html>
