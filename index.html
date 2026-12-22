@@ -298,16 +298,16 @@
     /* Main Wrapper */
     main, footer { position: relative; z-index: 2; }
 
-    /* HERO — Fits 100% Above the Fold on Every Laptop & Desktop (Zero Cutoff) */
+    /* HERO — Cleanly Centered & Balanced (Zero Awkward Middle Gap, Zero Cutoff) */
     .hero {
-      width: min(1380px, 94vw);
-      max-width: 1380px;
+      width: min(1180px, 94vw);
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 16px 0 22px;
+      padding: 18px 0 24px;
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1fr 0.92fr;
       align-items: center;
-      gap: clamp(24px, 3.2vw, 48px);
+      gap: clamp(20px, 2.5vw, 36px);
     }
     .hero-eyebrow {
       display: inline-flex;
@@ -455,9 +455,7 @@
       object-fit: contain;
       display: block;
       cursor: pointer;
-      border-radius: 28px;
-      -webkit-mask-image: radial-gradient(ellipse 86% 90% at 50% 50%, #000000 76%, transparent 100%);
-      mask-image: radial-gradient(ellipse 86% 90% at 50% 50%, #000000 76%, transparent 100%);
+      filter: drop-shadow(0 20px 30px rgba(15, 23, 42, 0.16));
     }
     .hero-dots {
       position: relative;
@@ -2263,9 +2261,9 @@
             </div>
           </div>
 
-          <!-- Slide 2: Spotless Studio-Lit Thumbs-Up User Beside Giant DriveGuard Play Store Phone -->
+          <!-- Slide 2: 100% Transparent Studio Cutout — Same Header Background Behind Both Slides -->
           <div class="hero-slide" id="heroSlide1">
-            <img src="assets/hero-slide-2-studio.jpg" alt="DriveGuard Beta on Google Play Store" class="hero-slide-2-img" onclick="openBetaModal()" />
+            <img src="assets/hero-slide-2-studio.png" alt="DriveGuard Beta on Google Play Store" class="hero-slide-2-img" onclick="openBetaModal()" />
           </div>
         </div>
 
