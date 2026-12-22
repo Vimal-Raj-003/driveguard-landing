@@ -1843,7 +1843,7 @@
     /* Final Box-Free Life360-Style Beta Family Map CTA (Full Phone, Zero Outer Box) */
     .family-cta-card {
       position: relative;
-      padding: 20px 10px 28px;
+      padding: 20px 0 28px;
       background: transparent;
       border: none;
       box-shadow: none;
@@ -1922,33 +1922,34 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-start;
       gap: 14px;
     }
     .family-play-btn {
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      padding: 15px 30px;
-      border-radius: 14px;
-      border: 2px solid #0f172a;
-      background: #0f172a;
-      color: #ffffff;
+      margin-left: 0;
+      padding: 13px 28px 13px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--lime);
+      color: var(--slate-deep);
       font-family: inherit;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+      box-shadow: 0 10px 24px rgba(132, 204, 22, 0.34);
       transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
     .family-play-btn:hover {
       transform: translateY(-2px);
-      background: #1e293b;
-      border-color: var(--lime);
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.3);
+      background: #77bc12;
+      box-shadow: 0 14px 30px rgba(132, 204, 22, 0.45);
     }
     .family-play-btn-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #0f172a;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1958,20 +1959,20 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      line-height: 1.15;
+      line-height: 1.14;
     }
     .family-play-btn-text small {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #a3e635;
+      color: rgba(15, 23, 42, 0.82);
     }
     .family-play-btn-text strong {
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: -0.015em;
-      color: #ffffff;
+      color: #0f172a;
     }
     .family-trust-row {
       margin-top: 16px;
@@ -2873,7 +2874,7 @@
             <p class="review-text">“I use it on every Chennai–Coimbatore night highway run. The eye-tracking wake alert genuinely keeps me sharp without draining battery.”</p>
           </div>
           <div class="reviewer">
-            <span class="toy-avatar"><img src="assets/avatar-1.jpg" alt="Arun Kumar" loading="lazy" /></span>
+            <span class="toy-avatar"><img src="assets/reviewers/reviewer-arun.jpg" alt="Arun Kumar" loading="lazy" /></span>
             <div><strong>Arun Kumar</strong><span>Highway Commuter</span></div>
           </div>
         </div>
@@ -2884,7 +2885,7 @@
             <p class="review-text">“The 3-second face calibration is super smooth and my family loves getting my live ETA whenever I drive back late from office.”</p>
           </div>
           <div class="reviewer">
-            <span class="toy-avatar"><img src="assets/avatar-2.jpg" alt="Priya Ramesh" loading="lazy" /></span>
+            <span class="toy-avatar"><img src="assets/reviewers/reviewer-priya.jpg" alt="Priya Ramesh" loading="lazy" /></span>
             <div><strong>Priya Ramesh</strong><span>City Car Owner</span></div>
           </div>
         </div>
@@ -2895,7 +2896,7 @@
             <p class="review-text">“Zero clutter, runs offline on highways with weak signal, and works smoothly even on my mid-range Android phone.”</p>
           </div>
           <div class="reviewer">
-            <span class="toy-avatar"><img src="assets/avatar-3.jpg" alt="Vignesh S." loading="lazy" /></span>
+            <span class="toy-avatar"><img src="assets/reviewers/reviewer-vignesh.jpg" alt="Vignesh S." loading="lazy" /></span>
             <div><strong>Vignesh S.</strong><span>Fleet Driver</span></div>
           </div>
         </div>
@@ -2906,7 +2907,7 @@
             <p class="review-text">“Driving night shifts used to worry my parents. Having Auto-SOS and live eye-alerts running quietly gives everyone peace of mind.”</p>
           </div>
           <div class="reviewer">
-            <span class="toy-avatar"><img src="assets/avatar-5.jpg" alt="Karthik M." loading="lazy" /></span>
+            <span class="toy-avatar"><img src="assets/reviewers/reviewer-karthik.jpg" alt="Karthik M." loading="lazy" /></span>
             <div><strong>Karthik M.</strong><span>Night Shift IT Commuter</span></div>
           </div>
         </div>
@@ -2917,7 +2918,7 @@
             <p class="review-text">“Solo weekend road trips feel way safer now. The Emergency Profile Shield and 1-tap SOS are thoughtfully designed.”</p>
           </div>
           <div class="reviewer">
-            <span class="toy-avatar"><img src="assets/avatar-4.jpg" alt="Divya Sundar" loading="lazy" /></span>
+            <span class="toy-avatar"><img src="assets/reviewers/reviewer-divya.jpg" alt="Divya Sundar" loading="lazy" /></span>
             <div><strong>Divya Sundar</strong><span>Weekend Road Tripper</span></div>
           </div>
         </div>
@@ -2928,7 +2929,7 @@
             <p class="review-text">“No extra car hardware needed — just clipped my phone to the dash mount and DriveGuard was protecting my trip in 20 seconds.”</p>
           </div>
           <div class="reviewer">
-            <span class="toy-avatar"><img src="assets/avatar-9.jpg" alt="Senthil Nathan" loading="lazy" /></span>
+            <span class="toy-avatar"><img src="assets/reviewers/reviewer-senthil.jpg" alt="Senthil Nathan" loading="lazy" /></span>
             <div><strong>Senthil Nathan</strong><span>Outstation Driver</span></div>
           </div>
         </div>
