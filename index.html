@@ -280,44 +280,45 @@
     /* Main Wrapper */
     main, footer { position: relative; z-index: 2; }
 
-    /* HERO — Centered Reference Alignment (Headline Top + 3-Column Symmetric Stage, Zero Dead Space) */
+    /* HERO — Full Balanced Width, Bigger Center Phones, Larger Right Copy, Zero Ring */
     .hero {
-      width: min(1180px, 94vw);
-      max-width: 1180px;
+      width: min(1360px, 94vw);
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 16px 0 22px;
+      padding: 12px 0 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 14px;
+      gap: 10px;
     }
     .hero-top-copy {
       display: flex;
       flex-direction: column;
       align-items: center;
-      max-width: 780px;
+      max-width: 860px;
     }
     .hero-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: 0.72fr 1.08fr 0.9fr;
+      grid-template-columns: 0.72fr 1.18fr 0.96fr;
       align-items: center;
-      gap: clamp(18px, 2.4vw, 34px);
+      gap: clamp(18px, 2.2vw, 32px);
     }
     .hero-stats-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      align-items: flex-end;
+      gap: 16px;
+      align-items: flex-start;
+      width: 100%;
     }
     .hero-stat-pill {
       width: 100%;
-      max-width: 210px;
+      max-width: 260px;
       background: #ffffff;
       border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 16px 18px;
+      border-radius: 20px;
+      padding: 20px 24px;
       text-align: left;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
       transition: transform 0.2s ease, border-color 0.2s ease;
@@ -329,7 +330,7 @@
     .hero-stat-pill strong {
       display: block;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 28px;
+      font-size: 38px;
       font-weight: 700;
       color: var(--slate-deep);
       line-height: 1.05;
@@ -337,8 +338,8 @@
     .hero-stat-pill strong span { color: var(--lime-dark); }
     .hero-stat-pill small {
       display: block;
-      margin-top: 4px;
-      font-size: 11px;
+      margin-top: 6px;
+      font-size: 12.5px;
       font-weight: 800;
       letter-spacing: 0.07em;
       text-transform: uppercase;
@@ -389,36 +390,36 @@
     }
     .hero-subtitle {
       margin-top: 0;
-      font-size: 17px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--slate-deep);
-      line-height: 1.38;
-      max-width: 340px;
+      line-height: 1.32;
+      max-width: 420px;
     }
     .hero-sub {
-      margin-top: 8px;
-      font-size: 14px;
+      margin-top: 10px;
+      font-size: 16px;
       color: var(--text-muted);
-      max-width: 340px;
-      line-height: 1.58;
+      max-width: 420px;
+      line-height: 1.62;
     }
     .hero-ctas {
-      margin-top: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .hero-ctas .btn {
-      padding: 11px 22px;
-      font-size: 13.5px;
-    }
-    .hero-trust {
-      margin-top: 14px;
+      margin-top: 22px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 14px;
-      font-size: 11.5px;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-ctas .btn {
+      padding: 13px 26px;
+      font-size: 15px;
+    }
+    .hero-trust {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -438,13 +439,7 @@
       justify-content: center;
     }
     .radar-glow {
-      position: absolute;
-      width: 390px;
-      height: 390px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(132, 204, 22, 0.16) 0%, rgba(30, 41, 59, 0.04) 50%, transparent 72%);
-      border: 1px solid rgba(15, 23, 42, 0.07);
-      pointer-events: none;
+      display: none !important;
     }
     .radar-glow::after {
       content: '';
@@ -462,7 +457,7 @@
     .hero-carousel {
       position: relative;
       z-index: 3;
-      height: clamp(360px, calc(100vh - 235px), 460px);
+      height: clamp(430px, calc(100vh - 175px), 535px);
       width: auto;
       max-width: 100%;
       aspect-ratio: 3 / 4;
