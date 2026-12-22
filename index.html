@@ -1706,25 +1706,20 @@
     }
     .faq-item.open .faq-a { max-height: 220px; opacity: 1; padding: 0 22px 18px; }
 
-    /* Final Life360-Style Beta Family Map CTA Showcase (Compact & High-Converting) */
+    /* Final Box-Free Life360-Style Beta Family Map CTA (Full Phone, Zero Outer Box) */
     .family-cta-card {
       position: relative;
-      border-radius: 30px;
-      padding: 36px 46px 0;
-      overflow: hidden;
-      background:
-        radial-gradient(520px 260px at 82% 20%, rgba(163, 230, 53, 0.22), transparent 68%),
-        radial-gradient(420px 260px at 8% 95%, rgba(8, 145, 178, 0.12), transparent 70%),
-        linear-gradient(135deg, #ffffff 0%, #f7faef 58%, #eef6df 100%);
-      border: 1px solid rgba(132, 204, 22, 0.34);
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      padding: 20px 10px 28px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       align-items: center;
-      gap: 32px;
+      gap: 44px;
     }
     .family-cta-copy {
-      padding-bottom: 36px;
+      padding-bottom: 0;
       text-align: left;
     }
     .family-beta-pill {
@@ -1799,37 +1794,62 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      padding: 13px 24px;
-      border-radius: 16px;
+      padding: 13px 28px;
+      border-radius: 999px;
       border: none;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #a3e635 0%, #84cc16 100%);
+      color: var(--slate-deep);
       font-family: inherit;
       cursor: pointer;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.24);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 30px rgba(132, 204, 22, 0.38);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .family-play-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: shimmerSweep 3.4s ease-in-out infinite;
+      pointer-events: none;
     }
     .family-play-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.34);
+      box-shadow: 0 18px 38px rgba(132, 204, 22, 0.5);
+      filter: brightness(1.03);
+    }
+    .family-play-btn-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
     .family-play-btn-text {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      line-height: 1.15;
+      line-height: 1.12;
     }
     .family-play-btn-text small {
-      font-size: 10px;
-      font-weight: 700;
+      font-size: 9.5px;
+      font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--lime-bright);
+      color: rgba(15, 23, 42, 0.78);
     }
     .family-play-btn-text strong {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       letter-spacing: -0.01em;
+      color: #0f172a;
     }
     .family-trust-row {
       margin-top: 14px;
@@ -1847,43 +1867,60 @@
     }
     .family-trust-row svg { color: var(--lime-dark); }
 
-    /* Medium Realistic Phone With Live Family Avatar Map */
+    /* Full Medium Realistic Titanium Phone (All 4 Corners Visible!) */
     .family-phone-stage {
       display: flex;
       justify-content: center;
-      align-items: flex-end;
-      padding-top: 6px;
+      align-items: center;
+      padding: 8px 0;
     }
     .family-phone {
       position: relative;
-      width: 266px;
-      height: 410px;
-      border-radius: 36px 36px 0 0;
-      padding: 6px 6px 0;
-      background: linear-gradient(145deg, #64748b 0%, #1e293b 28%, #0f172a 72%, #334155 100%);
+      width: 248px;
+      aspect-ratio: 9 / 17.6;
+      height: auto;
+      border-radius: 36px;
+      padding: 5.5px;
+      background: linear-gradient(135deg, #94a3b8 0%, #334155 18%, #0f172a 48%, #475569 78%, #cbd5e1 100%);
       box-shadow:
-        0 26px 52px rgba(15, 23, 42, 0.28),
-        inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
+        0 28px 56px -10px rgba(15, 23, 42, 0.34),
+        0 10px 20px -4px rgba(15, 23, 42, 0.2),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.65);
     }
     .family-phone::before {
       content: '';
       position: absolute;
       right: -3px;
-      top: 90px;
+      top: 22%;
       width: 3px;
       height: 36px;
       border-radius: 0 3px 3px 0;
-      background: linear-gradient(180deg, #94a3b8, #334155);
+      background: linear-gradient(180deg, #94a3b8, #334155, #64748b);
+    }
+    .family-phone::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: 35%;
+      width: 3px;
+      height: 22px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, #94a3b8, #1e293b, #64748b);
     }
     .family-phone-screen {
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 30px 30px 0 0;
+      border-radius: 30.5px;
       overflow: hidden;
-      background: #e8efe4;
-      display: flex;
-      flex-direction: column;
+      background: #0f172a;
+    }
+    .family-phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
     }
     .family-map-svg {
       position: absolute;
@@ -2263,9 +2300,9 @@
       .reviews-grid { grid-template-columns: 1fr; }
       .family-cta-card {
         grid-template-columns: 1fr;
-        padding: 32px 22px 0;
+        padding: 16px 0 24px;
         text-align: center;
-        gap: 24px;
+        gap: 28px;
       }
       .family-cta-copy { padding-bottom: 0; text-align: center; }
       .family-cta-copy h2, .family-cta-copy p { margin-left: auto; margin-right: auto; }
@@ -2828,12 +2865,14 @@
 
           <div class="family-cta-actions">
             <button type="button" class="family-play-btn" onclick="openBetaModal()">
-              <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
-                <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#00D2FF"/>
-                <path d="M16.5 17.1L12.7 13.3V13V12.7L16.5 8.9L16.7 9L21.2 11.6C22.5 12.3 22.5 13.6 21.2 14.3L16.7 16.9L16.5 17.1Z" fill="#FFC900"/>
-                <path d="M16.7 16.9L12.7 13L1.1 24.6C1.5 25 2.2 25.1 3 24.6L16.7 16.9Z" fill="#FF3A44"/>
-                <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#00E676"/>
-              </svg>
+              <span class="family-play-btn-icon" aria-hidden="true">
+                <svg width="16" height="18" viewBox="0 0 24 26" fill="none">
+                  <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#00D2FF"/>
+                  <path d="M16.5 17.1L12.7 13.3V13V12.7L16.5 8.9L16.7 9L21.2 11.6C22.5 12.3 22.5 13.6 21.2 14.3L16.7 16.9L16.5 17.1Z" fill="#FFC900"/>
+                  <path d="M16.7 16.9L12.7 13L1.1 24.6C1.5 25 2.2 25.1 3 24.6L16.7 16.9Z" fill="#FF3A44"/>
+                  <path d="M16.7 9L3 1.3C2.2 0.9 1.5 1 1.1 1.4L12.7 13L16.7 9Z" fill="#00E676"/>
+                </svg>
+              </span>
               <span class="family-play-btn-text">
                 <small>Get Beta Free on</small>
                 <strong>Google Play</strong>
@@ -2848,84 +2887,11 @@
           </div>
         </div>
 
-        <!-- Medium Phone With Live Family Avatar Pins on Road Map -->
+        <!-- Full 4-Corner Titanium Phone Showing Real Google Maps + Real Human Family Pins -->
         <div class="family-phone-stage">
           <div class="family-phone">
-            <div class="family-notch" aria-hidden="true"></div>
             <div class="family-phone-screen">
-              <!-- Crisp Vector Daytime Road Map (Loads Instantly, Zero Broken Embeds) -->
-              <svg class="family-map-svg" viewBox="0 0 260 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                <rect width="260" height="400" fill="#eef3ea"/>
-                <!-- Parks / green zones -->
-                <path d="M10 30 Q60 15 90 60 T40 130 Q0 110 10 30Z" fill="#d8e9c9"/>
-                <path d="M165 190 Q220 175 250 230 T195 310 Q150 280 165 190Z" fill="#d6e7c7"/>
-                <path d="M180 20 Q235 0 260 45 L260 115 Q205 110 180 70Z" fill="#dcecd0"/>
-                <!-- Water / river -->
-                <path d="M-10 215 Q65 190 120 225 T270 205 L270 232 Q195 255 120 248 T-10 238Z" fill="#cfe6f7"/>
-                <!-- Local white streets -->
-                <g stroke="#ffffff" stroke-width="4" fill="none">
-                  <path d="M0 95 L260 72"/>
-                  <path d="M0 160 L260 140"/>
-                  <path d="M0 280 L260 296"/>
-                  <path d="M45 0 L68 400"/>
-                  <path d="M192 0 L170 400"/>
-                </g>
-                <!-- Major highway -->
-                <path d="M105 -10 Q125 120 108 210 T145 410" stroke="#fde293" stroke-width="8" fill="none"/>
-                <path d="M105 -10 Q125 120 108 210 T145 410" stroke="#f5b942" stroke-width="1" stroke-dasharray="6 5" fill="none" opacity="0.65"/>
-                <!-- Active live GPS route line -->
-                <path d="M74 128 Q112 162 110 206 T176 238" stroke="#0891b2" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-                <!-- Subtle map labels -->
-                <text x="20" y="152" font-size="8.5" fill="#64748b" font-family="sans-serif" font-weight="600">Guindy</text>
-                <text x="190" y="132" font-size="8.5" fill="#64748b" font-family="sans-serif" font-weight="600">Adyar</text>
-                <text x="86" y="294" font-size="8" fill="#64748b" font-family="sans-serif" font-weight="600">OMR Hwy</text>
-              </svg>
-
-              <div class="family-statusbar">
-                <span>9:41</span>
-                <span>5G • 94%</span>
-              </div>
-              <div class="family-map-top-pill"><i></i>DriveGuard Family • 4 Live</div>
-
-              <div class="family-map-pins">
-                <div class="map-pin" style="left:28%;top:27%;">
-                  <div class="pin-avatar-ring you"><img src="assets/avatar-1.jpg" alt="You on route" /></div>
-                  <span class="pin-label">You • Safe</span>
-                </div>
-                <div class="map-pin" style="left:71%;top:22%;">
-                  <div class="pin-avatar-ring"><img src="assets/avatar-2.jpg" alt="Priya live pin" /></div>
-                  <span class="pin-label">Priya • 42 km/h</span>
-                </div>
-                <div class="map-pin" style="left:69%;top:62%;">
-                  <div class="pin-avatar-ring"><img src="assets/avatar-4.jpg" alt="Divya live pin" /></div>
-                  <span class="pin-label">Divya • Home</span>
-                </div>
-                <div class="map-pin" style="left:26%;top:70%;">
-                  <div class="pin-avatar-ring"><img src="assets/avatar-3.jpg" alt="Arun live pin" /></div>
-                  <span class="pin-label">Arun • Alert On</span>
-                </div>
-              </div>
-
-              <div class="family-quick-chips">
-                <span class="fq-chip checkin">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#4d7c0f" stroke-width="2.8"><path d="M20 6 9 17l-5-5"/></svg>
-                  Check in
-                </span>
-                <span class="fq-chip sos">
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  SOS
-                </span>
-              </div>
-
-              <div class="family-bottom-sheet">
-                <div>
-                  <strong>Family &amp; Live Trips</strong>
-                  <span>● All 4 drivers alert &amp; safe</span>
-                </div>
-                <span class="family-safe-dot" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg>
-                </span>
-              </div>
+              <img src="assets/family-live-map.jpg" alt="DriveGuard Family Live Map with real family driver pins in Chennai" loading="lazy" />
             </div>
           </div>
         </div>
