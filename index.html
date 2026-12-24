@@ -280,8 +280,24 @@
     /* Main Wrapper */
     main, footer { position: relative; z-index: 2; }
 
-    /* HERO — Full Balanced Width, Bigger Center Phones, Larger Right Copy, Zero Ring */
+    /* Flowing Soft Light-Green Wave Background Strictly Behind Hero Left Image (Pure White Behind Words!) */
+    .hero-band {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .hero-wave-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
     .hero {
+      position: relative;
+      z-index: 2;
       width: min(1360px, 94vw);
       max-width: 1360px;
       margin: 0 auto;
@@ -2494,8 +2510,35 @@
   </nav>
 
   <main>
-    <!-- HERO (2-Column Bold Layout: Big Image Left + Commanding Copy & CTAs Right) -->
-    <section id="home" class="hero">
+    <!-- HERO (2-Column Bold Layout + Flowing Light-Green Wave Strictly Behind Left Image) -->
+    <div class="hero-band">
+      <svg class="hero-wave-bg" viewBox="0 0 1440 620" preserveAspectRatio="xMinYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="dgWaveOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e5f8be" stop-opacity="0.88" />
+            <stop offset="55%" stop-color="#effbd6" stop-opacity="0.62" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="dgWaveMid" x1="0%" y1="10%" x2="100%" y2="90%">
+            <stop offset="0%" stop-color="#cef08e" stop-opacity="0.62" />
+            <stop offset="58%" stop-color="#e3f7ba" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#f7fdeb" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="dgWaveInner" x1="10%" y1="0%" x2="90%" y2="100%">
+            <stop offset="0%" stop-color="#b8e864" stop-opacity="0.34" />
+            <stop offset="65%" stop-color="#d9f49e" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- Outer wide flowing wave curving gently around phone & finishing softly down -->
+        <path d="M0,0 L495,0 C575,92 465,205 560,335 C635,438 690,510 660,620 L0,620 Z" fill="url(#dgWaveOuter)" />
+        <!-- Mid organic S-curve wave strictly behind left mobile image -->
+        <path d="M0,48 C185,12 365,68 430,175 C500,290 405,375 495,485 C548,548 590,588 605,620 L0,620 Z" fill="url(#dgWaveMid)" />
+        <!-- Soft inner curved ribbon wave for depth & smooth finish -->
+        <path d="M0,210 C125,135 280,175 355,285 C425,388 380,490 485,620 L0,620 Z" fill="url(#dgWaveInner)" />
+      </svg>
+
+      <section id="home" class="hero">
       <div class="hero-grid">
         <!-- Left Auto-Sliding Hero Visual Stage -->
         <div class="hero-stage" style="flex-direction:column;">
@@ -2641,6 +2684,7 @@
       </div>
       </div>
     </section>
+    </div>
 
     <!-- Continuous Feature Marquee -->
     <div class="marquee-bar" aria-hidden="true">
