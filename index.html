@@ -86,10 +86,12 @@
       display: block;
     }
 
-    /* Floating Frosted White Pill Navbar */
+    /* Floating Frosted White Pill Navbar Over Top Green Wave */
     .nav-wrap {
-      position: sticky;
+      position: fixed;
       top: 14px;
+      left: 0;
+      right: 0;
       z-index: 60;
       padding: 0 16px;
     }
@@ -301,7 +303,7 @@
       width: min(1360px, 94vw);
       max-width: 1360px;
       margin: 0 auto;
-      padding: 36px 0 24px;
+      padding: 108px 0 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -2440,7 +2442,7 @@
       .nav-wrap { top: 10px; padding: 0 12px; }
       .navbar { height: 58px; padding: 0 12px 0 14px; }
       .brand-name { font-size: 17px; }
-      .hero { padding: 26px 16px 36px; }
+      .hero { padding: 92px 0 32px; }
       .hero-ctas { flex-direction: column; }
       .hero-ctas .btn { width: 100%; max-width: 300px; }
       .hero-carousel, .flagship-phone { width: 100%; height: auto; max-width: 340px; }
@@ -2530,12 +2532,12 @@
             <stop offset="100%" stop-color="#84cc16" stop-opacity="0.14" />
           </linearGradient>
         </defs>
-        <!-- Exact user-drawn sweeping diagonal wave: covers top strip left-to-right, curves diagonally down between phone & headline, sweeps smoothly under phone back to bottom-left -->
-        <path d="M0,0 L1440,0 L1440,56 C1220,66 960,52 740,86 C655,100 620,185 570,285 C500,425 405,535 235,568 C125,589 48,572 0,520 Z" fill="url(#dgWaveOuter)" />
+        <!-- Exact user-drawn sweeping diagonal wave: covers FULL top from y=0 behind navbar pill, curves diagonally down between phone & headline, sweeps smoothly under phone back to bottom-left -->
+        <path d="M0,0 L1440,0 L1440,120 C1220,130 960,118 740,148 C650,162 616,242 565,332 C495,458 400,552 232,580 C122,598 48,582 0,536 Z" fill="url(#dgWaveOuter)" />
         <!-- Secondary flowing inner wave ribbon for smooth organic depth -->
-        <path d="M0,0 L1240,0 C1020,42 820,46 690,90 C610,118 575,205 518,312 C450,440 355,522 195,538 C98,548 38,526 0,482 Z" fill="url(#dgWaveMid)" />
+        <path d="M0,0 L1260,0 C1040,98 830,104 695,148 C610,176 575,258 518,354 C450,470 355,542 195,556 C98,565 38,546 0,504 Z" fill="url(#dgWaveMid)" />
         <!-- Soft top-left highlight wave -->
-        <path d="M0,0 L940,0 C740,48 560,62 465,135 C385,198 355,310 275,392 C190,478 88,492 0,440 Z" fill="url(#dgWaveInner)" />
+        <path d="M0,0 L960,0 C760,96 565,118 468,186 C388,242 355,342 275,418 C190,498 88,512 0,464 Z" fill="url(#dgWaveInner)" />
       </svg>
 
       <section id="home" class="hero">
