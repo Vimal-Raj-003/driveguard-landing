@@ -207,10 +207,10 @@
     }
     .btn:hover { transform: translateY(-1.5px); }
     .btn-cyan {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #ffffff;
-      border: 1.5px solid #0f172a;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
+      background: var(--lime);
+      color: var(--slate-deep);
+      border: none;
+      box-shadow: 0 8px 22px rgba(132, 204, 22, 0.32);
     }
     .btn-cyan::after {
       content: '';
@@ -219,14 +219,35 @@
       left: -80%;
       width: 50%;
       height: 100%;
-      background: linear-gradient(110deg, transparent, rgba(163, 230, 53, 0.22), transparent);
-      animation: shimmerSweep 3.8s ease-in-out infinite;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      animation: shimmerSweep 3.5s ease-in-out infinite;
       pointer-events: none;
     }
     .btn-cyan:hover {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border-color: var(--lime);
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.34);
+      background: #77bc12;
+      box-shadow: 0 10px 28px rgba(132, 204, 22, 0.45);
+    }
+    /* Header & Hero Primary Download Button Only — Sunset Orange (#EA580C) */
+    .btn-orange-cta {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      border: 1.5px solid #c2410c;
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.32);
+    }
+    .btn-orange-cta::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      animation: shimmerSweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .btn-orange-cta:hover {
+      background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+      box-shadow: 0 14px 30px rgba(234, 88, 12, 0.44);
     }
     @keyframes shimmerSweep {
       0%, 60% { left: -80%; }
@@ -2492,7 +2513,7 @@
       </ul>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-cyan" onclick="openBetaModal()">Download Beta</button>
+        <button type="button" class="btn btn-orange-cta" onclick="openBetaModal()">Download Beta</button>
       </div>
 
       <button type="button" class="menu-toggle" aria-label="Open menu" onclick="toggleMenu()">
@@ -2510,7 +2531,7 @@
     <a href="#how-it-works" onclick="toggleMenu()">How It Works</a>
     <a href="#reviews" onclick="toggleMenu()">Early Testers</a>
     <a href="#faq" onclick="toggleMenu()">FAQ</a>
-    <button type="button" class="btn btn-cyan" onclick="toggleMenu(); openBetaModal();">Download Beta Free</button>
+    <button type="button" class="btn btn-orange-cta" onclick="toggleMenu(); openBetaModal();">Download Beta Free</button>
   </nav>
 
   <main>
@@ -2654,7 +2675,7 @@
         </p>
 
         <div class="hero-ctas">
-          <button type="button" class="btn btn-cyan" onclick="openBetaModal()">
+          <button type="button" class="btn btn-orange-cta" onclick="openBetaModal()">
             <span class="hero-play-badge" aria-hidden="true">
               <svg width="13" height="14" viewBox="0 0 24 26" fill="none">
                 <path d="M1.1 1.4C0.8 1.7 0.6 2.2 0.6 2.9V23.1C0.6 23.8 0.8 24.3 1.1 24.6L1.3 24.7L12.7 13.3V13V12.7L1.3 1.3L1.1 1.4Z" fill="#00D2FF"/>
